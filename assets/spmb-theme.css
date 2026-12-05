@@ -10,11 +10,12 @@
   --spmb-shadow: 0 20px 55px rgb(23 37 84 / 9%);
 }
 
-html { max-width: 100%; overflow-x: hidden; scroll-behavior: smooth; }
+html { max-width: 100%; overflow-x: hidden; overflow-x: clip; scroll-behavior: smooth; }
 
 body {
   max-width: 100%;
   overflow-x: hidden;
+  overflow-x: clip;
   margin: 0;
   min-height: 100vh;
   color: var(--spmb-ink);
@@ -291,16 +292,13 @@ header.site-header {
   border-radius: 27px;
   background: linear-gradient(140deg, #fb923c, #f43f5e 55%, #8b5cf6);
   box-shadow: 0 20px 46px rgb(124 58 237 / 18%);
-  transform: rotate(1deg);
 }
 
 .brochure-image-wrap {
   position: relative;
   overflow: hidden;
   border-radius: 19px;
-  perspective: 1300px;
-  perspective-origin: left center;
-  transform-style: preserve-3d;
+  isolation: isolate;
 }
 
 #brochure-image {
@@ -311,9 +309,9 @@ header.site-header {
   max-height: 560px;
   height: auto;
   object-fit: contain;
-  transform-origin: left center;
-  backface-visibility: hidden;
-  transition: transform .88s cubic-bezier(.22,.72,.24,1), filter .88s ease;
+  transform: translateX(0);
+  transition: transform 550ms cubic-bezier(.22, 1, .36, 1);
+  will-change: transform;
 }
 
 #brochure-image-next {
@@ -325,14 +323,17 @@ header.site-header {
   height: 100%;
   max-height: 560px;
   object-fit: contain;
+  transform: translateX(100%);
+  transition: transform 550ms cubic-bezier(.22, 1, .36, 1);
+  will-change: transform;
 }
 
 #brochure-image-next.hidden { display: none !important; }
 
-#brochure-image.brochure-page-open-right {
-  transform: translateX(100%) rotateY(-82deg);
-  filter: drop-shadow(-12px 0 16px rgb(15 23 42 / 35%));
-}
+#brochure-image.brochure-slide-left { transform: translateX(-100%); }
+#brochure-image.brochure-slide-right { transform: translateX(100%); }
+#brochure-image-next.brochure-slide-from-left { transform: translateX(0); }
+#brochure-image-next.brochure-slide-from-right { transform: translateX(0); }
 
 .brochure-carousel-controls {
   display: flex;
@@ -360,6 +361,11 @@ header.site-header {
   border-radius: 50%;
   background: rgb(255 255 255 / 90%);
   color: #9a3412;
+}
+
+.brochure-carousel-arrow:disabled {
+  cursor: default;
+  opacity: .38;
 }
 
 .brochure-carousel-arrow svg {
@@ -472,7 +478,11 @@ main > div[role="tablist"] a:hover {
 }
 
 #form-card {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   overflow: hidden;
+  overflow-x: clip;
   border: 1px solid rgb(255 255 255 / 85%) !important;
   border-top: 5px solid #f97316 !important;
   border-image: none !important;
@@ -889,6 +899,8 @@ dialog::backdrop { background: rgb(23 37 84 / 55%); backdrop-filter: blur(4px); 
 .review-item { border-color: #e7eaf3; border-radius: 14px; background: linear-gradient(110deg, #fff, #fafbff); }
 
 @media (max-width: 640px) {
+  .form-stepper { width: 100%; max-width: 100%; box-sizing: border-box; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; overflow: hidden; }
+  .form-stepper li { min-width: 0; }
   .sidebar { border-radius: 16px; }
   .metrics .metric strong { font-size: 19px; }
   .step-item { font-size: 10px; }
@@ -1619,6 +1631,13 @@ a[href]:hover {
   .wave-info-shell { border-radius: 22px; }
   .location-card { grid-template-columns: 1fr; }
   .location-copy { padding: 8px; }
+}
+
+@media (max-width: 479px) {
+  .form-stepper { gap: 5px; }
+  .form-stepper .step-item { min-height: 52px; min-width: 0; box-sizing: border-box; align-items: center; gap: 4px; overflow: hidden; border-radius: 10px; padding: 6px 4px; font-size: 11px; line-height: 1.15; }
+  .form-stepper .step-number { width: 20px; height: 20px; flex: 0 0 20px; flex-shrink: 0; font-size: 11px; }
+  .form-stepper .step-item > span:last-child { min-width: 0; font-size: 11px; line-height: 1.15; overflow-wrap: anywhere; word-break: break-word; }
 }
 
 @media (max-width: 640px) {

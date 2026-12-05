@@ -50,7 +50,10 @@
     .upload-status { margin-top: .35rem; font-size: .75rem; color: #64748b; overflow-wrap: anywhere; }
     .field-row > .upload-status { grid-column: 2; }
     .required-mark { color: #ea580c; }
-    .step-item { display: flex; width: 100%; min-width: 0; align-items: center; gap: .55rem; border: 1px solid #e2e8f0; border-radius: .65rem; background: #f8fafc; padding: .65rem .75rem; color: #64748b; cursor: pointer; font-family: inherit; font-size: .75rem; font-weight: 700; line-height: 1.35; text-align: left; }
+    .form-stepper { width: 100%; max-width: 100%; box-sizing: border-box; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; overflow: hidden; }
+    .form-stepper li { min-width: 0; }
+    .step-item { display: flex; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; align-items: center; gap: .55rem; overflow: hidden; border: 1px solid #e2e8f0; border-radius: .65rem; background: #f8fafc; padding: .65rem .75rem; color: #64748b; cursor: pointer; font-family: inherit; font-size: .75rem; font-weight: 700; line-height: 1.35; text-align: left; }
+    .step-item > span:last-child { min-width: 0; overflow-wrap: anywhere; }
     .step-item:focus-visible { outline: 2px solid #ea580c; outline-offset: 2px; }
     .step-item.current { border-color: #fdba74; background: #fff7ed; color: #c2410c; }
     .step-item.complete { border-color: #bbf7d0; background: #f0fdf4; color: #15803d; }
@@ -64,7 +67,14 @@
       .field-label { padding-top: 0; }
       .field-row > .upload-status { grid-column: 1; }
       .section-banner { margin-left: 1rem !important; margin-right: 1rem !important; }
-      .step-item { align-items: flex-start; padding: .55rem; }
+      .form-stepper { gap: 6px; }
+      .step-item { align-items: flex-start; justify-content: flex-start; padding: .5rem .375rem; }
+    }
+    @media (max-width: 479px) {
+      .form-stepper { gap: 5px; }
+      .step-item { align-items: center; gap: 4px; min-height: 52px; border-radius: 10px; padding: 6px 4px; font-size: 11px; line-height: 1.15; text-align: left; }
+      .step-number { width: 20px !important; height: 20px !important; flex-basis: 20px !important; flex-shrink: 0; font-size: 11px; }
+      .step-item > span:last-child { font-size: 11px; line-height: 1.15; overflow-wrap: anywhere; word-break: break-word; }
     }
       #print-biodata { font-size: 16pt; }
       #print-biodata p { font-size: 16pt; }
@@ -354,7 +364,7 @@
           <div class="mb-4 h-2 overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-label="Progres pengisian formulir" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1">
             <div id="step-progress-bar" class="h-full rounded-full bg-orange-500 transition-all duration-300" style="width: 25%"></div>
           </div>
-          <ol class="grid grid-cols-4 gap-2" aria-label="Tahapan formulir">
+          <ol class="form-stepper grid grid-cols-4 gap-2" aria-label="Tahapan formulir">
             <li><button id="step-indicator-1" class="step-item current" type="button" data-step-target="1" aria-current="step"><span class="step-number">1</span><span>Pilihan</span></button></li>
             <li><button id="step-indicator-2" class="step-item" type="button" data-step-target="2"><span class="step-number">2</span><span>Data siswa</span></button></li>
             <li><button id="step-indicator-3" class="step-item" type="button" data-step-target="3"><span class="step-number">3</span><span>Orang tua</span></button></li>
@@ -597,8 +607,7 @@
 
     <section id="help-card" class="no-print mt-6 flex flex-col gap-5 rounded-xl border border-orange-100 border-t-4 border-t-orange-500 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-6">
       <div>
-        <p class="text-[11px] font-extrabold tracking-[.15em] text-orange-600">LAYANAN INFORMASI</p>
-        <h2 class="mt-1 text-lg font-bold text-slate-900">Butuh Bantuan atau Informasi SPMB?</h2>
+        <h2 class="text-lg font-bold text-slate-900">Butuh Bantuan atau Informasi SPMB?</h2>
         <p class="mt-1 max-w-xl text-sm leading-6 text-slate-500">Hubungi panitia penerima siswa baru SMK PGRI Cikoneng melalui WhatsApp.</p>
       </div>
       <button id="contact-open-button" type="button" aria-haspopup="dialog" aria-controls="contact-dialog" class="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-green-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-green-700">
@@ -620,8 +629,7 @@
     <div class="p-5 sm:p-6">
       <div class="flex items-start justify-between gap-4">
         <div>
-          <p class="text-xs font-extrabold tracking-[.14em] text-orange-600">LAYANAN INFORMASI</p>
-          <h2 id="contact-dialog-title" class="mt-1 text-xl font-extrabold text-slate-900">Hubungi Contact Person</h2>
+          <h2 id="contact-dialog-title" class="text-xl font-extrabold text-slate-900">Hubungi Contact Person</h2>
         </div>
         <button id="contact-dialog-close" type="button" aria-label="Tutup pilihan Contact Person" class="rounded-full bg-slate-100 px-3 py-2 text-sm font-bold text-white hover:bg-slate-200">Tutup</button>
       </div>
@@ -1299,6 +1307,7 @@
       document.getElementById('brochure-image-next').className = 'hidden';
       brochureSlideTransitioning = false;
       brochureDisplayedUrl = '';
+      updateBrochureControls();
       document.getElementById('brochure-frame').hidden = true;
       document.getElementById('brochure-carousel-controls').hidden = true;
       document.getElementById('beranda').classList.add('no-brochure');
@@ -1310,10 +1319,11 @@
         return;
       }
       if (brochureSlideTransitioning) return;
-      brochureSlideIndex = (index + brochureSlideUrls.length) % brochureSlideUrls.length;
+      brochureSlideIndex = Math.max(0, Math.min(index, brochureSlideUrls.length - 1));
       const url = brochureSlideUrls[brochureSlideIndex];
       if (url === brochureDisplayedUrl) {
         updateBrochureDots();
+        updateBrochureControls();
         return;
       }
       const loadId = ++brochureSlideLoadId;
@@ -1327,16 +1337,21 @@
         document.getElementById('brochure-carousel-controls').hidden = brochureSlideUrls.length < 2;
         document.getElementById('beranda').classList.remove('no-brochure');
         updateBrochureDots();
+        updateBrochureControls();
         if (image.classList.contains('hidden')) {
           image.src = url;
           image.alt = alt;
+          image.dataset.slideIndex = String(brochureSlideIndex);
           image.classList.remove('hidden');
           brochureDisplayedUrl = url;
           return;
         }
+        const previousIndex = Number(image.dataset.slideIndex || 0);
+        const movingForward = brochureSlideIndex >= previousIndex;
         nextImage.src = url;
         nextImage.className = 'brochure-slide-under';
         nextImage.classList.remove('hidden');
+        nextImage.style.transform = movingForward ? 'translateX(100%)' : 'translateX(-100%)';
         brochureSlideTransitioning = true;
         image.offsetWidth;
         function finishTransition(event) {
@@ -1345,11 +1360,14 @@
           clearTimeout(brochureSlideTransitionTimer);
           image.src = url;
           image.alt = alt;
-          image.classList.remove('brochure-page-open-right');
+          image.dataset.slideIndex = String(brochureSlideIndex);
+          image.classList.remove('brochure-slide-left', 'brochure-slide-right');
           nextImage.className = 'hidden';
           nextImage.removeAttribute('src');
+          nextImage.style.transform = 'translateX(100%)';
           brochureDisplayedUrl = url;
           brochureSlideTransitioning = false;
+          updateBrochureControls();
         }
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           finishTransition();
@@ -1357,9 +1375,10 @@
         }
         image.addEventListener('transitionend', finishTransition);
         window.requestAnimationFrame(function () {
-          image.classList.add('brochure-page-open-right');
+          nextImage.style.transform = 'translateX(0)';
+          image.classList.add(movingForward ? 'brochure-slide-left' : 'brochure-slide-right');
         });
-        brochureSlideTransitionTimer = window.setTimeout(function () { finishTransition(); }, 950);
+        brochureSlideTransitionTimer = window.setTimeout(function () { finishTransition(); }, 650);
       };
       preload.onerror = function () {
         if (loadId !== brochureSlideLoadId) return;
@@ -1386,6 +1405,14 @@
         dots.appendChild(dot);
       });
       updateBrochureDots();
+      updateBrochureControls();
+    }
+
+    function updateBrochureControls() {
+      const previousButton = document.getElementById('brochure-previous');
+      const nextButton = document.getElementById('brochure-next');
+      if (previousButton) previousButton.disabled = brochureSlideIndex === 0;
+      if (nextButton) nextButton.disabled = brochureSlideIndex >= brochureSlideUrls.length - 1;
     }
 
     function updateBrochureDots() {
@@ -1398,9 +1425,19 @@
 
     function startBrochureSlideshow() {
       clearInterval(brochureSlideTimer);
-      if (brochureSlideUrls.length < 2 || brochureSlidePaused ||
-          document.hidden || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (brochureSlideUrls.length < 2 || brochureSlidePaused || document.hidden) return;
+      if (brochureSlideIndex >= brochureSlideUrls.length - 1) {
+        brochureSlideTimer = null;
+        updateBrochureControls();
+        return;
+      }
       brochureSlideTimer = window.setInterval(function () {
+        if (brochureSlideIndex >= brochureSlideUrls.length - 1) {
+          clearInterval(brochureSlideTimer);
+          brochureSlideTimer = null;
+          updateBrochureControls();
+          return;
+        }
         showBrochureSlide(brochureSlideIndex + 1);
       }, 5000);
     }
@@ -1432,6 +1469,10 @@
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) clearInterval(brochureSlideTimer);
       else startBrochureSlideshow();
+    });
+    window.addEventListener('beforeunload', function () {
+      clearInterval(brochureSlideTimer);
+      clearTimeout(brochureSlideTransitionTimer);
     });
 
     function fieldOptions(field) {
