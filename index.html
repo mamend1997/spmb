@@ -152,13 +152,14 @@
   </style>
   <link rel="stylesheet" href="/assets/spmb-theme.css?v=20261126-03">
   <script src="/assets/registration-waves.js?v=20261127-01"></script>
+  <script defer src="/assets/mobile-nav.js?v=20261205-01"></script>
 </head>
 <body class="page-enter min-h-screen bg-[#F8F9FA] text-slate-800">
   <header id="site-header" class="no-print site-header">
     <div class="site-header-inner">
       <a href="https://www.smkpgricikoneng.sch.id/" class="site-brand" aria-label="Situs resmi SMK PGRI Cikoneng">
         <img src="/assets/logo-pgri-cikoneng.png" alt="" width="44" height="44">
-        <span>SMK PGRI <small>Cikoneng</small></span>
+        <span class="site-brand-copy"><small>Sistem Penerimaan Siswa Baru</small><span class="site-brand-name">SMK PGRI CIKONENG</span></span>
       </a>
       <nav class="site-nav" aria-label="Navigasi utama">
         <a href="/" aria-current="page">Beranda</a>
@@ -1319,8 +1320,11 @@
         return;
       }
       if (brochureSlideTransitioning) return;
-      brochureSlideIndex = Math.max(0, Math.min(index, brochureSlideUrls.length - 1));
-      const url = brochureSlideUrls[brochureSlideIndex];
+      const loopToClone = index >= brochureSlideUrls.length;
+      const targetIndex = index < 0 ? 0 : loopToClone ? 0 : index;
+      const positionIndex = loopToClone ? brochureSlideUrls.length : targetIndex;
+      brochureSlideIndex = positionIndex;
+      const url = brochureSlideUrls[targetIndex];
       if (url === brochureDisplayedUrl) {
         updateBrochureDots();
         updateBrochureControls();
@@ -1332,7 +1336,7 @@
         if (loadId !== brochureSlideLoadId) return;
         const image = document.getElementById('brochure-image');
         const nextImage = document.getElementById('brochure-image-next');
-        const alt = 'Foto SPMB SMK PGRI Cikoneng ' + (brochureSlideIndex + 1) + ' dari ' + brochureSlideUrls.length;
+        const alt = 'Foto SPMB SMK PGRI Cikoneng ' + (loopToClone ? 1 : brochureSlideIndex + 1) + ' dari ' + brochureSlideUrls.length;
         document.getElementById('brochure-frame').hidden = false;
         document.getElementById('brochure-carousel-controls').hidden = brochureSlideUrls.length < 2;
         document.getElementById('beranda').classList.remove('no-brochure');
@@ -1341,13 +1345,13 @@
         if (image.classList.contains('hidden')) {
           image.src = url;
           image.alt = alt;
-          image.dataset.slideIndex = String(brochureSlideIndex);
+          image.dataset.slideIndex = String(loopToClone ? 0 : brochureSlideIndex);
           image.classList.remove('hidden');
           brochureDisplayedUrl = url;
           return;
         }
         const previousIndex = Number(image.dataset.slideIndex || 0);
-        const movingForward = brochureSlideIndex >= previousIndex;
+        const movingForward = positionIndex >= previousIndex;
         nextImage.src = url;
         nextImage.className = 'brochure-slide-under';
         nextImage.classList.remove('hidden');
@@ -1365,8 +1369,11 @@
           nextImage.className = 'hidden';
           nextImage.removeAttribute('src');
           nextImage.style.transform = 'translateX(100%)';
+          brochureSlideIndex = loopToClone ? 0 : brochureSlideIndex;
+          if (loopToClone) image.dataset.slideIndex = '0';
           brochureDisplayedUrl = url;
           brochureSlideTransitioning = false;
+          updateBrochureDots();
           updateBrochureControls();
         }
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -1378,7 +1385,7 @@
           nextImage.style.transform = 'translateX(0)';
           image.classList.add(movingForward ? 'brochure-slide-left' : 'brochure-slide-right');
         });
-        brochureSlideTransitionTimer = window.setTimeout(function () { finishTransition(); }, 650);
+        brochureSlideTransitionTimer = window.setTimeout(function () { finishTransition(); }, 750);
       };
       preload.onerror = function () {
         if (loadId !== brochureSlideLoadId) return;
@@ -1412,7 +1419,7 @@
       const previousButton = document.getElementById('brochure-previous');
       const nextButton = document.getElementById('brochure-next');
       if (previousButton) previousButton.disabled = brochureSlideIndex === 0;
-      if (nextButton) nextButton.disabled = brochureSlideIndex >= brochureSlideUrls.length - 1;
+      if (nextButton) nextButton.disabled = false;
     }
 
     function updateBrochureDots() {
@@ -1426,19 +1433,11 @@
     function startBrochureSlideshow() {
       clearInterval(brochureSlideTimer);
       if (brochureSlideUrls.length < 2 || brochureSlidePaused || document.hidden) return;
-      if (brochureSlideIndex >= brochureSlideUrls.length - 1) {
-        brochureSlideTimer = null;
-        updateBrochureControls();
-        return;
-      }
       brochureSlideTimer = window.setInterval(function () {
-        if (brochureSlideIndex >= brochureSlideUrls.length - 1) {
-          clearInterval(brochureSlideTimer);
-          brochureSlideTimer = null;
-          updateBrochureControls();
-          return;
-        }
-        showBrochureSlide(brochureSlideIndex + 1);
+        const nextIndex = brochureSlideIndex >= brochureSlideUrls.length
+          ? 0
+          : brochureSlideIndex + 1;
+        showBrochureSlide(nextIndex);
       }, 5000);
     }
 
@@ -1457,7 +1456,7 @@
       startBrochureSlideshow();
     });
     document.getElementById('brochure-next').addEventListener('click', function () {
-      showBrochureSlide(brochureSlideIndex + 1);
+      showBrochureSlide(brochureSlideIndex >= brochureSlideUrls.length - 1 ? brochureSlideUrls.length : brochureSlideIndex + 1);
       startBrochureSlideshow();
     });
     document.getElementById('brochure-frame').addEventListener('mouseenter', pauseBrochureSlideshow);
