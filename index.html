@@ -143,7 +143,7 @@
   <link rel="stylesheet" href="/assets/spmb-theme.css?v=20261126-03">
   <script src="/assets/registration-waves.js?v=20261127-01"></script>
 </head>
-<body class="min-h-screen bg-[#F8F9FA] text-slate-800">
+<body class="page-enter min-h-screen bg-[#F8F9FA] text-slate-800">
   <header id="site-header" class="no-print site-header">
     <div class="site-header-inner">
       <a href="https://www.smkpgricikoneng.sch.id/" class="site-brand" aria-label="Situs resmi SMK PGRI Cikoneng">
@@ -245,7 +245,6 @@
       <details class="requirements-disclosure">
         <summary class="requirements-summary">
           <span class="requirements-summary-copy">
-            <span class="section-eyebrow">SEBELUM MENDAFTAR</span>
             <h2 id="requirements-title" class="requirements-title">Persiapan Pendaftaran</h2>
             <span class="requirements-description">Checklist data dan berkas yang perlu disiapkan.</span>
           </span>
@@ -271,7 +270,6 @@
       </header>
       <div class="home-info-card location-card">
         <div class="location-copy">
-          <span class="location-eyebrow">KUNJUNGI KAMI</span>
           <h3>Panitia siap membantu</h3>
           <div class="location-detail">
             <span class="location-detail-icon" aria-hidden="true">
@@ -581,6 +579,7 @@
           </div>
           <div class="no-print px-5 py-8">
             <p id="form-error" class="mb-3 hidden text-center text-sm text-red-600" role="alert"></p>
+            <button id="form-retry-button" type="button" class="mx-auto mb-3 hidden min-h-12 w-full items-center justify-center rounded-full border border-red-200 bg-red-50 px-5 text-sm font-bold text-red-700 sm:w-auto" hidden>Coba Kirim Lagi</button>
             <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <button type="button" data-step-back="4" class="inline-flex items-center justify-center rounded-full border border-slate-200 px-7 py-3.5 text-sm font-bold text-slate-700">Kembali</button>
               <button id="submit-button" type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-orange-600 px-7 py-3.5 text-sm font-bold text-white shadow-md shadow-orange-600/20 transition hover:bg-orange-700 focus:outline-none focus:ring-4 focus:ring-orange-200 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto sm:min-w-64">
@@ -771,6 +770,7 @@
     let siteConfig = DEFAULT_SITE_CONFIG;
     let activeStepNumber = 1;
     let registrationConfirmed = false;
+    let isSubmitting = false;
     let revealObserver = null;
     let brochureSlideUrls = [];
     let brochureSlideIndex = 0;
@@ -1694,7 +1694,7 @@
           : control.value;
       });
       try {
-        sessionStorage.setItem(formDraftStorageKey, JSON.stringify({
+        localStorage.setItem(formDraftStorageKey, JSON.stringify({
           academicYear: siteConfig.academicYear,
           activeStep: activeStepNumber,
           values: values
@@ -1707,7 +1707,7 @@
     function restoreFormDraft() {
       let draft;
       try {
-        const savedDraft = sessionStorage.getItem(formDraftStorageKey);
+        const savedDraft = localStorage.getItem(formDraftStorageKey);
         if (!savedDraft) return;
         draft = JSON.parse(savedDraft);
       } catch (error) {
@@ -1715,7 +1715,7 @@
         return;
       }
       if (!draft || draft.academicYear !== siteConfig.academicYear || !draft.values) {
-        sessionStorage.removeItem(formDraftStorageKey);
+        localStorage.removeItem(formDraftStorageKey);
         return;
       }
 
@@ -1769,6 +1769,54 @@
         .filter(function (id) { return id && id !== error.id; });
       if (describedBy.length) control.setAttribute('aria-describedby', describedBy.join(' '));
       else control.removeAttribute('aria-describedby');
+    }
+
+    function validateFieldControl(control) {
+      if (!control || control.disabled || control.type === 'file') return true;
+      const value = String(control.value || '').trim();
+      const required = control.required;
+      if (required && !value) {
+        setFieldError(control, 'Bidang ini wajib diisi.');
+        return false;
+      }
+      if (!value) return true;
+
+      const exactDigitRules = {
+        nisn: [10, 'NISN harus tepat 10 digit angka.'],
+        studentNik: [16, 'NIK siswa harus tepat 16 digit angka.'],
+        familyCardNumber: [16, 'Nomor KK harus tepat 16 digit angka.'],
+        fatherNik: [16, 'NIK ayah harus tepat 16 digit angka.'],
+        motherNik: [16, 'NIK ibu harus tepat 16 digit angka.']
+      };
+      if (exactDigitRules[control.id]) {
+        const rule = exactDigitRules[control.id];
+        if (!/^\d+$/.test(value) || value.length !== rule[0]) {
+          setFieldError(control, rule[1]);
+          return false;
+        }
+      }
+
+      if (control.id === 'schoolOrigin' && value.length < 3) {
+        setFieldError(control, 'Tuliskan nama asal sekolah dengan lengkap.');
+        return false;
+      }
+      if (['studentPhone', 'fatherPhone', 'motherPhone'].includes(control.id)) {
+        const digits = value.replace(/\D/g, '');
+        if (digits.length < 10 || digits.length > 14) {
+          setFieldError(control, 'Nomor WhatsApp aktif harus berisi 10–14 digit angka.');
+          return false;
+        }
+      }
+      if (control.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+        setFieldError(control, 'Masukkan format email yang valid, misalnya nama@sekolah.com.');
+        return false;
+      }
+      if (control.tagName === 'SELECT' && required && !value) {
+        setFieldError(control, 'Pilih salah satu opsi yang tersedia.');
+        return false;
+      }
+      clearFieldError(control);
+      return true;
     }
 
     function maskConfirmationValue(value) {
@@ -2009,6 +2057,7 @@
     }
 
     function setActiveStep(stepNumber, moveFocus) {
+      const previousStep = activeStepNumber;
       activeStepNumber = stepNumber;
       formSteps.forEach(function (step, index) {
         const isActive = index + 1 === stepNumber;
@@ -2022,6 +2071,15 @@
       document.getElementById('step-count').textContent = stepNumber + '/4';
       document.querySelector('[role="progressbar"]').setAttribute('aria-valuenow', stepNumber);
       document.getElementById('step-progress-bar').style.width = (stepNumber * 25) + '%';
+
+      const activeStep = formSteps[stepNumber - 1];
+      activeStep.classList.remove('is-entering', 'slide-back');
+      void activeStep.offsetWidth;
+      activeStep.classList.add('is-entering');
+      if (stepNumber < previousStep) activeStep.classList.add('slide-back');
+      window.setTimeout(function () {
+        activeStep.classList.remove('is-entering', 'slide-back');
+      }, 420);
 
       [1, 2, 3, 4].forEach(function (number) {
         const indicator = document.getElementById('step-indicator-' + number);
@@ -2038,6 +2096,7 @@
     }
 
     function setLoading(loading) {
+      isSubmitting = loading;
       submitButton.disabled = loading;
       document.getElementById('submit-label').textContent = loading ? 'Mengirim data...' : 'Kirim Formulir Pendaftaran';
       document.getElementById('submit-spinner').classList.toggle('hidden', !loading);
@@ -2088,8 +2147,14 @@
     function validateCurrentStep(stepNumber) {
       const step = formSteps[stepNumber - 1];
       for (const control of step.querySelectorAll('input:not([type="file"]), select, textarea')) {
+        if (!validateFieldControl(control)) {
+          control.focus({ preventScroll: true });
+          control.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return false;
+        }
         if (!control.checkValidity()) {
-          control.reportValidity();
+          setFieldError(control, control.validity.typeMismatch ? 'Format isian belum sesuai.' : 'Periksa kembali isian ini.');
+          control.focus({ preventScroll: true });
           return false;
         }
       }
@@ -2148,6 +2213,7 @@
       submitButton.focus();
     });
     confirmationSubmitButton.addEventListener('click', function () {
+      if (isSubmitting) return;
       registrationConfirmed = true;
       modal.classList.add('hidden');
       modal.classList.remove('flex');
@@ -2165,9 +2231,14 @@
         input.value = input.value.replace(/\D/g, '');
       });
     });
-    ['fatherPhone', 'motherPhone'].forEach(function (id) {
-      document.getElementById(id).addEventListener('input', function (event) {
-        event.target.value = event.target.value.replace(/\D/g, '');
+    ['studentPhone', 'fatherPhone', 'motherPhone'].forEach(function (id) {
+      const control = document.getElementById(id);
+      if (!control) return;
+      control.addEventListener('input', function (event) {
+        let digits = event.target.value.replace(/\D/g, '');
+        if (digits.startsWith('62')) digits = '0' + digits.slice(2);
+        if (digits && !digits.startsWith('0')) digits = '0' + digits;
+        event.target.value = digits;
       });
     });
 
@@ -2236,9 +2307,17 @@
 
     setActiveStep(1, false);
 
+    document.getElementById('form-retry-button').addEventListener('click', function () {
+      if (isSubmitting) return;
+      registrationConfirmed = true;
+      form.requestSubmit();
+    });
+
     form.addEventListener('submit', async function (event) {
       event.preventDefault();
+      if (isSubmitting) return;
       formError.classList.add('hidden');
+      document.getElementById('form-retry-button').classList.add('hidden');
       if (!registrationConfirmed) {
         if (!validateAllSteps()) return;
         showRegistrationConfirmation();
@@ -2282,7 +2361,7 @@
         if (!result.registrationNumber || !result.portalPin || !result.summary) {
           throw new Error('Data tersimpan, tetapi kartu peserta belum dapat dibuat. Hubungi panitia.');
         }
-        sessionStorage.removeItem(formDraftStorageKey);
+        localStorage.removeItem(formDraftStorageKey);
         form.reset();
         initializeUploadStatuses();
         setActiveStep(1, false);
@@ -2300,7 +2379,10 @@
         }
         formError.textContent = error.message || 'Periksa koneksi internet dan coba kembali.';
         formError.classList.remove('hidden');
-        showModal('Pendaftaran Belum Terkirim', error.message || 'Periksa koneksi internet dan coba kembali.', false);
+        const retryButton = document.getElementById('form-retry-button');
+        retryButton.classList.remove('hidden');
+        retryButton.hidden = false;
+        showModal('Pendaftaran Belum Terkirim', error.message || 'Periksa koneksi internet dan coba kembali. Data yang sudah Anda isi tidak akan dihapus.', false);
       } finally {
         setLoading(false);
       }

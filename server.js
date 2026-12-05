@@ -6579,7 +6579,7 @@ app.get('/public-files/:fileName', function (request, response) {
 app.get('/', function (request, response) {
   response.sendFile(path.join(__dirname, 'index.html'));
 });
-app.get('/pendaftaran', function (request, response) {
+app.get(['/pendaftaran', '/pendaftaran/', '/pendaftaran.html'], function (request, response) {
   response.sendFile(path.join(__dirname, 'index.html'));
 });
 app.get('/dokumen', function (request, response) {

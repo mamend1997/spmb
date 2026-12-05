@@ -257,8 +257,7 @@
 
       <section id="selection-result-panel" class="selection-result-panel pending mt-5">
         <div class="selection-result-content">
-          <p id="selection-result-eyebrow" class="text-xs font-extrabold uppercase tracking-wider">Pengumuman Hasil Seleksi</p>
-          <h2 id="selection-result-title" class="mt-2"></h2>
+          <h2 id="selection-result-title"></h2>
           <p id="selection-score-text" class="mt-2 text-sm"></p>
           <p id="selection-note-text" class="mt-1 text-sm leading-6"></p>
           <a id="reenrollment-cta" class="reenrollment-cta" href="#payment-panel" hidden>Daftar Ulang</a>
@@ -288,25 +287,25 @@
         </div>
         <div class="portal-status-cards grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <article class="status-card portal-step-card">
-            <div class="portal-step-head"><span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Tahap 01</span><span id="registration-step-marker" class="portal-step-marker complete" aria-label="Selesai"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 20 20" fill="none"><path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            <div class="portal-step-head"><span id="registration-step-marker" class="portal-step-marker complete" aria-label="Selesai"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 20 20" fill="none"><path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
             <h3 class="mt-4 text-sm font-bold text-slate-800">Formulir Pendaftaran</h3>
             <p class="mt-1 text-xs font-semibold text-emerald-700">Terkirim & tersimpan</p>
             <p id="registered-at" class="mt-6 border-t border-slate-100 pt-3 text-[11px] text-slate-400"></p>
           </article>
           <article class="status-card portal-step-card" id="verification-step-card">
-            <div class="portal-step-head"><span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Tahap 02</span><span id="verification-step-marker" class="portal-step-marker current" aria-label="Sedang diproses">2</span></div>
+            <div class="portal-step-head"><span id="verification-step-marker" class="portal-step-marker current" aria-label="Sedang diproses">2</span></div>
             <h3 class="mt-4 text-sm font-bold text-slate-800">Verifikasi Berkas</h3>
             <p id="document-status" class="mt-1 text-xs font-semibold text-blue-700"></p>
             <p class="mt-6 border-t border-slate-100 pt-3 text-[11px] text-slate-400">Diperiksa oleh panitia</p>
           </article>
           <article class="status-card portal-step-card" id="selection-step-card">
-            <div class="portal-step-head"><span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Tahap 03</span><span id="selection-step-marker" class="portal-step-marker current" aria-label="Sedang diproses">3</span></div>
+            <div class="portal-step-head"><span id="selection-step-marker" class="portal-step-marker current" aria-label="Sedang diproses">3</span></div>
             <h3 class="mt-4 text-sm font-bold text-slate-800">Hasil Seleksi</h3>
             <p id="selection-status" class="mt-1 text-xs font-semibold text-blue-700"></p>
             <p class="mt-6 border-t border-slate-100 pt-3 text-[11px] text-slate-400">Pengumuman resmi sekolah</p>
           </article>
           <article class="status-card portal-step-card" id="reenrollment-step-card">
-            <div class="portal-step-head"><span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Tahap 04</span><span id="reenrollment-step-marker" class="portal-step-marker" aria-label="Menunggu">4</span></div>
+            <div class="portal-step-head"><span id="reenrollment-step-marker" class="portal-step-marker" aria-label="Menunggu">4</span></div>
             <h3 class="mt-4 text-sm font-bold text-slate-800">Daftar Ulang</h3>
             <p id="reenrollment-status" class="mt-1 text-xs font-semibold text-slate-600"></p>
             <p class="mt-6 border-t border-slate-100 pt-3 text-[11px] text-slate-400">Ikuti jadwal dari panitia</p>
@@ -784,7 +783,6 @@
         : isReserve ? 'ANDA MASUK DAFTAR CADANGAN'
           : isRejected ? 'ANDA DINYATAKAN TIDAK LULUS SELEKSI'
             : 'HASIL SELEKSI AKAN SEGERA DIRILIS');
-      showText('selection-result-eyebrow', isAccepted ? 'Pengumuman Hasil Seleksi' : 'Informasi Hasil Seleksi');
       document.getElementById('selection-score-text').textContent =
         application.selectionScore !== null && application.selectionScore !== ''
           ? 'Nilai seleksi: ' + application.selectionScore : '';
