@@ -101,12 +101,26 @@ test('registration page omits requested instructional helper text', function () 
     assert.doesNotMatch(formHtml, new RegExp(text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   });
 
-  test('registration page hides requested header and intro text', function () {
-    assert.match(formHtml, /<p hidden>Isi data dengan lengkap dan benar\. Anda dapat melanjutkan pengisian secara bertahap\.<\/p>/);
-    assert.match(formHtml, /<h1 id="page-title" hidden/);
-    assert.match(formHtml, /<p id="academic-year" hidden/);
-    assert.match(formHtml, /<p hidden class="mt-2 border-b border-slate-100 pb-4 text-sm leading-6 text-slate-500">Silahkan isi seluruh data diri calon peserta didik baru/);
-  });
+});
+
+test('registration page hides requested header and intro text', function () {
+  assert.doesNotMatch(formHtml, /Isi data dengan lengkap dan benar\. Anda dapat melanjutkan pengisian secara bertahap\./);
+  assert.match(formHtml, /<h1 id="page-title" hidden/);
+  assert.match(formHtml, /<p id="academic-year" hidden/);
+  assert.match(formHtml, /<p hidden class="mt-2 border-b border-slate-100 pb-4 text-sm leading-6 text-slate-500">Silahkan isi seluruh data diri calon peserta didik baru/);
+});
+
+test('registration title moves into the form box and uploads allow only JPG/PNG up to 1 MB', function () {
+  assert.match(formHtml, /<div class="mb-4 rounded-xl border border-orange-100 bg-orange-50 px-4 py-3 text-center">[\s\S]*?<h2[^>]*>Formulir Pendaftaran SPMB<\/h2>/);
+  assert.doesNotMatch(formHtml, /<div class="form-area-heading no-print">/);
+  assert.match(formHtml, /const allowed = \['image\/jpeg', 'image\/png'\]/);
+  assert.match(formHtml, /const maxKB = 1024/);
+  assert.match(formHtml, /input\.accept = '\.jpg,.jpeg,.png,image\/jpeg,image\/png'/);
+  assert.match(formHtml, /input\.dataset\.maxKb = '1024'/);
+  assert.doesNotMatch(formHtml, /Hanya angka \(tepat 10 digit\)/);
+  assert.doesNotMatch(formHtml, /Hubungi panitia penerima siswa baru SMK PGRI Cikoneng melalui WhatsApp\./);
+  assert.match(serverJs, /const extensions = \['jpg', 'jpeg', 'png'\]/);
+  assert.match(serverJs, /const maxKB = 1024/);
 });
 
 test('form card allows dropdown panels to overlap the help card without clipping', function () {

@@ -394,10 +394,6 @@
     </section>
 
     <section id="formulir" class="form-area">
-      <div class="form-area-heading no-print">
-        <h2>Formulir Pendaftaran SPMB</h2>
-        <p hidden>Isi data dengan lengkap dan benar. Anda dapat melanjutkan pengisian secara bertahap.</p>
-      </div>
     <section id="form-card" class="rounded-xl border border-slate-100 border-t-2 border-t-orange-500 bg-white shadow-[0_8px_30px_rgba(15,23,42,0.06)]">
       <div class="border-b border-slate-100 px-5 py-5 sm:px-6 sm:py-6">
         <h1 id="page-title" hidden class="text-lg font-extrabold leading-snug tracking-tight text-slate-900 sm:text-xl">FORMULIR PENDAFTARAN CALON PESERTA DIDIK BARU</h1>
@@ -407,6 +403,9 @@
 
       <form id="spmb-form" novalidate>
         <div class="no-print px-5 pt-5 sm:px-6">
+          <div class="mb-4 rounded-xl border border-orange-100 bg-orange-50 px-4 py-3 text-center">
+            <h2 class="text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">Formulir Pendaftaran SPMB</h2>
+          </div>
           <div class="mb-2 flex items-center justify-between gap-3 text-xs font-semibold text-slate-500">
             <span id="step-label">Tahap 1 dari 4: Pilihan</span>
             <span id="step-count">1/4</span>
@@ -474,7 +473,7 @@
             </div>
             <div class="field-row">
               <label class="field-label" for="nisn">NISN <span class="required-mark">*</span></label>
-              <div><input class="field-control digit-field" id="nisn" name="nisn" type="text" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 digit angka NISN" required><p class="helper">Hanya angka (tepat 10 digit)</p></div>
+              <div><input class="field-control digit-field" id="nisn" name="nisn" type="text" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 digit angka NISN" required></div>
             </div>
             <div class="field-row">
               <label class="field-label" for="studentNik">NIK Siswa <span class="required-mark">*</span></label>
@@ -618,27 +617,27 @@
           <div>
             <div class="field-row">
               <label class="field-label" for="studentPhoto">Pas Foto Calon Siswa (3×4)</label>
-              <div><input class="field-control file-input" id="studentPhoto" data-upload-key="studentPhoto" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png"><p class="helper">Wajib diunggah · JPG/PNG · maksimal 2 MB</p></div>
+              <div><input class="field-control file-input" id="studentPhoto" data-upload-key="studentPhoto" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png"><p class="helper">Wajib diunggah · JPG/PNG · maksimal 1 MB</p></div>
             </div>
             <div class="field-row">
               <label class="field-label" for="familyCardFile">Kartu Keluarga (KK)</label>
-              <div><input class="field-control file-input" id="familyCardFile" data-upload-key="familyCardFile" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"><p class="helper">Opsional · PDF/JPG/PNG · maksimal 2 MB</p></div>
+              <div><input class="field-control file-input" id="familyCardFile" data-upload-key="familyCardFile" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png"><p class="helper">Opsional · JPG/PNG · maksimal 1 MB</p></div>
             </div>
             <div class="field-row">
               <label class="field-label" for="birthCertificate">Akta Kelahiran</label>
-              <div><input class="field-control file-input" id="birthCertificate" data-upload-key="birthCertificate" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"><p class="helper">Opsional · PDF/JPG/PNG · maksimal 2 MB</p></div>
+              <div><input class="field-control file-input" id="birthCertificate" data-upload-key="birthCertificate" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png"><p class="helper">Opsional · JPG/PNG · maksimal 1 MB</p></div>
             </div>
             <div class="field-row">
               <label class="field-label" for="diploma">Ijazah / Surat Keterangan Lulus (SKL)</label>
-              <div><input class="field-control file-input" id="diploma" data-upload-key="diploma" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"><p class="helper">Opsional · PDF/JPG/PNG · maksimal 2 MB</p></div>
+              <div><input class="field-control file-input" id="diploma" data-upload-key="diploma" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png"><p class="helper">Opsional · JPG/PNG · maksimal 1 MB</p></div>
             </div>
             <div class="field-row">
               <label class="field-label" for="reportCard">Rapor Terakhir</label>
-              <div><input class="field-control file-input" id="reportCard" data-upload-key="reportCard" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"><p class="helper">Opsional · PDF/JPG/PNG · maksimal 2 MB</p></div>
+              <div><input class="field-control file-input" id="reportCard" data-upload-key="reportCard" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png"><p class="helper">Opsional · JPG/PNG · maksimal 1 MB</p></div>
             </div>
             <div class="field-row">
               <label class="field-label" for="sktm">SKTM (jika diperlukan)</label>
-              <div><input class="field-control file-input" id="sktm" data-upload-key="sktm" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"><p class="helper">Opsional · PDF/JPG/PNG · maksimal 2 MB</p></div>
+              <div><input class="field-control file-input" id="sktm" data-upload-key="sktm" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png"><p class="helper">Opsional · JPG/PNG · maksimal 1 MB</p></div>
             </div>
           </div>
           <div class="no-print px-5 py-8">
@@ -660,7 +659,6 @@
     <section id="help-card" class="no-print mt-6 flex w-full flex-col gap-5 rounded-xl border border-orange-100 border-t-4 border-t-orange-500 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-6">
       <div>
         <h2 class="text-lg font-bold text-slate-900">Butuh Bantuan atau Informasi SPMB?</h2>
-        <p class="mt-1 max-w-xl text-sm leading-6 text-slate-500">Hubungi panitia penerima siswa baru SMK PGRI Cikoneng melalui WhatsApp.</p>
       </div>
       <button id="contact-open-button" type="button" aria-haspopup="dialog" aria-controls="contact-dialog" class="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-green-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-green-700">
         <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.1 0C5.55 0 .22 5.33.22 11.9c0 2.1.55 4.15 1.6 5.96L.12 24l6.3-1.65a11.87 11.87 0 0 0 5.68 1.45h.01c6.56 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.48-8.42ZM12.1 21.78a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 0 1-1.52-5.25c0-5.46 4.45-9.9 9.91-9.9a9.83 9.83 0 0 1 7.01 2.9 9.84 9.84 0 0 1 2.9 7.01c0 5.46-4.45 9.9-9.92 9.9Zm5.44-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.88-.78-1.48-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.5 1.69.64.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg>
@@ -1927,8 +1925,8 @@
         row.hidden = documentConfig.active === false || !isScopedIn;
         input.required = documentConfig.active !== false && isScopedIn && documentConfig.required === true;
         input.disabled = documentConfig.active === false || !isScopedIn;
-        input.dataset.maxKb = String(documentConfig.maxKB || 2048);
-        input.accept = documentConfig.extensions.map(function (extension) { return '.' + extension; }).join(',');
+        input.dataset.maxKb = '1024';
+        input.accept = '.jpg,.jpeg,.png,image/jpeg,image/png';
         const label = row.querySelector('.field-label');
         if (label) {
           label.firstChild.textContent = documentConfig.name + ' ';
@@ -1949,8 +1947,7 @@
           input.insertAdjacentElement('afterend', helper);
         }
         helper.textContent = [documentConfig.description, input.required ? 'Wajib diunggah' : 'Opsional',
-          documentConfig.extensions.map(function (extension) { return extension.toUpperCase(); }).join('/'),
-          'maks. ' + (documentConfig.maxKB || 2048) + ' KB'].filter(Boolean).join(' · ');
+          'JPG/PNG', 'maks. 1 MB'].filter(Boolean).join(' · ');
       });
       document.querySelectorAll('#form-step-4 .field-row').forEach(function (row) {
         if (row.querySelector('[data-upload-key]') && !existingRows.has(row)) row.hidden = true;
@@ -2666,18 +2663,16 @@
           continue;
         }
         const type = file.type || mimeFromFileName(file.name);
-        const allowed = input.id === 'studentPhoto'
-          ? ['image/jpeg', 'image/png']
-          : ['application/pdf', 'image/jpeg', 'image/png'];
+        const allowed = ['image/jpeg', 'image/png'];
         if (!allowed.includes(type)) {
-          input.setCustomValidity(input.id === 'studentPhoto' ? 'Pas foto harus berformat JPG atau PNG.' : 'Berkas harus berformat PDF, JPG, atau PNG.');
+          input.setCustomValidity(input.id === 'studentPhoto' ? 'Pas foto harus berformat JPG atau PNG.' : 'Berkas harus berformat JPG atau PNG.');
           input.reportValidity();
           input.setCustomValidity('');
           return false;
         }
-        const maxKB = Number(input.dataset.maxKb || 2048);
+        const maxKB = 1024;
         if (!file.size || file.size > Math.min(maxFileSize, maxKB * 1024)) {
-          input.setCustomValidity('Ukuran berkas maksimal ' + Math.min(maxFileSize, maxKB * 1024) / 1024 + ' KB.');
+          input.setCustomValidity('Ukuran berkas maksimal 1 MB.');
           input.reportValidity();
           input.setCustomValidity('');
           return false;

@@ -1415,11 +1415,8 @@ function sanitizeDocumentRequirements(documents, waves, paths) {
     const name = String(document && document.name || '').trim();
     const wave = String(document && document.wave || '').trim();
     const registrationPath = String(document && document.registrationPath || '').trim();
-    const extensions = Array.isArray(document.extensions)
-      ? document.extensions.map(function (extension) { return String(extension).toLowerCase().replace(/^\./, ''); })
-        .filter(function (extension) { return allowedDocumentExtensions.includes(extension); })
-      : allowedDocumentExtensions.slice();
-    const maxKB = Number(document.maxKB || 2048);
+    const extensions = ['jpg', 'jpeg', 'png'];
+    const maxKB = 1024;
     if (!/^[a-z][a-zA-Z0-9_]{1,39}$/.test(key) || keys.has(key) || key === 'paymentProof') {
       throw new Error('Kunci dokumen tidak valid atau duplikat.');
     }
