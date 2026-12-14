@@ -269,7 +269,7 @@ test('trash page supports selection, icon actions, permanent-delete confirmation
 });
 
 test('admin filters use high-contrast colors and bounce animation for popups', function () {
-  assert.match(adminHtml, /\.application-filter-primary button \{[^}]*background: #fff;[^}]*color: #1f2937;/);
+  assert.match(adminHtml, /\.application-filter-primary button \{[^}]*background: #ea580c;[^}]*color: #fff;/);
   assert.match(adminHtml, /\.application-select-trigger \{[^}]*background: #fff !important;[^}]*color: #1f2937 !important;/);
   assert.match(adminHtml, /\.application-select-option \{[^}]*background: #fff;[^}]*color: #1f2937;/);
   assert.match(adminHtml, /\.application-date-range-day\.in-range \{[^}]*color: #9a3412;[^}]*background: #ffedd5;/);
@@ -289,6 +289,26 @@ test('activity log has clear history deletion, compact filters, and shared two-m
   assert.match(serverJs, /app\.delete\('\/api\/admin\/activity-log'/);
   assert.match(serverJs, /DELETE FROM admin_activity_log/);
   assert.match(serverJs, /request\.method === 'DELETE' && requestPath === '\/api\/admin\/activity-log'/);
+});
+
+test('contact person and WhatsApp gateway settings use clean labels, numeric phone input, and custom provider dropdown', function () {
+  assert.doesNotMatch(adminHtml, /Klik Tambah Contact Person, isi nama dan nomor WhatsApp/);
+  assert.doesNotMatch(adminHtml, /for="contact-label"/);
+  assert.match(adminHtml, /phone\.pattern = '\[0-9\]\*'/);
+  assert.match(adminHtml, /phone\.value = String\(contact\.phone \|\| ''\)\.replace\(\/\\D\/g, ''\)/);
+  assert.match(adminHtml, /whatsappTestPhone\.addEventListener\('keydown'/);
+  assert.match(adminHtml, /id="whatsapp-test-phone" type="tel" inputmode="numeric"/);
+  assert.match(adminHtml, /whatsappTestPhone\.value = whatsappTestPhone\.value\.replace\(\/\\D\/g, ''\)/);
+  assert.doesNotMatch(adminHtml, /Kelola penyedia, token, dan notifikasi WhatsApp/);
+  assert.doesNotMatch(adminHtml, /Pilih Fonnte untuk mengirim langsung lewat API/);
+  assert.doesNotMatch(adminHtml, /Token sudah tersimpan\. Kosongkan kolom/);
+  assert.doesNotMatch(adminHtml, /Tes memakai penyedia dan token yang sudah disimpan/);
+  assert.doesNotMatch(adminHtml, /Nomor tujuan dipilih berurutan/);
+  assert.doesNotMatch(adminHtml, /Untuk webhook kustom/);
+  assert.match(adminHtml, /'whatsapp-provider'/);
+  assert.match(adminHtml, /#whatsapp-settings-form \{ gap: 16px 14px/);
+  assert.match(adminHtml, /application-filter-primary button \{[^}]*background: #ea580c;[^}]*color: #fff;/);
+  assert.match(serverJs, /label === 'Contact Person SPMB' \? 'Contact Person'/);
 });
 
 test('backup, file manager, and old archive sections omit requested descriptive text', function () {

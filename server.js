@@ -132,7 +132,7 @@ const initialConfig = {
     { key: 'scholarshipInfo', title: 'Informasi Beasiswa', description: 'Informasi program beasiswa bagi calon peserta didik.', url: '/assets/informasi-beasiswa.pdf', order: 2 }
   ],
   documentsBannerUrl: '',
-  contactLabel: 'Contact Person SPMB',
+  contactLabel: 'Contact Person',
   contactUrl: 'https://www.whatsapp.com/channel/0029Vb5vsTk5q08lostxZx0a?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0DMTAwAHBkb2YCc3J0YwZhcHBfaWQPOTM2NjE5NzQzMzkyNDU5AAGnKRlnQlTl8Zcwxrv9_-3NNu7NbBwsiozxyRkf11nbPc6pCFDrXC0vCUiQIdk_aem_RMLiN4am9xgR0uZPPY41IQ',
   contactPersons: [],
   timelineEvents: [
@@ -897,7 +897,10 @@ function sanitizeConfig(input) {
     timelineEvents: sanitizeTimelineEvents(input.timelineEvents),
     faqs: sanitizeFaqs(input.faqs),
     schoolLocation: sanitizeSchoolLocation(input.schoolLocation),
-    contactLabel: String(input.contactLabel || '').trim(),
+    contactLabel: (function () {
+      const label = String(input.contactLabel || '').trim();
+      return label === 'Contact Person SPMB' ? 'Contact Person' : label || 'Contact Person';
+    })(),
     contactPersons: sanitizeContactPersons(input.contactPersons),
     registrationWaves: registrationWaves,
     reenrollmentPromotion: reenrollmentPromotion,

@@ -184,10 +184,10 @@
     .application-filter-primary { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; margin-top: 18px; }
     .application-filter-primary input,
     .application-filter-primary button { min-height: 40px; height: 40px; }
-    .application-filter-primary button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 1px solid #e5e7eb; border-radius: 12px; background: #fff; padding: 8px 16px; color: #1f2937; white-space: nowrap; }
+    .application-filter-primary button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 1px solid #ea580c; border-radius: 12px; background: #ea580c; padding: 8px 16px; color: #fff; white-space: nowrap; }
     .application-filter-primary button:hover,
-    .application-filter-primary button.is-open { border-color: #fed7aa; background: #fff; color: #111827; }
-    .application-filter-primary button svg { width: 17px; height: 17px; color: #ea580c; transition: transform .18s ease; }
+    .application-filter-primary button.is-open { border-color: #c2410c; background: #c2410c; color: #fff; }
+    .application-filter-primary button svg { width: 17px; height: 17px; color: #fff; transition: transform .18s ease; }
     .application-filter-primary button.is-open svg { transform: rotate(180deg); }
     .application-filter-panel { display: grid; grid-template-rows: 0fr; margin-top: 0; opacity: 0; overflow: visible; transition: grid-template-rows .22s ease, opacity .18s ease, margin-top .22s ease; }
     .application-filter-panel.is-open { grid-template-rows: 1fr; margin-top: 10px; opacity: 1; }
@@ -486,6 +486,20 @@
     .status-line.success { color: #067647; }
     details summary { cursor: pointer; font-weight: 700; }
     .settings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; margin-top: 12px; }
+    #whatsapp-settings-form { gap: 16px 14px; align-items: start; }
+    #whatsapp-settings-form label,
+    #whatsapp-settings-form .payment-check-control,
+    #whatsapp-settings-form legend,
+    #whatsapp-settings-form input,
+    #whatsapp-settings-form button,
+    #whatsapp-settings-form .status-line { font-size: 14px; }
+    #whatsapp-settings-form label,
+    #whatsapp-settings-form legend { margin: 0 0 6px; line-height: 1.45; }
+    #whatsapp-settings-form fieldset { margin: 0; padding: 14px; border: 1px solid #e5e7eb; border-radius: 12px; }
+    #whatsapp-settings-form .payment-check-control { min-height: 40px; padding: 7px 0; }
+    #whatsapp-settings-form .file-setting { align-items: center; gap: 10px; }
+    #whatsapp-settings-form .file-setting input { min-height: 40px; }
+    #whatsapp-settings-form .application-custom-select { min-width: 0; }
     .settings-grid .wide { grid-column: 1 / -1; }
     .wave-row { display: grid; grid-template-columns: minmax(160px, 1fr) minmax(140px, .7fr) minmax(130px, .7fr) auto; align-items: end; gap: 10px; margin-top: 10px; padding: 12px; border: 1px solid #e4e9f0; border-radius: 10px; }
     .wave-row label { margin: 0 0 5px; }
@@ -1004,10 +1018,8 @@
             </div>
             <h2 class="wide" data-master-section="contactPersons">Contact Person WhatsApp</h2>
             <div id="contact-person-settings" class="wide master-group" data-master-section="contactPersons">
-              <label for="contact-label">Nama tombol Contact Person</label>
-              <input id="contact-label" maxlength="60" required>
               <div class="section-heading">
-                <div><h2>Daftar Kontak WhatsApp di Beranda</h2><p>Klik Tambah Contact Person, isi nama dan nomor WhatsApp (08... atau +62...), lalu klik Simpan Pengaturan.</p></div>
+                <div><h2>Daftar Kontak WhatsApp di Beranda</h2></div>
                 <button id="add-contact-person-button" class="secondary" type="button">Tambah Contact Person</button>
               </div>
               <div id="contact-person-rows"></div>
@@ -1059,18 +1071,15 @@
             <div class="wide" data-master-section="academicYear">
               <label for="academic-year">Tahun pelajaran aktif</label>
               <input id="academic-year" placeholder="2027/2028" readonly>
-              <p class="helper">Untuk memulai tahun baru, pendaftar aktif tahun ini akan dipindahkan ke arsip.</p>
               <button id="open-academic-year-dialog" class="secondary" type="button" style="margin-top:10px">Mulai Tahun Pelajaran Baru</button>
             </div>
             <h2 class="wide" id="master-programs" data-master-section="programs">Program Studi</h2>
             <div class="wide master-group" data-master-section="programs">
-              <p>Daftar ini menjadi pilihan pada formulir. Deskripsi, keterampilan, dan peluang karier akan ditampilkan di beranda.</p>
               <div id="programs-list"></div>
               <button id="add-program-button" class="secondary" type="button" style="margin-top:10px">Tambah Program Studi</button>
             </div>
             <h2 class="wide" id="master-classes" data-master-section="classes">Kelas</h2>
             <div class="wide master-group" data-master-section="classes">
-              <p>Daftarkan kelas yang dapat dipilih untuk siswa berstatus Diterima/Lulus. Siswa yang belum lulus tidak dapat ditetapkan ke kelas.</p>
               <div id="classes-list"></div>
               <button id="add-class-button" class="secondary" type="button" style="margin-top:10px">Tambah Kelas</button>
             </div>
@@ -1187,14 +1196,13 @@
 
       <section id="whatsapp-page" class="card section admin-page" hidden>
         <div class="section-heading">
-          <div><h2>WhatsApp Gateway</h2><p>Kelola penyedia, token, dan notifikasi WhatsApp secara terpisah dari pengaturan Form Pendaftaran.</p></div>
+          <div><h2>WhatsApp Gateway</h2></div>
         </div>
         <form id="whatsapp-settings-form" class="settings-grid">
-          <p class="wide">Pilih Fonnte untuk mengirim langsung lewat API, atau Webhook untuk memakai integrasi kustom. Token hanya disimpan server dan tidak dikirim ke halaman publik.</p>
           <label class="payment-check-control"><input id="whatsapp-enabled" type="checkbox"> Aktifkan notifikasi WhatsApp</label>
           <div><label for="whatsapp-provider">Penyedia gateway</label><select id="whatsapp-provider"><option value="fonnte">Fonnte</option><option value="webhook">Webhook kustom</option></select></div>
           <div class="wide" id="whatsapp-webhook-url-field"><label for="whatsapp-webhook-url">URL webhook (HTTPS)</label><input id="whatsapp-webhook-url" type="url" placeholder="https://domain-anda.example/webhook" autocomplete="url"></div>
-          <div class="wide"><label id="whatsapp-token-label" for="whatsapp-webhook-token">Token API Fonnte</label><input id="whatsapp-webhook-token" type="password" maxlength="1000" placeholder="Tempel token API Fonnte" autocomplete="new-password"><p id="whatsapp-token-status" class="helper">Token disimpan di server. Kosongkan untuk mempertahankan token tersimpan.</p></div>
+          <div class="wide"><label id="whatsapp-token-label" for="whatsapp-webhook-token">Token API Fonnte</label><input id="whatsapp-webhook-token" type="password" maxlength="1000" placeholder="Tempel token API Fonnte" autocomplete="new-password"><p id="whatsapp-token-status" class="helper"></p></div>
           <label class="payment-check-control"><input id="whatsapp-clear-token" type="checkbox"> Hapus token tersimpan</label>
           <fieldset class="wide">
             <legend>Notifikasi otomatis</legend>
@@ -1208,15 +1216,11 @@
           <div class="wide">
             <label for="whatsapp-test-phone">Nomor WhatsApp tujuan tes</label>
             <div class="file-setting">
-              <input id="whatsapp-test-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="081234567890">
+              <input id="whatsapp-test-phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="081234567890">
               <button id="whatsapp-test-button" class="secondary" type="button" data-permission-menu="whatsapp" data-permission-action="edit">Kirim Pesan Tes</button>
             </div>
-            <p class="helper">Tes memakai penyedia dan token yang sudah disimpan. Pada Fonnte, respons berhasil berarti pesan masuk antrean Fonnte.</p>
             <p id="whatsapp-test-status" class="status-line" role="status"></p>
           </div>
-          <p class="wide">Fonnte mengirim melalui <code>https://api.fonnte.com/send</code>. Simpan token API dari dashboard Fonnte, aktifkan perangkat WhatsApp di akun, lalu gunakan tes. Pastikan pesan benar-benar diterima di WhatsApp tujuan.</p>
-          <p class="wide">Nomor tujuan dipilih berurutan: WhatsApp calon siswa, lalu ayah, lalu ibu bila nomor sebelumnya kosong. Webhook tidak menerima notifikasi bila tidak ada nomor tujuan.</p>
-          <p class="wide">Untuk webhook kustom, payload berisi <code>event</code>, <code>to</code>, <code>message</code>, dan <code>data</code>; token dikirim sebagai Bearer. Kegagalan pengiriman dicatat pada log server.</p>
           <button id="save-whatsapp-settings-button" type="submit">Simpan Pengaturan Gateway</button>
         </form>
         <p id="whatsapp-settings-status" class="status-line" role="status"></p>
@@ -2103,7 +2107,6 @@
         saveSettingsButton.hidden = !mayEdit;
         saveSettingsButton.disabled = !mayEdit;
         document.getElementById('settings-form').noValidate = sectionKey === 'contactPersons';
-        document.getElementById('contact-label').required = sectionKey === 'contactPersons';
         document.querySelectorAll('#contact-person-settings [data-contact-person-name], #contact-person-settings [data-contact-person-phone]')
           .forEach(function (control) { control.required = sectionKey === 'contactPersons'; });
         const activeSections = Array.from(document.querySelectorAll('[data-master-section="' + sectionKey + '"]'));
@@ -3256,12 +3259,20 @@
         name.value = contact.name || '';
         const phone = document.createElement('input');
         phone.type = 'tel';
-        phone.maxLength = 20;
+        phone.maxLength = 14;
         phone.required = true;
-        phone.inputMode = 'tel';
-        phone.placeholder = '08xxxxxxxxxx atau +628xxxxxxxxxx';
+        phone.inputMode = 'numeric';
+        phone.pattern = '[0-9]*';
+        phone.placeholder = '081234567890';
+        phone.addEventListener('keydown', function (event) {
+          if (event.ctrlKey || event.metaKey || event.altKey || event.key.length !== 1) return;
+          if (!/[0-9]/.test(event.key)) event.preventDefault();
+        });
+        phone.addEventListener('input', function () {
+          phone.value = phone.value.replace(/\D/g, '').slice(0, 14);
+        });
         phone.dataset.contactPersonPhone = 'true';
-        phone.value = contact.phone || '';
+        phone.value = String(contact.phone || '').replace(/\D/g, '').slice(0, 14);
         const remove = document.createElement('button');
         remove.type = 'button';
         remove.className = 'secondary field-delete';
@@ -3306,7 +3317,6 @@
       }
       document.getElementById('page-title').value = config.pageTitle || '';
       document.getElementById('academic-year').value = config.academicYear || '';
-      document.getElementById('contact-label').value = config.contactLabel || '';
       renderContactPersonRows(config.contactPersons || []);
       renderTimelineRows(config.timelineEvents || []);
       renderFaqRows(config.faqs || []);
@@ -3329,8 +3339,8 @@
       document.getElementById('whatsapp-webhook-url').value = whatsapp.webhookUrl || '';
       document.getElementById('whatsapp-webhook-token').value = '';
       document.getElementById('whatsapp-token-status').textContent = whatsapp.tokenConfigured
-        ? 'Token sudah tersimpan. Kosongkan kolom untuk mempertahankannya.'
-        : 'Belum ada token tersimpan.';
+        ? ''
+        : '';
       document.getElementById('whatsapp-clear-token').checked = false;
       updateWhatsAppProviderUI();
       document.querySelectorAll('[data-whatsapp-event]').forEach(function (checkbox) {
@@ -3524,6 +3534,14 @@
         : 'Kosongkan untuk mempertahankan token tersimpan';
     }
     document.getElementById('whatsapp-provider').addEventListener('change', updateWhatsAppProviderUI);
+    const whatsappTestPhone = document.getElementById('whatsapp-test-phone');
+    whatsappTestPhone.addEventListener('keydown', function (event) {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.key.length !== 1) return;
+      if (!/[0-9]/.test(event.key)) event.preventDefault();
+    });
+    whatsappTestPhone.addEventListener('input', function () {
+      whatsappTestPhone.value = whatsappTestPhone.value.replace(/\D/g, '').slice(0, 14);
+    });
 
     function statusSelect(values, current) {
       const select = document.createElement('select');
@@ -3683,7 +3701,8 @@
     function enhanceAdminApplicationSelects() {
       [
         'application-year-filter', 'application-wave-filter', 'application-path-filter',
-        'application-major-filter', 'status-filter', 'payment-status-filter', 'application-sort-filter'
+        'application-major-filter', 'status-filter', 'payment-status-filter', 'application-sort-filter',
+        'whatsapp-provider'
       ].forEach(function (id) {
         enhanceAdminApplicationSelect(document.getElementById(id));
       });
@@ -6583,7 +6602,6 @@
             registrationPrintTitleLines: [1, 2, 3].map(function (lineNumber) {
               return document.getElementById('registration-print-title-line-' + lineNumber).value.trim();
             }),
-            contactLabel: document.getElementById('contact-label').value.trim(),
             contactPersons: getContactPersonRows(),
             timelineEvents: getTimelineRows(),
             faqs: getFaqRows(),
