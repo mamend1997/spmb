@@ -278,6 +278,19 @@ test('admin filters use high-contrast colors and bounce animation for popups', f
   assert.match(adminHtml, /@media \(prefers-reduced-motion: reduce\)/);
 });
 
+test('sidebar collapse control sits beside the Dashboard label', function () {
+  assert.match(adminHtml, /<div class="sidebar-dashboard-row">[\s\S]*?<button type="button" class="active" data-page-target="dashboard-page"[\s\S]*?<button id="sidebar-collapse-toggle"/);
+  assert.match(adminHtml, /\.sidebar-dashboard-row \{ display: flex;/);
+  assert.match(adminHtml, /\.sidebar-dashboard-row > \[data-page-target="dashboard-page"\] \{ flex: 1 1 auto;/);
+});
+
+test('profile menu uses solid neutral actions and profile dialogs omit helper descriptions', function () {
+  assert.match(adminHtml, /\.profile-menu button \{[^}]*background: #fff;/);
+  assert.match(adminHtml, /\.profile-menu button:hover \{[^}]*background: #dbeafe;/);
+  assert.doesNotMatch(adminHtml, /Perbarui nama dan foto yang ditampilkan pada akun admin\./);
+  assert.doesNotMatch(adminHtml, /Gunakan password minimal 12 karakter\./);
+});
+
 test('activity log has clear history deletion, compact filters, and shared two-month date range', function () {
   assert.doesNotMatch(adminHtml, /Riwayat perubahan yang dilakukan melalui akun admin, tanpa menyimpan isi data formulir\./);
   assert.doesNotMatch(adminHtml, /id="reload-activity-button"/);
@@ -309,6 +322,31 @@ test('contact person and WhatsApp gateway settings use clean labels, numeric pho
   assert.match(adminHtml, /#whatsapp-settings-form \{ gap: 16px 14px/);
   assert.match(adminHtml, /application-filter-primary button \{[^}]*background: #ea580c;[^}]*color: #fff;/);
   assert.match(serverJs, /label === 'Contact Person SPMB' \? 'Contact Person'/);
+});
+
+test('master-data descriptions are removed and applicant selected dropdown options use soft blue', function () {
+  const removedText = [
+    'Promo ini berlaku untuk pendaftar pertama pada tahun ajaran aktif.',
+    'Maksimal 6 foto.',
+    'Atur nama tahap, keterangan, tanggal, status, dan urutan tampil.',
+    'Jawaban ditampilkan pada beranda.',
+    'Bagian ini tidak ditampilkan di beranda sampai ada informasi yang diisi.',
+    'Kelola dokumen yang ditampilkan pada halaman Dokumen publik',
+    'Pilih gambar kop lama atau susun kop',
+    'Baris tahun pelajaran bawaan',
+    'Ukuran isi cetak menggunakan 14 pt',
+    'ID tujuan disimpan di server.',
+    'Apps Script harus dijalankan sebagai pemilik',
+    'Kosongkan untuk memakai SPREADSHEET_ID',
+    'Berkas siswa disalin ke folder privat',
+    'Kelola akun admin dan hak akses menu',
+    'Pemilik selalu memiliki akses penuh.'
+  ];
+  removedText.forEach(function (text) {
+    assert.doesNotMatch(adminHtml, new RegExp(text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  });
+  assert.doesNotMatch(adminHtml, /id="reload-users-button"/);
+  assert.match(adminHtml, /\.application-select-option\.is-selected \{[^}]*color: #1d4ed8;[^}]*background: #dbeafe;/);
 });
 
 test('backup, file manager, and old archive sections omit requested descriptive text', function () {
