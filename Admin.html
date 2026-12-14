@@ -178,8 +178,10 @@
     .application-filter-primary { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; margin-top: 18px; }
     .application-filter-primary input,
     .application-filter-primary button { min-height: 40px; height: 40px; }
-    .application-filter-primary button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 8px 16px; border-radius: 12px; white-space: nowrap; }
-    .application-filter-primary button svg { width: 17px; height: 17px; transition: transform .18s ease; }
+    .application-filter-primary button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 1px solid #e5e7eb; border-radius: 12px; background: #fff; padding: 8px 16px; color: #1f2937; white-space: nowrap; }
+    .application-filter-primary button:hover,
+    .application-filter-primary button.is-open { border-color: #fed7aa; background: #fff; color: #111827; }
+    .application-filter-primary button svg { width: 17px; height: 17px; color: #ea580c; transition: transform .18s ease; }
     .application-filter-primary button.is-open svg { transform: rotate(180deg); }
     .application-filter-panel { display: grid; grid-template-rows: 0fr; margin-top: 0; opacity: 0; overflow: visible; transition: grid-template-rows .22s ease, opacity .18s ease, margin-top .22s ease; }
     .application-filter-panel.is-open { grid-template-rows: 1fr; margin-top: 10px; opacity: 1; }
@@ -190,44 +192,47 @@
     .application-filter-actions button { min-height: 38px; padding: 7px 13px; border-radius: 10px; }
     .application-custom-select { position: relative; min-width: 0; }
     .application-native-select { position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; opacity: 0 !important; pointer-events: none !important; }
-    .application-select-trigger { display: flex; width: 100%; height: 40px; min-height: 40px; align-items: center; justify-content: space-between; gap: 8px; overflow: hidden; border: 1px solid #d5dce7; border-radius: 12px; background: #fff; padding: 8px 11px; color: #172033; font: inherit; font-size: 13px; text-align: left; cursor: pointer; transition: border-color .18s ease, box-shadow .18s ease, background .18s ease; }
+    .application-select-trigger { display: flex; width: 100%; height: 40px; min-height: 40px; align-items: center; justify-content: space-between; gap: 8px; overflow: hidden; border: 1px solid #e5e7eb; border-radius: 12px; background: #fff !important; padding: 8px 11px; color: #1f2937 !important; font: inherit; font-size: 13px; text-align: left; cursor: pointer; transition: border-color .18s ease, box-shadow .18s ease, background .18s ease; }
     .application-select-trigger:hover,
     .application-select-trigger.is-open { border-color: #fb923c; background: #fffaf5; box-shadow: 0 0 0 3px #f973161c; }
     .application-select-trigger:focus-visible { border-color: #ea580c; outline: none; box-shadow: 0 0 0 3px #f9731629; }
     .application-select-trigger:disabled { color: #94a3b8; background: #f8fafc; cursor: not-allowed; }
     .application-select-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .application-select-chevron { width: 16px; height: 16px; flex: 0 0 16px; color: #94a3b8; transition: transform .18s ease, color .18s ease; }
+    .application-select-trigger .application-select-chevron { color: #ea580c; }
     .application-select-trigger.is-open .application-select-chevron { color: #ea580c; transform: rotate(180deg); }
     .application-select-panel { position: absolute; top: calc(100% + 7px); left: 0; right: 0; z-index: 90; max-height: 250px; overflow-y: auto; padding: 6px; border: 1px solid #fed7aa; border-radius: 12px; background: #fff; box-shadow: 0 16px 40px #33415530; opacity: 0; pointer-events: none; transform: translateY(-7px) scale(.985); visibility: hidden; transition: opacity .16s ease, transform .16s ease, visibility .16s ease; }
-    .application-select-panel.is-open { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); visibility: visible; }
-    .application-select-option { display: block; width: 100%; border: 0; border-radius: 8px; background: transparent; padding: 9px 10px; color: #334155; font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+    .application-select-panel.is-open { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); visibility: visible; animation: popup-bounce-in 380ms cubic-bezier(.34,1.56,.64,1) both; }
+    .application-select-option { display: block; width: 100%; border: 0; border-radius: 8px; background: #fff; padding: 9px 10px; color: #1f2937; font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
     .application-select-option:hover,
     .application-select-option.is-active { color: #c2410c; background: #fff7ed; }
     .application-select-option.is-selected { color: #c2410c; background: #ffedd5; font-weight: 700; }
     .application-date-range { position: relative; min-width: 0; }
     .application-date-range-label { display: block; margin: 0 0 5px; color: #475467; font-size: 12px; font-weight: 700; }
-    .application-date-range-trigger { display: flex; width: 100%; height: 40px; min-height: 40px; align-items: center; justify-content: space-between; gap: 8px; border: 1px solid #d5dce7; border-radius: 12px; background: #fff; padding: 8px 11px; color: #172033; font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+    .application-date-range-trigger { display: flex; width: 100%; height: 40px; min-height: 40px; align-items: center; justify-content: space-between; gap: 8px; border: 1px solid #e5e7eb; border-radius: 12px; background: #fff !important; padding: 8px 11px; color: #1f2937 !important; font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
     .application-date-range-trigger:hover,
     .application-date-range-trigger.is-open { border-color: #fb923c; background: #fffaf5; box-shadow: 0 0 0 3px #f973161c; }
     .application-date-range-trigger svg { width: 17px; height: 17px; color: #ea580c; }
     .application-date-range-panel { position: absolute; top: calc(100% + 7px); right: 0; z-index: 100; width: min(680px, calc(100vw - 32px)); padding: 16px; border: 1px solid #fed7aa; border-radius: 16px; background: #fff; box-shadow: 0 20px 55px #33415533; opacity: 0; pointer-events: none; transform: translateY(-8px) scale(.985); visibility: hidden; transition: opacity .18s ease, transform .18s ease, visibility .18s ease; }
-    .application-date-range-panel.is-open { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); visibility: visible; }
+    .application-date-range-panel.is-open { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); visibility: visible; animation: popup-bounce-in 380ms cubic-bezier(.34,1.56,.64,1) both; }
     .application-date-range-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-    .application-date-range-header button { width: 34px; min-height: 34px; padding: 0; border-radius: 10px; color: #475467; background: #f8fafc; font-size: 20px; }
+    .application-date-range-header button { width: 34px; min-height: 34px; padding: 0; border: 1px solid #e5e7eb; border-radius: 10px; color: #ea580c; background: #fff; font-size: 20px; }
     .application-date-range-months { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
     .application-date-range-month h3 { margin: 0 0 10px; color: #172033; font-size: 14px; text-align: center; }
     .application-date-range-weekdays,
     .application-date-range-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
     .application-date-range-weekdays span { padding: 4px 0; color: #94a3b8; font-size: 10px; font-weight: 700; text-align: center; }
-    .application-date-range-day { min-height: 34px; border: 0; border-radius: 8px; padding: 0; color: #334155; background: transparent; font-size: 12px; }
+    .application-date-range-day { min-height: 34px; border: 0; border-radius: 8px; padding: 0; color: #1f2937; background: #fff; font-size: 12px; }
     .application-date-range-day:hover { color: #c2410c; background: #fff7ed; }
-    .application-date-range-day.in-range { color: #c2410c; background: #ffedd5; border-radius: 0; }
+    .application-date-range-day.in-range { color: #9a3412; background: #ffedd5; border-radius: 0; }
     .application-date-range-day.range-start,
     .application-date-range-day.range-end { color: #fff; background: #ea580c; border-radius: 8px; font-weight: 800; }
     .application-date-range-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #edf0f4; }
     .application-date-range-summary { color: #475467; font-size: 12px; font-weight: 700; }
     .application-date-range-actions { display: flex; gap: 8px; }
     .application-date-range-actions button { min-height: 38px; padding: 7px 13px; border-radius: 10px; }
+    .application-date-range-actions button.secondary { border: 1px solid #e5e7eb; color: #1f2937; background: #fff; }
+    #application-date-range-apply { color: #fff; background: #ea580c; }
     .filters .filter-date { display: grid; gap: 4px; color: #64748b; font-size: 11px; font-weight: 700; }
     .trash-select-checkbox { width: 18px !important; min-width: 18px; min-height: 18px !important; margin: 0; accent-color: #ea580c; cursor: pointer; }
     .trash-actions { display: flex; align-items: center; gap: 7px; }
@@ -493,7 +498,21 @@
     .brochure-slide-admin button { width: 100%; min-height: 34px; padding: 6px 9px; font-size: 12px; }
     .sync-banner { margin-top: 14px; padding: 12px 14px; border-radius: 9px; background: #f1f5f9; color: #475467; font-size: 12px; }
     dialog { width: min(100% - 24px, 860px); max-height: 90vh; padding: 0; overflow: auto; border: 0; border-radius: 16px; box-shadow: 0 24px 80px #10182840; }
+    dialog[open] { animation: popup-bounce-in 380ms cubic-bezier(.34,1.56,.64,1) both; transform-origin: center; }
     dialog::backdrop { background: #10182880; }
+    dialog[open]::backdrop { animation: popup-backdrop-fade 220ms ease-out both; }
+    @keyframes popup-bounce-in {
+      0% { opacity: 0; transform: translateY(12px) scale(.88); }
+      62% { opacity: 1; transform: translateY(-2px) scale(1.03); }
+      82% { transform: translateY(1px) scale(.992); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes popup-backdrop-fade { from { opacity: 0; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      dialog[open] { animation: popup-fade-in 180ms ease-out both; }
+      dialog[open]::backdrop { animation: popup-backdrop-fade 180ms ease-out both; }
+    }
+    @keyframes popup-fade-in { from { opacity: 0; } to { opacity: 1; } }
     .dialog-content { padding: 22px; }
     .dialog-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
     .revision-field-selection { margin: 14px 0; padding: 12px; border: 1px solid #dbe3ec; border-radius: 10px; }

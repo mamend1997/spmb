@@ -268,6 +268,16 @@ test('trash page supports selection, icon actions, permanent-delete confirmation
   assert.match(serverJs, /setInterval\(runTrashRetention, 24 \* 60 \* 60 \* 1000\)/);
 });
 
+test('admin filters use high-contrast colors and bounce animation for popups', function () {
+  assert.match(adminHtml, /\.application-filter-primary button \{[^}]*background: #fff;[^}]*color: #1f2937;/);
+  assert.match(adminHtml, /\.application-select-trigger \{[^}]*background: #fff !important;[^}]*color: #1f2937 !important;/);
+  assert.match(adminHtml, /\.application-select-option \{[^}]*background: #fff;[^}]*color: #1f2937;/);
+  assert.match(adminHtml, /\.application-date-range-day\.in-range \{[^}]*color: #9a3412;[^}]*background: #ffedd5;/);
+  assert.match(adminHtml, /\.application-date-range-day\.range-start,[\s\S]*?color: #fff;[^}]*background: #ea580c;/);
+  assert.match(adminHtml, /dialog\[open\] \{ animation: popup-bounce-in/);
+  assert.match(adminHtml, /@media \(prefers-reduced-motion: reduce\)/);
+});
+
 test('numeric custom fields with choices render as dropdowns and reject nonnumeric values', function () {
   assert.match(indexHtml, /field\.type === 'select' \|\| \(field\.type === 'number' && field\.options\.length > 0\)/);
   assert.match(adminHtml, /field\.type === 'select' \|\| \(field\.type === 'number' && field\.options\.length > 0\)/);

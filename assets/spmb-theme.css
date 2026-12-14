@@ -57,6 +57,41 @@ body {
   to { opacity: 1; transform: translateX(0); }
 }
 
+@keyframes popup-bounce-in {
+  0% { opacity: 0; transform: translateY(12px) scale(.88); }
+  62% { opacity: 1; transform: translateY(-2px) scale(1.03); }
+  82% { transform: translateY(1px) scale(.992); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes popup-backdrop-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popup-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+dialog[open] {
+  animation: popup-bounce-in 380ms cubic-bezier(.34,1.56,.64,1) both;
+  transform-origin: center;
+}
+
+dialog[open]::backdrop {
+  animation: popup-backdrop-fade 220ms ease-out both;
+}
+
+#modal:not(.hidden) {
+  animation: popup-backdrop-fade 220ms ease-out both;
+}
+
+#modal:not(.hidden) > div {
+  animation: popup-bounce-in 380ms cubic-bezier(.34,1.56,.64,1) both;
+  transform-origin: center;
+}
+
 svg,
 .ui-icon {
   width: 20px !important;
@@ -423,6 +458,13 @@ header.site-header {
   .brochure-carousel-dot {
     transition: none;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog[open],
+  #modal:not(.hidden) > div { animation: popup-fade-in 180ms ease-out both; }
+  dialog[open]::backdrop,
+  #modal:not(.hidden) { animation: popup-backdrop-fade 180ms ease-out both; }
 }
 
 .form-area {

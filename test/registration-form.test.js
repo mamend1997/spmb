@@ -5,6 +5,7 @@ const test = require('node:test');
 
 const formHtml = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 const serverJs = fs.readFileSync(path.join(__dirname, '..', 'server.js'), 'utf8');
+const themeCss = fs.readFileSync(path.join(__dirname, '..', 'assets', 'spmb-theme.css'), 'utf8');
 
 test('all four registration steps expose clickable navigation buttons', function () {
   const targets = Array.from(formHtml.matchAll(
@@ -56,6 +57,12 @@ test('registration dropdowns use an accessible custom component with keyboard su
   assert.match(formHtml, /panel\.className = 'custom-dropdown-panel'/);
   assert.match(formHtml, /document\.querySelectorAll\('#spmb-form select'\)/);
   assert.match(formHtml, /fieldParents\[4\]\.querySelectorAll\('\.file-input'\)[\s\S]*?enhanceCustomDropdowns\(\)/);
+});
+
+test('public popups use bounce animation with reduced-motion fallback', function () {
+  assert.match(themeCss, /#modal:not\(\.hidden\) > div \{/);
+  assert.match(themeCss, /@keyframes popup-bounce-in/);
+  assert.match(themeCss, /@media \(prefers-reduced-motion: reduce\)/);
 });
 
 test('birth date picker supports month and year selection without scrolling the page', function () {
