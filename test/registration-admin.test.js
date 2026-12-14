@@ -291,6 +291,24 @@ test('activity log has clear history deletion, compact filters, and shared two-m
   assert.match(serverJs, /request\.method === 'DELETE' && requestPath === '\/api\/admin\/activity-log'/);
 });
 
+test('backup, file manager, and old archive sections omit requested descriptive text', function () {
+  assert.doesNotMatch(adminHtml, /Snapshot mencakup database, dokumen pendaftar, dan file publik sekolah\./);
+  assert.doesNotMatch(adminHtml, /Kelola dokumen unggahan pendaftar yang tersimpan di Railway\./);
+  assert.doesNotMatch(adminHtml, /Hapus dokumen di tabel ini hanya menghapus file lokal Railway/);
+  assert.doesNotMatch(adminHtml, /Menghapus satu arsip berarti menghapus seluruh snapshot tersebut/);
+  assert.doesNotMatch(adminHtml, /Backup terbaru dilindungi agar selalu tersisa satu snapshot/);
+  assert.doesNotMatch(adminHtml, /backup tersedia\./);
+  assert.doesNotMatch(adminHtml, /file ditemukan\./);
+  assert.doesNotMatch(adminHtml, /berkas pendaftar tercatat/);
+  assert.doesNotMatch(adminHtml, /Backup otomatis berjalan setiap 24 jam/);
+  assert.match(adminHtml, /<h2>Backup Data<\/h2>/);
+  assert.match(adminHtml, /id="create-backup-button"/);
+  assert.match(adminHtml, /<h2>Manajer File<\/h2>/);
+  assert.match(adminHtml, /id="file-manager-search"/);
+  assert.match(adminHtml, /<h3>Arsip Backup Lama<\/h3>/);
+  assert.match(adminHtml, /#backups-page \.section-heading > button,[\s\S]*?width: 100%;/);
+});
+
 test('numeric custom fields with choices render as dropdowns and reject nonnumeric values', function () {
   assert.match(indexHtml, /field\.type === 'select' \|\| \(field\.type === 'number' && field\.options\.length > 0\)/);
   assert.match(adminHtml, /field\.type === 'select' \|\| \(field\.type === 'number' && field\.options\.length > 0\)/);

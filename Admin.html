@@ -481,6 +481,7 @@
       #print-applicant-summary .print-summary-letterhead-fallback[hidden] { display: none !important; }
     }
     .status-line { min-height: 22px; margin: 10px 0 0; font-size: 13px; }
+    .status-line:empty { display: none; }
     .status-line.error { color: #b42318; }
     .status-line.success { color: #067647; }
     details summary { cursor: pointer; font-weight: 700; }
@@ -543,6 +544,8 @@
       body { padding: 12px 10px 32px; }
       .login-card { margin: 8vh auto; padding: 22px; }
       .topbar, .section-heading { align-items: flex-start; flex-direction: column; }
+      #backups-page .section-heading > button,
+      #file-manager-page .section-heading > button { width: 100%; }
       .topbar { padding: 16px; }
       .admin-topbar { flex-direction: row; align-items: center; padding: 10px 14px; }
       .admin-brand { gap: 9px; font-size: 12px; }
@@ -919,7 +922,7 @@
 
       <section id="backups-page" class="card section admin-page" hidden>
         <div class="section-heading">
-          <div><h2>Backup Data</h2><p>Snapshot mencakup database, dokumen pendaftar, dan file publik sekolah.</p></div>
+          <div><h2>Backup Data</h2></div>
           <button id="create-backup-button" type="button" disabled>Buat Backup Sekarang</button>
         </div>
         <p id="backup-status" class="status-line" role="status"></p>
@@ -934,11 +937,10 @@
 
       <section id="file-manager-page" class="card section admin-page" hidden>
         <div class="section-heading">
-          <div><h2>Manajer File</h2><p>Kelola dokumen unggahan pendaftar yang tersimpan di Railway.</p></div>
+          <div><h2>Manajer File</h2></div>
           <button id="reload-file-manager-button" class="secondary" type="button">Muat Ulang</button>
         </div>
-        <p id="file-manager-summary" class="helper"></p>
-        <p class="helper">Hapus dokumen di tabel ini hanya menghapus file lokal Railway dan catatan berkas. File Google Drive tetap ada; arsip backup lama dapat dihapus terpisah di bawah.</p>
+        <p id="file-manager-summary" class="helper" hidden></p>
         <div class="filters">
           <input id="file-manager-search" type="search" placeholder="Cari nama, nomor pendaftaran, atau nama file" aria-label="Cari file pendaftar">
         </div>
@@ -956,11 +958,10 @@
             <button id="file-manager-next" class="secondary" type="button">Berikutnya</button>
           </div>
         </div>
-        <div class="section-heading" style="margin-top:30px">
-          <div><h3>Arsip Backup Lama</h3><p class="helper">Menghapus satu arsip berarti menghapus seluruh snapshot tersebut, bukan hanya file pendaftar. File Google Drive tidak terpengaruh.</p></div>
+        <div class="section-heading" style="margin-top:16px">
+          <div><h3>Arsip Backup Lama</h3></div>
           <button id="reload-file-manager-backups-button" class="secondary" type="button">Muat Ulang Backup</button>
         </div>
-        <p class="helper">Backup terbaru dilindungi agar selalu tersisa satu snapshot untuk pemulihan.</p>
         <p id="file-manager-backup-status" class="status-line" role="status"></p>
         <div class="table-wrap">
           <table class="admin-simple-table">
@@ -6120,10 +6121,7 @@
         body.appendChild(row);
       });
 
-      document.getElementById('file-manager-summary').textContent =
-        Number(result.totalFiles || 0).toLocaleString('id-ID') + ' berkas pendaftar tercatat · ' +
-        formatManagedFileSize(result.totalBytes) +
-        ' total ukuran file (perkiraan; tidak termasuk database, file situs, atau backup).';
+      document.getElementById('file-manager-summary').textContent = '';
       document.getElementById('file-manager-pagination').textContent =
         'Halaman ' + result.page + ' dari ' + result.totalPages + ' · ' +
         Number(result.matchingFiles || 0).toLocaleString('id-ID') + ' hasil';
@@ -6133,7 +6131,7 @@
 
     async function loadFileManager(page) {
       if (page !== undefined) fileManagerPage = page;
-      setStatus('file-manager-status', 'Memuat file pendaftar...', '');
+      setStatus('file-manager-status', '', '');
       try {
         const query = new URLSearchParams({
           page: String(fileManagerPage),
@@ -6142,7 +6140,7 @@
         const result = await api('/api/admin/file-manager?' + query.toString());
         if (fileManagerPage > result.totalPages) return loadFileManager(result.totalPages);
         renderManagedFiles(result);
-        setStatus('file-manager-status', result.matchingFiles + ' file ditemukan.', '');
+        setStatus('file-manager-status', '', '');
         return true;
       } catch (error) {
         setStatus('file-manager-status', error.message || 'File gagal dimuat.', 'error');
@@ -6210,12 +6208,11 @@
     }
 
     async function loadFileManagerBackups() {
-      setStatus('file-manager-backup-status', 'Memuat arsip backup...', '');
+      setStatus('file-manager-backup-status', '', '');
       try {
         const result = await api('/api/admin/backups');
         renderManagedBackupArchives(result.backups || [], result.configured, result.latestBackupId || '');
-        setStatus('file-manager-backup-status',
-          (result.backups || []).length + ' arsip backup tersedia.', '');
+        setStatus('file-manager-backup-status', '', '');
         return true;
       } catch (error) {
         setStatus('file-manager-backup-status', error.message || 'Arsip backup gagal dimuat.', 'error');
@@ -6337,15 +6334,15 @@
     }
 
     async function loadBackups() {
-      setStatus('backup-status', 'Memuat daftar backup...', '');
+      setStatus('backup-status', '', '');
       try {
         const result = await api('/api/admin/backups');
         renderBackups(result.backups || [], result.configured);
         document.getElementById('create-backup-button').disabled = !result.configured;
         document.getElementById('backup-configuration-note').textContent = result.configured
-          ? 'Backup otomatis berjalan setiap 24 jam dan menyimpan ' + result.retentionCount + ' versi terakhir.'
+          ? ''
           : 'Backup belum aktif. Pasang volume kedua (contoh mount path /app/backups), lalu set BACKUP_DIR=/app/backups di Railway. Pastikan berbeda dari STORAGE_DIR, kemudian deploy ulang.';
-        setStatus('backup-status', (result.backups || []).length + ' backup tersedia.', '');
+        setStatus('backup-status', '', '');
       } catch (error) {
         setStatus('backup-status', error.message || 'Daftar backup gagal dimuat.', 'error');
       }
@@ -7411,7 +7408,7 @@
     document.getElementById('create-backup-button').addEventListener('click', async function () {
       const button = this;
       button.disabled = true;
-      setStatus('backup-status', 'Membuat snapshot data...', '');
+      setStatus('backup-status', '', '');
       try {
         const result = await api('/api/admin/backups', { method: 'POST' });
         await loadBackups();
