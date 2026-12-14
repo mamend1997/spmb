@@ -500,8 +500,9 @@ main > div[role="tablist"] a:hover {
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
-  overflow: hidden;
-  overflow-x: clip;
+  position: relative;
+  z-index: 2;
+  overflow: visible;
   border: 1px solid rgb(255 255 255 / 85%) !important;
   border-top: 5px solid #f97316 !important;
   border-image: none !important;
@@ -602,6 +603,8 @@ main > div[role="tablist"] a:hover {
 }
 
 #help-card {
+  position: relative;
+  z-index: 1;
   border: 1px solid #fed7aa !important;
   border-top: 4px solid #f97316 !important;
   border-image: none !important;

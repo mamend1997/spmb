@@ -73,6 +73,13 @@ test('help card stays inside the form area so it shares the form width', functio
   assert.match(formHtml, /id="form-card" class="[^"]*rounded-xl/);
 });
 
+test('form card allows dropdown panels to overlap the help card without clipping', function () {
+  const themeCss = fs.readFileSync(path.join(__dirname, '..', 'assets', 'spmb-theme.css'), 'utf8');
+  assert.match(themeCss, /#form-card \{[\s\S]*?overflow: visible;/);
+  assert.match(themeCss, /#form-card \{[\s\S]*?z-index: 2;/);
+  assert.match(themeCss, /#help-card \{[\s\S]*?z-index: 1;/);
+});
+
 test('saved configs automatically receive recommendation fields added by this release', function () {
   assert.match(serverJs, /recommendationKeys[\s\S]*?initialConfig\.formFields\.filter[\s\S]*?configuredKeys/);
   assert.match(serverJs, /fields\.push\(structuredClone\(field\)\)/);
