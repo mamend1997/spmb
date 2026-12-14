@@ -57,6 +57,16 @@ test('registration dropdowns use an accessible custom component with keyboard su
   assert.match(formHtml, /document\.querySelectorAll\('#spmb-form select'\)/);
 });
 
+test('birth date picker supports month and year selection without scrolling the page', function () {
+  assert.match(formHtml, /monthSelect\.setAttribute\('aria-label', 'Pilih bulan'\)/);
+  assert.match(formHtml, /yearSelect\.setAttribute\('aria-label', 'Pilih tahun'\)/);
+  assert.match(formHtml, /for \(let year = minimumYear; year <= maximumYear; year \+= 1\)/);
+  assert.match(formHtml, /event\.preventDefault\(\);\s*event\.stopPropagation\(\);/);
+  assert.match(formHtml, /previous\.addEventListener\('click', function \(event\)/);
+  assert.match(formHtml, /next\.addEventListener\('click', function \(event\)/);
+  assert.match(formHtml, /button\.addEventListener\('click', function \(event\)/);
+});
+
 test('help card stays inside the form area so it shares the form width', function () {
   assert.match(formHtml, /<section id="formulir" class="form-area">[\s\S]*?<section id="help-card"[\s\S]*?<\/section>\s*<\/section>/);
   assert.match(formHtml, /id="help-card" class="[^"]*w-full/);

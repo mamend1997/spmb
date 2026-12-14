@@ -68,15 +68,23 @@
     .date-picker-panel { position: absolute; z-index: 30; top: calc(100% + .45rem); right: 0; width: min(19rem, calc(100vw - 2rem)); padding: .85rem; border: 1px solid #fed7aa; border-radius: 1rem; background: #fff; box-shadow: 0 16px 40px #33415530; }
     .date-picker-panel[hidden] { display: none; }
     .date-picker-header { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .75rem; }
+    .date-picker-selectors { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: .4rem; margin-bottom: .75rem; }
+    .date-picker-select { width: 100%; min-height: 38px; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; padding: 7px 30px 7px 10px; color: #334155; font: inherit; font-size: .78rem; font-weight: 700; cursor: pointer; }
+    .date-picker-select:hover { border-color: #fb923c; background: #fffaf5; }
+    .date-picker-select:focus-visible { border-color: #ea580c; outline: 2px solid #ffedd5; }
     .date-picker-title { font-size: .875rem; font-weight: 800; color: #1e293b; }
     .date-picker-nav { display: inline-grid; width: 2rem; height: 2rem; place-items: center; border: 1px solid #e2e8f0; border-radius: .65rem; background: #fff; color: #475569; cursor: pointer; }
     .date-picker-nav:hover { border-color: #fb923c; background: #fff7ed; color: #c2410c; }
+    .date-picker-nav:focus-visible { border-color: #ea580c; outline: 2px solid #ffedd5; }
     .date-picker-weekdays, .date-picker-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .2rem; }
     .date-picker-weekdays span { padding: .25rem 0; color: #94a3b8; font-size: .68rem; font-weight: 700; text-align: center; }
     .date-picker-day { min-height: 2.15rem; border: 0; border-radius: .65rem; background: transparent; color: #334155; cursor: pointer; font-size: .78rem; }
     .date-picker-day:hover { background: #fff7ed; color: #c2410c; }
     .date-picker-day.is-selected { background: #ea580c; color: #fff; font-weight: 800; }
     .date-picker-day.is-today:not(.is-selected) { box-shadow: inset 0 0 0 1px #fb923c; color: #c2410c; }
+    @media (max-width: 479px) {
+      .date-picker-panel { right: 0; left: auto; width: min(19rem, calc(100vw - 2.5rem)); }
+    }
     .field-row { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 13fr); gap: 1.25rem; align-items: start; padding: 1.05rem 1.5rem; border-bottom: 1px solid #f0f1f3; }
     .field-row:last-child { border-bottom: 0; }
     .field-label { padding-top: .68rem; font-size: .875rem; font-weight: 600; color: #374151; }
@@ -2151,8 +2159,30 @@
       const wrapper = input.closest('.date-picker-wrap');
       const button = wrapper.querySelector('[data-date-picker-button]');
       const panel = wrapper.querySelector('[data-date-picker-panel]');
-      let visibleMonth = new Date();
+      let visibleMonth = new Date(2010, 0, 1);
       let selectedIso = '';
+      const minimumYear = 2005;
+      const maximumYear = 2015;
+
+      function preventCalendarScroll(event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+
+      function setVisibleMonth(year, month) {
+        const normalized = new Date(year, month, 1);
+        let targetYear = normalized.getFullYear();
+        let targetMonth = normalized.getMonth();
+        if (targetYear < minimumYear) {
+          targetYear = minimumYear;
+          targetMonth = 0;
+        } else if (targetYear > maximumYear) {
+          targetYear = maximumYear;
+          targetMonth = 11;
+        }
+        visibleMonth = new Date(targetYear, targetMonth, 1);
+        render();
+      }
 
       function render() {
         panel.replaceChildren();
@@ -2163,15 +2193,32 @@
         previous.className = 'date-picker-nav';
         previous.textContent = '‹';
         previous.setAttribute('aria-label', 'Bulan sebelumnya');
-        const title = document.createElement('strong');
-        title.className = 'date-picker-title';
-        title.textContent = visibleMonth.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
         const next = document.createElement('button');
         next.type = 'button';
         next.className = 'date-picker-nav';
         next.textContent = '›';
         next.setAttribute('aria-label', 'Bulan berikutnya');
-        header.append(previous, title, next);
+        header.append(previous, next);
+
+        const selectors = document.createElement('div');
+        selectors.className = 'date-picker-selectors';
+        const monthSelect = document.createElement('select');
+        monthSelect.className = 'date-picker-select';
+        monthSelect.setAttribute('aria-label', 'Pilih bulan');
+        const monthNames = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+          'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+        monthNames.forEach(function (name, index) {
+          monthSelect.appendChild(new Option(name, String(index)));
+        });
+        monthSelect.value = String(visibleMonth.getMonth());
+        const yearSelect = document.createElement('select');
+        yearSelect.className = 'date-picker-select';
+        yearSelect.setAttribute('aria-label', 'Pilih tahun');
+        for (let year = minimumYear; year <= maximumYear; year += 1) {
+          yearSelect.appendChild(new Option(String(year), String(year)));
+        }
+        yearSelect.value = String(visibleMonth.getFullYear());
+        selectors.append(monthSelect, yearSelect);
 
         const weekdays = document.createElement('div');
         weekdays.className = 'date-picker-weekdays';
@@ -2198,7 +2245,8 @@
           dayButton.setAttribute('aria-label', date.toLocaleDateString('id-ID', { dateStyle: 'long' }));
           if (iso === selectedIso) dayButton.classList.add('is-selected');
           if (iso === new Date().toISOString().slice(0, 10)) dayButton.classList.add('is-today');
-          dayButton.addEventListener('click', function () {
+          dayButton.addEventListener('click', function (event) {
+            preventCalendarScroll(event);
             const parts = iso.split('-');
             input.value = parts[2] + '/' + parts[1] + '/' + parts[0];
             input.dataset.isoValue = iso;
@@ -2210,15 +2258,27 @@
           });
           days.appendChild(dayButton);
         }
-        previous.addEventListener('click', function () {
-          visibleMonth = new Date(year, month - 1, 1);
-          render();
+        previous.addEventListener('click', function (event) {
+          preventCalendarScroll(event);
+          setVisibleMonth(year, month - 1);
         });
-        next.addEventListener('click', function () {
-          visibleMonth = new Date(year, month + 1, 1);
-          render();
+        next.addEventListener('click', function (event) {
+          preventCalendarScroll(event);
+          setVisibleMonth(year, month + 1);
         });
-        panel.append(header, weekdays, days);
+        monthSelect.addEventListener('change', function (event) {
+          preventCalendarScroll(event);
+          setVisibleMonth(Number(yearSelect.value), Number(monthSelect.value));
+        });
+        yearSelect.addEventListener('change', function (event) {
+          preventCalendarScroll(event);
+          setVisibleMonth(Number(yearSelect.value), Number(monthSelect.value));
+        });
+        [previous, next].forEach(function (control) {
+          control.addEventListener('pointerdown', preventCalendarScroll);
+          control.addEventListener('mousedown', preventCalendarScroll);
+        });
+        panel.append(header, selectors, weekdays, days);
       }
 
       function syncFromInput() {
@@ -2226,7 +2286,9 @@
         input.dataset.isoValue = selectedIso;
         if (selectedIso) {
           const parts = selectedIso.split('-');
-          visibleMonth = new Date(Number(parts[0]), Number(parts[1]) - 1, 1);
+          const selectedYear = Number(parts[0]);
+          const safeYear = Math.min(maximumYear, Math.max(minimumYear, selectedYear));
+          visibleMonth = new Date(safeYear, Number(parts[1]) - 1, 1);
         }
       }
 
@@ -2235,7 +2297,8 @@
         const iso = parseCustomDate(input.value);
         if (iso) input.value = iso.split('-').reverse().join('/');
       });
-      button.addEventListener('click', function () {
+      button.addEventListener('click', function (event) {
+        preventCalendarScroll(event);
         syncFromInput();
         render();
         panel.hidden = !panel.hidden;
@@ -2247,6 +2310,8 @@
           button.setAttribute('aria-expanded', 'false');
         }
       });
+      button.addEventListener('pointerdown', preventCalendarScroll);
+      button.addEventListener('mousedown', preventCalendarScroll);
       button.setAttribute('aria-expanded', 'false');
     }
 
