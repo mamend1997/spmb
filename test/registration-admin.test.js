@@ -272,8 +272,8 @@ test('admin filters use high-contrast colors and bounce animation for popups', f
   assert.match(adminHtml, /\.application-filter-primary button \{[^}]*background: #ea580c;[^}]*color: #fff;/);
   assert.match(adminHtml, /\.application-select-trigger \{[^}]*background: #fff !important;[^}]*color: #1f2937 !important;/);
   assert.match(adminHtml, /\.application-select-option \{[^}]*background: #fff;[^}]*color: #1f2937;/);
-  assert.match(adminHtml, /\.application-date-range-day\.in-range \{[^}]*color: #9a3412;[^}]*background: #ffedd5;/);
-  assert.match(adminHtml, /\.application-date-range-day\.range-start,[\s\S]*?color: #fff;[^}]*background: #ea580c;/);
+  assert.match(adminHtml, /\.section \.application-date-range-day\.in-range \{[^}]*color: #1e40af;[^}]*background: #dbeafe;/);
+  assert.match(adminHtml, /\.section \.application-date-range-day\.range-start,[\s\S]*?color: #fff;[^}]*background: #2563eb;/);
   assert.match(adminHtml, /dialog\[open\] \{ animation: popup-bounce-in/);
   assert.match(adminHtml, /@media \(prefers-reduced-motion: reduce\)/);
   assert.match(adminHtml, /#applications-page \.application-select-option,[\s\S]*?background-image: none !important;/);
@@ -367,10 +367,23 @@ test('master-data descriptions are removed and applicant selected dropdown optio
     assert.match(adminHtml, /id="sync-banner" class="sync-banner" role="status" hidden/);
     assert.match(adminHtml, /id="applications-status" class="status-line" role="status" hidden/);
     assert.doesNotMatch(adminHtml, /setStatus\('applications-status', 'Belum ada data pendaftar\.'/);
+    assert.doesNotMatch(adminHtml, /Belum ada data pendaftar\./);
     assert.doesNotMatch(adminHtml, /Sheets belum terhubung: atur URL Apps Script dan token di Railway/);
+    assert.doesNotMatch(adminHtml, /Drive belum aktif: cek URL\/token Apps Script di Railway dan Folder ID di Master Data → Google Drive & Sheets/);
   });
   assert.doesNotMatch(adminHtml, /id="reload-users-button"/);
   assert.match(adminHtml, /\.application-select-option\.is-selected \{[^}]*color: #1d4ed8;[^}]*background: #dbeafe;/);
+});
+
+test('date range pickers use a neutral blue calendar palette across admin modules', function () {
+  const dateRangeStyles = adminHtml.slice(
+    adminHtml.indexOf('.application-date-range-trigger { display: flex'),
+    adminHtml.indexOf('.filters .filter-date')
+  );
+  assert.match(dateRangeStyles, /\.section \.application-date-range-day\.in-range \{[^}]*background: #dbeafe;/);
+  assert.match(dateRangeStyles, /\.section \.application-date-range-day\.range-start,[\s\S]*?background: #2563eb;/);
+  assert.match(dateRangeStyles, /#application-date-range-apply,[\s\S]*?#activity-date-range-apply \{[^}]*background: #2563eb;/);
+  assert.doesNotMatch(dateRangeStyles, /#(?:ea580c|fb923c|f97316|f43f5e|fff7ed|ffedd5|fed7aa|c2410c|9a3412)\b/i);
 });
 
 test('backup, file manager, and old archive sections omit requested descriptive text', function () {
