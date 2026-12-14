@@ -246,7 +246,7 @@ test('applicant filters use a compact toggle panel, custom dropdowns, and two-mo
   assert.match(adminHtml, /id="application-filter-panel" class="application-filter-panel" hidden/);
   assert.match(adminHtml, /id="application-filter-reset"/);
   assert.match(adminHtml, /function enhanceAdminApplicationSelect\(select\)/);
-  assert.match(adminHtml, /function initializeAdminDateRange\(\)/);
+  assert.match(adminHtml, /function initializeAdminDateRange\(options\)/);
   assert.match(adminHtml, /renderMonth\(new Date\(visibleMonth\.getFullYear\(\), visibleMonth\.getMonth\(\) \+ 1, 1\)\)/);
   assert.match(adminHtml, /application-date-range-summary/);
   assert.match(adminHtml, /application-date-range-actions/);
@@ -276,6 +276,19 @@ test('admin filters use high-contrast colors and bounce animation for popups', f
   assert.match(adminHtml, /\.application-date-range-day\.range-start,[\s\S]*?color: #fff;[^}]*background: #ea580c;/);
   assert.match(adminHtml, /dialog\[open\] \{ animation: popup-bounce-in/);
   assert.match(adminHtml, /@media \(prefers-reduced-motion: reduce\)/);
+});
+
+test('activity log has clear history deletion, compact filters, and shared two-month date range', function () {
+  assert.doesNotMatch(adminHtml, /Riwayat perubahan yang dilakukan melalui akun admin, tanpa menyimpan isi data formulir\./);
+  assert.doesNotMatch(adminHtml, /id="reload-activity-button"/);
+  assert.match(adminHtml, /id="delete-all-activity-button"/);
+  assert.match(adminHtml, /id="activity-delete-confirm-dialog"/);
+  assert.match(adminHtml, /id="activity-date-range-trigger"/);
+  assert.match(adminHtml, /initializeAdminDateRange\(\{\s*prefix: 'activity'/);
+  assert.match(adminHtml, /activity-filter-grid/);
+  assert.match(serverJs, /app\.delete\('\/api\/admin\/activity-log'/);
+  assert.match(serverJs, /DELETE FROM admin_activity_log/);
+  assert.match(serverJs, /request\.method === 'DELETE' && requestPath === '\/api\/admin\/activity-log'/);
 });
 
 test('numeric custom fields with choices render as dropdowns and reject nonnumeric values', function () {

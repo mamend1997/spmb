@@ -770,6 +770,7 @@ app.use(function blockRequestsDuringRestore(request, response, next) {
 app.use('/api/admin', function trackAdminActivity(request, response, next) {
   const isMutation = ['POST', 'PUT', 'PATCH', 'DELETE'].includes(request.method);
   const requestPath = String(request.originalUrl || '').split('?')[0];
+  if (request.method === 'DELETE' && requestPath === '/api/admin/activity-log') return next();
   const isSensitiveRead = request.method === 'GET' &&
     (requestPath === '/api/admin/export.csv' || requestPath === '/api/admin/export.xlsx' ||
       /^\/api\/admin\/applications\/[^/]+\/sensitive-data$/.test(requestPath));
@@ -5234,6 +5235,11 @@ app.get('/api/admin/activity-log', requireAdmin, requirePermission('activityLog'
     LIMIT 500
   `).all(...values);
   response.json({ entries: entries, matchedCount: entries.length });
+});
+
+app.delete('/api/admin/activity-log', requireAdmin, requirePermission('activityLog', 'delete'), function (request, response) {
+  const deleted = database.prepare('DELETE FROM admin_activity_log').run();
+  response.json({ status: 'success', count: deleted.changes });
 });
 
 app.get('/api/admin/file-manager', requireAdmin, requireOwner, function (request, response) {
