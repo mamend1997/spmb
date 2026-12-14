@@ -1348,6 +1348,25 @@
     </div>
   </dialog>
 
+  <dialog id="account-delete-confirm-dialog" aria-labelledby="account-delete-confirm-title">
+    <div class="dialog-content">
+      <div class="dialog-heading">
+        <div>
+          <h2 id="account-delete-confirm-title">Hapus Akun?</h2>
+          <p id="account-delete-confirm-context"></p>
+        </div>
+      </div>
+      <p>Akun akan dihapus permanen dan seluruh sesinya dicabut. Ketik <strong>HAPUS</strong> untuk melanjutkan.</p>
+      <label for="account-delete-confirm-input">Konfirmasi</label>
+      <input id="account-delete-confirm-input" type="text" autocomplete="off" maxlength="5" placeholder="HAPUS">
+      <p id="account-delete-confirm-status" class="status-line" role="status"></p>
+      <div class="dialog-actions">
+        <button id="cancel-account-delete" class="secondary" type="button">Batal</button>
+        <button id="confirm-account-delete" type="button" style="background:#b42318" disabled>Hapus Akun</button>
+      </div>
+    </div>
+  </dialog>
+
   <dialog id="bulk-selection-dialog" aria-labelledby="bulk-selection-title">
     <div class="dialog-content">
       <div class="dialog-heading">
@@ -1592,6 +1611,10 @@
     const portalPinDialog = document.getElementById('portal-pin-dialog');
     const profileDialog = document.getElementById('profile-dialog');
     const passwordDialog = document.getElementById('password-dialog');
+    const accountDeleteDialog = document.getElementById('account-delete-confirm-dialog');
+    const accountDeleteInput = document.getElementById('account-delete-confirm-input');
+    const accountDeleteConfirmButton = document.getElementById('confirm-account-delete');
+    let pendingAccountDelete = null;
     const programs = [
       'MANAJEMEN PERKANTORAN DAN LAYANAN BISNIS (MPLB)',
       'AKUNTANSI DAN KEUANGAN LEMBAGA (AKL)',
@@ -5904,23 +5927,14 @@
         remove.hidden = currentUser.role !== 'owner';
         remove.disabled = isCurrentUser || currentUser.role !== 'owner';
         remove.addEventListener('click', async function () {
-          const confirmation = prompt(
-            'Akun ' + user.username + ' akan dihapus permanen dan seluruh sesinya dicabut. ' +
-            'Ketik HAPUS untuk melanjutkan:'
-          );
-          if (confirmation !== 'HAPUS') return;
-          remove.disabled = true;
-          try {
-            const result = await api('/api/admin/users/' + user.id, {
-              method: 'DELETE',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ confirmation: 'HAPUS' })
-            });
-            if (await loadUsers()) setStatus('accounts-status', result.message, 'success');
-          } catch (error) {
-            setStatus('accounts-status', error.message || 'Akun gagal dihapus.', 'error');
-            remove.disabled = false;
-          }
+          pendingAccountDelete = { user: user, button: remove };
+          document.getElementById('account-delete-confirm-context').textContent =
+            'Akun ' + user.username + ' akan dihapus permanen.';
+          accountDeleteInput.value = '';
+          accountDeleteConfirmButton.disabled = true;
+          setStatus('account-delete-confirm-status', '', '');
+          accountDeleteDialog.showModal();
+          accountDeleteInput.focus();
         });
         actions.append(save, reset, remove);
         [account, makeCell(displayName), makeCell(role), makeCell(active), actions].forEach(function (cell) {
@@ -5929,6 +5943,34 @@
         body.appendChild(row);
       });
     }
+
+    accountDeleteInput.addEventListener('input', function () {
+      accountDeleteConfirmButton.disabled = accountDeleteInput.value !== 'HAPUS';
+    });
+    document.getElementById('cancel-account-delete').addEventListener('click', function () {
+      accountDeleteDialog.close();
+    });
+    accountDeleteConfirmButton.addEventListener('click', async function () {
+      if (!pendingAccountDelete || accountDeleteInput.value !== 'HAPUS') return;
+      accountDeleteConfirmButton.disabled = true;
+      pendingAccountDelete.button.disabled = true;
+      try {
+        const result = await api('/api/admin/users/' + pendingAccountDelete.user.id, {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ confirmation: 'HAPUS' })
+        });
+        accountDeleteDialog.close();
+        if (await loadUsers()) setStatus('accounts-status', result.message, 'success');
+      } catch (error) {
+        setStatus('account-delete-confirm-status', error.message || 'Akun gagal dihapus.', 'error');
+        accountDeleteConfirmButton.disabled = false;
+        pendingAccountDelete.button.disabled = false;
+      }
+    });
+    accountDeleteDialog.addEventListener('close', function () {
+      pendingAccountDelete = null;
+    });
 
     async function loadAll() {
       try {

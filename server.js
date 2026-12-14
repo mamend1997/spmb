@@ -164,6 +164,11 @@ const initialConfig = {
     { key: 'wave', label: 'Gelombang Pendaftaran', type: 'select', step: 1, required: true, active: true, order: 1, placeholder: 'Pilih Gelombang Pendaftaran...', helpText: '' },
     { key: 'registrationPath', label: 'Jalur Pendaftaran', type: 'select', step: 1, required: true, active: true, order: 2, placeholder: 'Pilih Jalur Pendaftaran...', helpText: '' },
     { key: 'major', label: 'Program Studi / Konsentrasi Keahlian', type: 'select', step: 1, required: true, active: true, order: 3, placeholder: 'Pilih Program Studi...', helpText: '' },
+    { key: 'recommendation', label: 'Rekomendasi', type: 'select', step: 1, required: true, active: true, order: 4, placeholder: 'Pilih Rekomendasi...', helpText: '', options: ['Media Sosial', 'Teman', 'Alumni', 'Guru', 'Lain-lain'], custom: true },
+    { key: 'friendName', label: 'Nama Teman', type: 'text', step: 1, required: false, active: true, order: 5, placeholder: 'Masukkan nama teman', helpText: '', custom: true },
+    { key: 'alumniName', label: 'Nama Alumni', type: 'text', step: 1, required: false, active: true, order: 6, placeholder: 'Masukkan nama alumni', helpText: '', custom: true },
+    { key: 'teacherName', label: 'Nama Guru', type: 'text', step: 1, required: false, active: true, order: 7, placeholder: 'Masukkan nama guru', helpText: '', custom: true },
+    { key: 'otherRecommendation', label: 'Rekomendasi Lain-lain', type: 'text', step: 1, required: false, active: true, order: 8, placeholder: 'Masukkan rekomendasi lainnya', helpText: '', custom: true },
     { key: 'studentName', label: 'Nama Lengkap Siswa', type: 'text', step: 2, required: true, active: true, order: 1, placeholder: 'Masukkan nama lengkap siswa', helpText: '' },
     { key: 'nisn', label: 'NISN', type: 'number', step: 2, required: true, active: true, order: 2, placeholder: '10 digit angka NISN', helpText: 'Hanya angka (tepat 10 digit)' },
     { key: 'studentNik', label: 'NIK Siswa', type: 'number', step: 2, required: true, active: true, order: 3, placeholder: '16 digit angka NIK Siswa', helpText: 'Hanya angka (tepat 16 digit)' },
@@ -476,6 +481,19 @@ function migrateApplicantStorage() {
   Object.keys(additions).forEach(function (name) {
     if (!existing.has(name)) database.exec('ALTER TABLE applicants ADD COLUMN ' + name + ' ' + additions[name]);
   });
+}
+
+function validateRecommendationCustomData(customData) {
+  const fieldByRecommendation = {
+    Teman: 'friendName',
+    Alumni: 'alumniName',
+    Guru: 'teacherName',
+    'Lain-lain': 'otherRecommendation'
+  };
+  const requiredKey = fieldByRecommendation[customData.recommendation];
+  if (requiredKey && !customData[requiredKey]) {
+    throw new Error('Data nama untuk rekomendasi wajib diisi.');
+  }
 }
 
 migrateApplicantStorage();
@@ -1330,7 +1348,7 @@ function sanitizeFormFields(fields) {
     if (!field || typeof field !== 'object') throw new Error('Data field formulir tidak valid.');
     const key = String(field && field.key || '').trim();
     const baseline = defaults.get(key);
-    const custom = !baseline;
+    const custom = field.custom === true || !baseline;
     if (!/^[a-z][a-zA-Z0-9_]{1,39}$/.test(key) || seen.has(key) || key === 'uploads') {
       throw new Error('Kunci field formulir tidak valid atau duplikat.');
     }
@@ -2500,6 +2518,7 @@ function validateRegistration(payload) {
     if (value && field.options.length && !field.options.includes(value)) throw new Error('Pilihan ' + field.label + ' tidak valid.');
     customData[field.key] = value;
   });
+  validateRecommendationCustomData(customData);
   const result = {
     wave: wave.name,
     waveFee: wave.fee,
@@ -2644,6 +2663,7 @@ function validateApplicantUpdate(input, existing, options) {
       }
       customData[field.key] = fieldValue;
     });
+    validateRecommendationCustomData(customData);
   }
   result.customData = customData;
   if (result.birthDate && !isValidBirthDate(result.birthDate)) throw new Error('Tanggal lahir tidak valid.');

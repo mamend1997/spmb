@@ -34,3 +34,15 @@ test('successful registration offers a printable biodata with configured fields 
   assert.match(serverJs, /function makeRegistrationData\(applicant, config\)[\s\S]*?documents: documents/);
   assert.match(serverJs, /hasFile: uploadedDocuments\.has\(document\.key\)/);
 });
+
+test('registration step one includes conditional recommendation fields and a custom date picker', function () {
+  assert.match(serverJs, /key: 'recommendation'.*options: \['Media Sosial', 'Teman', 'Alumni', 'Guru', 'Lain-lain'\]/);
+  assert.match(serverJs, /key: 'friendName'.*custom: true/);
+  assert.match(serverJs, /key: 'alumniName'.*custom: true/);
+  assert.match(serverJs, /key: 'teacherName'.*custom: true/);
+  assert.match(serverJs, /key: 'otherRecommendation'.*custom: true/);
+  assert.match(formHtml, /function updateRecommendationFields\(\)[\s\S]*?Teman: 'custom-friendName'/);
+  assert.match(formHtml, /id="birthDate" name="birthDate" type="text"[\s\S]*?data-custom-date/);
+  assert.match(formHtml, /function createCustomDatePicker/);
+  assert.match(formHtml, /class="date-picker-panel"/);
+});

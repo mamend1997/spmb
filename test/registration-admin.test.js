@@ -233,6 +233,13 @@ test('student photo upload is part of step four rather than step two', function 
   assert.match(stepFour[0], /id="studentPhoto" data-upload-key="studentPhoto"/);
 });
 
+test('account deletion uses a custom confirmation dialog instead of a browser prompt', function () {
+  assert.match(adminHtml, /id="account-delete-confirm-dialog"/);
+  assert.match(adminHtml, /accountDeleteDialog\.showModal\(\)/);
+  assert.match(adminHtml, /accountDeleteInput\.value !== 'HAPUS'/);
+  assert.doesNotMatch(adminHtml, /const confirmation = prompt\([\s\S]*?Akun/);
+});
+
 test('numeric custom fields with choices render as dropdowns and reject nonnumeric values', function () {
   assert.match(indexHtml, /field\.type === 'select' \|\| \(field\.type === 'number' && field\.options\.length > 0\)/);
   assert.match(adminHtml, /field\.type === 'select' \|\| \(field\.type === 'number' && field\.options\.length > 0\)/);
