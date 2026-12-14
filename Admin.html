@@ -229,6 +229,19 @@
     .application-date-range-actions { display: flex; gap: 8px; }
     .application-date-range-actions button { min-height: 38px; padding: 7px 13px; border-radius: 10px; }
     .filters .filter-date { display: grid; gap: 4px; color: #64748b; font-size: 11px; font-weight: 700; }
+    .trash-select-checkbox { width: 18px !important; min-width: 18px; min-height: 18px !important; margin: 0; accent-color: #ea580c; cursor: pointer; }
+    .trash-actions { display: flex; align-items: center; gap: 7px; }
+    .trash-icon-action { display: inline-grid; width: 38px; min-height: 38px; place-items: center; padding: 0; border-radius: 10px; }
+    .trash-icon-action svg { width: 18px; height: 18px; }
+    .trash-icon-action.danger { color: #b42318; background: #fef3f2; }
+    .trash-icon-action.restore { color: #15803d; background: #ecfdf3; }
+    .trash-selection-bar { position: sticky; bottom: 12px; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding: 11px 14px; border: 1px solid #fed7aa; border-radius: 14px; background: #fffaf5; box-shadow: 0 12px 32px #33415526; }
+    .trash-selection-bar[hidden] { display: none !important; }
+    .trash-selection-bar strong { color: #334155; font-size: 13px; }
+    .trash-selection-actions { display: flex; gap: 8px; }
+    .trash-selection-actions button { min-height: 38px; padding: 7px 13px; border-radius: 10px; }
+    .trash-selection-actions .danger { background: #b42318; }
+    .trash-confirm-list { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: #fef3f2; color: #b42318; font-size: 13px; font-weight: 700; }
     .bulk-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-top: 14px; padding: 12px; border: 1px solid #e4e9f0; border-radius: 11px; background: #f8fafc; }
     .bulk-actions[hidden] { display: none !important; }
     .bulk-actions select { width: min(100%, 300px); }
@@ -817,15 +830,21 @@
 
       <section id="trash-page" class="card section admin-page" hidden>
         <div class="section-heading">
-          <div><h2>Kotak Sampah</h2><p>Pendaftar yang dihapus dari daftar aktif dapat dipulihkan di sini.</p></div>
-          <button id="reload-trash-button" class="secondary" type="button">Muat Ulang</button>
+          <div><h2>Kotak Sampah</h2></div>
         </div>
         <p id="trash-status" class="status-line" role="status"></p>
         <div class="table-wrap">
           <table class="admin-simple-table">
-            <thead><tr><th>No. Pendaftaran</th><th>Nama Calon Siswa</th><th>Dihapus</th><th>Aksi</th></tr></thead>
+            <thead><tr><th><input id="select-all-trash" class="trash-select-checkbox" type="checkbox" aria-label="Pilih semua pendaftar di Kotak Sampah yang tampil"></th><th>No. Pendaftaran</th><th>Nama Calon Siswa</th><th>Dihapus</th><th>Aksi</th></tr></thead>
             <tbody id="trash-body"></tbody>
           </table>
+        </div>
+        <div id="trash-selection-bar" class="trash-selection-bar" hidden>
+          <strong id="trash-selected-count">0 pendaftar dipilih</strong>
+          <div class="trash-selection-actions">
+            <button id="trash-clear-selection" class="secondary" type="button">Batal Pilih</button>
+            <button id="trash-delete-selected" class="danger" type="button">Hapus Terpilih</button>
+          </div>
         </div>
       </section>
 
@@ -1457,6 +1476,24 @@
     </div>
   </dialog>
 
+  <dialog id="trash-delete-confirm-dialog" aria-labelledby="trash-delete-confirm-title">
+    <div class="dialog-content">
+      <div class="dialog-heading">
+        <div>
+          <h2 id="trash-delete-confirm-title">Hapus Permanen?</h2>
+          <p id="trash-delete-confirm-context"></p>
+        </div>
+      </div>
+      <p>Data pendaftar dan dokumen lokal akan dihapus permanen dan tidak dapat dipulihkan.</p>
+      <p id="trash-delete-confirm-list" class="trash-confirm-list"></p>
+      <p id="trash-delete-confirm-status" class="status-line" role="status"></p>
+      <div class="dialog-actions">
+        <button id="cancel-trash-delete" class="secondary" type="button">Batal</button>
+        <button id="confirm-trash-delete" type="button" style="background:#b42318">Hapus Permanen</button>
+      </div>
+    </div>
+  </dialog>
+
   <dialog id="bulk-selection-dialog" aria-labelledby="bulk-selection-title">
     <div class="dialog-content">
       <div class="dialog-heading">
@@ -1705,6 +1742,8 @@
     const accountDeleteInput = document.getElementById('account-delete-confirm-input');
     const accountDeleteConfirmButton = document.getElementById('confirm-account-delete');
     let pendingAccountDelete = null;
+    const trashDeleteDialog = document.getElementById('trash-delete-confirm-dialog');
+    let pendingTrashDelete = [];
     const programs = [
       'MANAJEMEN PERKANTORAN DAN LAYANAN BISNIS (MPLB)',
       'AKUNTANSI DAN KEUANGAN LEMBAGA (AKL)',
@@ -5816,13 +5855,42 @@
       }
     }
 
+    let trashSelectedNumbers = new Set();
+
+    function syncTrashSelection() {
+      const checkboxes = Array.from(document.querySelectorAll('[data-trash-select]'));
+      const selectedCount = trashSelectedNumbers.size;
+      const bar = document.getElementById('trash-selection-bar');
+      document.getElementById('trash-selected-count').textContent =
+        selectedCount + ' pendaftar dipilih';
+      bar.hidden = selectedCount === 0;
+      const selectAll = document.getElementById('select-all-trash');
+      selectAll.checked = checkboxes.length > 0 && checkboxes.every(function (checkbox) {
+        return checkbox.checked;
+      });
+      selectAll.indeterminate = selectedCount > 0 && selectedCount < checkboxes.length;
+    }
+
+    function openTrashDeleteConfirm(registrationNumbers) {
+      pendingTrashDelete = Array.from(new Set(registrationNumbers));
+      if (!pendingTrashDelete.length) return;
+      document.getElementById('trash-delete-confirm-context').textContent =
+        pendingTrashDelete.length + ' pendaftar akan dihapus permanen.';
+      document.getElementById('trash-delete-confirm-list').textContent =
+        pendingTrashDelete.join(', ');
+      setStatus('trash-delete-confirm-status', '', '');
+      trashDeleteDialog.showModal();
+    }
+
     function renderTrash(applicants) {
       const body = document.getElementById('trash-body');
       body.replaceChildren();
+      trashSelectedNumbers.clear();
+      syncTrashSelection();
       if (!applicants.length) {
         const row = document.createElement('tr');
         const empty = document.createElement('td');
-        empty.colSpan = 4;
+        empty.colSpan = 5;
         empty.textContent = 'Kotak Sampah kosong.';
         row.appendChild(empty);
         body.appendChild(row);
@@ -5830,6 +5898,18 @@
       }
       applicants.forEach(function (applicant) {
         const row = document.createElement('tr');
+        const checkboxCell = document.createElement('td');
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.className = 'trash-select-checkbox';
+        checkbox.dataset.trashSelect = applicant.registration_number;
+        checkbox.setAttribute('aria-label', 'Pilih pendaftar ' + applicant.registration_number);
+        checkbox.addEventListener('change', function () {
+          if (checkbox.checked) trashSelectedNumbers.add(applicant.registration_number);
+          else trashSelectedNumbers.delete(applicant.registration_number);
+          syncTrashSelection();
+        });
+        checkboxCell.appendChild(checkbox);
         const registration = document.createElement('td');
         registration.textContent = applicant.registration_number;
         const name = document.createElement('td');
@@ -5839,10 +5919,13 @@
           ? new Date(applicant.deleted_at).toLocaleString('id-ID')
           : '';
         const actions = document.createElement('td');
+        actions.className = 'trash-actions';
         const restore = document.createElement('button');
-        restore.className = 'secondary';
+        restore.className = 'trash-icon-action restore';
         restore.type = 'button';
-        restore.textContent = 'Pulihkan';
+        restore.title = 'Pulihkan pendaftar';
+        restore.setAttribute('aria-label', 'Pulihkan pendaftar ' + applicant.student_name);
+        restore.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>';
         restore.disabled = !canAdmin('trash', 'edit');
         restore.addEventListener('click', async function () {
           restore.disabled = true;
@@ -5858,10 +5941,21 @@
             restore.disabled = false;
           }
         });
-        actions.appendChild(restore);
-        row.append(registration, name, deletedAt, actions);
+        const remove = document.createElement('button');
+        remove.className = 'trash-icon-action danger';
+        remove.type = 'button';
+        remove.title = 'Hapus permanen';
+        remove.setAttribute('aria-label', 'Hapus permanen pendaftar ' + applicant.student_name);
+        remove.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5"/></svg>';
+        remove.disabled = !canAdmin('trash', 'delete');
+        remove.addEventListener('click', function () {
+          openTrashDeleteConfirm([applicant.registration_number]);
+        });
+        actions.append(restore, remove);
+        row.append(checkboxCell, registration, name, deletedAt, actions);
         body.appendChild(row);
       });
+      syncTrashSelection();
     }
 
     async function loadTrash() {
@@ -5869,7 +5963,7 @@
       try {
         const result = await api('/api/admin/trash');
         renderTrash(result.applicants || []);
-        setStatus('trash-status', (result.applicants || []).length + ' pendaftar di Kotak Sampah.', '');
+        setStatus('trash-status', '', '');
       } catch (error) {
         setStatus('trash-status', error.message, 'error');
         if (error.status === 401) showLogin();
@@ -7151,7 +7245,55 @@
       classAssignmentDialog.close();
     });
     document.getElementById('reload-button').addEventListener('click', loadAll);
-    document.getElementById('reload-trash-button').addEventListener('click', loadTrash);
+    document.getElementById('select-all-trash').addEventListener('change', function () {
+      const checked = this.checked;
+      document.querySelectorAll('[data-trash-select]').forEach(function (checkbox) {
+        checkbox.checked = checked;
+        if (checked) trashSelectedNumbers.add(checkbox.dataset.trashSelect);
+        else trashSelectedNumbers.delete(checkbox.dataset.trashSelect);
+      });
+      syncTrashSelection();
+    });
+    document.getElementById('trash-clear-selection').addEventListener('click', function () {
+      trashSelectedNumbers.clear();
+      document.querySelectorAll('[data-trash-select]').forEach(function (checkbox) {
+        checkbox.checked = false;
+      });
+      syncTrashSelection();
+    });
+    document.getElementById('trash-delete-selected').addEventListener('click', function () {
+      openTrashDeleteConfirm(Array.from(trashSelectedNumbers));
+    });
+    document.getElementById('cancel-trash-delete').addEventListener('click', function () {
+      trashDeleteDialog.close();
+    });
+    document.getElementById('confirm-trash-delete').addEventListener('click', async function () {
+      if (!pendingTrashDelete.length) return;
+      const confirmButton = document.getElementById('confirm-trash-delete');
+      confirmButton.disabled = true;
+      setStatus('trash-delete-confirm-status', 'Menghapus data secara permanen...', '');
+      try {
+        const result = pendingTrashDelete.length === 1
+          ? await api('/api/admin/trash/' + encodeURIComponent(pendingTrashDelete[0]), {
+            method: 'DELETE'
+          })
+          : await api('/api/admin/trash', {
+            method: 'DELETE',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ registrationNumbers: pendingTrashDelete })
+          });
+        trashDeleteDialog.close();
+        await loadTrash();
+        setStatus('trash-status', result.count + ' pendaftar berhasil dihapus permanen.', 'success');
+      } catch (error) {
+        setStatus('trash-delete-confirm-status', error.message || 'Penghapusan permanen gagal.', 'error');
+        confirmButton.disabled = false;
+      }
+    });
+    trashDeleteDialog.addEventListener('close', function () {
+      pendingTrashDelete = [];
+      document.getElementById('confirm-trash-delete').disabled = false;
+    });
     document.getElementById('reload-activity-button').addEventListener('click', loadActivityLog);
     document.getElementById('reload-file-manager-button').addEventListener('click', function () {
       loadFileManager();

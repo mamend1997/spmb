@@ -5490,6 +5490,77 @@ app.post('/api/admin/trash/:registrationNumber/restore', requireAdmin, requirePe
   response.json({ status: 'success' });
 });
 
+function permanentlyDeleteTrashApplicants(registrationNumbers) {
+  const uniqueNumbers = Array.from(new Set((registrationNumbers || []).map(function (registrationNumber) {
+    return String(registrationNumber || '').trim().toUpperCase();
+  }).filter(function (registrationNumber) {
+    return registrationNumberPattern.test(registrationNumber);
+  })));
+  if (!uniqueNumbers.length) return 0;
+  const placeholders = uniqueNumbers.map(function () { return '?'; }).join(',');
+  const applicants = database.prepare(
+    'SELECT id, registration_number FROM applicants WHERE deleted_at <> \'\' AND registration_number IN (' +
+    placeholders + ')'
+  ).all(...uniqueNumbers);
+  if (!applicants.length) return 0;
+  applicants.forEach(function (applicant) {
+    const applicantDirectory = path.resolve(uploadDirectory, applicant.registration_number);
+    const uploadRoot = path.resolve(uploadDirectory);
+    if (!applicantDirectory.startsWith(uploadRoot + path.sep)) {
+      throw new Error('Lokasi berkas pendaftar tidak valid.');
+    }
+    fs.rmSync(applicantDirectory, { recursive: true, force: true });
+  });
+  const ids = applicants.map(function (applicant) { return applicant.id; });
+  const idPlaceholders = ids.map(function () { return '?'; }).join(',');
+  const deleted = withTransaction(function () {
+    return database.prepare('DELETE FROM applicants WHERE deleted_at <> \'\' AND id IN (' + idPlaceholders + ')')
+      .run(...ids);
+  });
+  return deleted.changes;
+}
+
+function purgeExpiredTrash() {
+  const cutoff = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
+  const expired = database.prepare(
+    "SELECT registration_number FROM applicants WHERE deleted_at <> '' AND deleted_at <= ?"
+  ).all(cutoff);
+  if (!expired.length) return 0;
+  const count = permanentlyDeleteTrashApplicants(expired.map(function (applicant) {
+    return applicant.registration_number;
+  }));
+  if (count) console.log('Retensi Kotak Sampah: ' + count + ' pendaftar dihapus permanen.');
+  return count;
+}
+
+function runTrashRetention() {
+  try {
+    purgeExpiredTrash();
+  } catch (error) {
+    console.error('Pembersihan retensi Kotak Sampah gagal:', error.message);
+  }
+}
+
+app.delete('/api/admin/trash/:registrationNumber', requireAdmin, requirePermission('trash', 'delete'), function (request, response) {
+  const registrationNumber = String(request.params.registrationNumber || '').toUpperCase();
+  if (!registrationNumberPattern.test(registrationNumber)) {
+    return response.status(400).json({ message: 'Nomor pendaftaran tidak valid.' });
+  }
+  const count = permanentlyDeleteTrashApplicants([registrationNumber]);
+  if (!count) return response.status(404).json({ message: 'Pendaftar tidak ditemukan di Kotak Sampah.' });
+  response.json({ status: 'success', count: count });
+});
+
+app.delete('/api/admin/trash', requireAdmin, requirePermission('trash', 'delete'), function (request, response) {
+  const registrationNumbers = request.body && request.body.registrationNumbers;
+  if (!Array.isArray(registrationNumbers) || !registrationNumbers.length || registrationNumbers.length > 500) {
+    return response.status(400).json({ message: 'Daftar pendaftar untuk dihapus tidak valid.' });
+  }
+  const count = permanentlyDeleteTrashApplicants(registrationNumbers);
+  if (!count) return response.status(404).json({ message: 'Tidak ada pendaftar yang dapat dihapus permanen.' });
+  response.json({ status: 'success', count: count });
+});
+
 app.delete('/api/admin/applications/:registrationNumber', requireAdmin, requirePermission('applications', 'delete'), function (request, response) {
   const registrationNumber = String(request.params.registrationNumber || '').toUpperCase();
   const applicant = getApplicantByRegistration(registrationNumber);
@@ -6686,6 +6757,8 @@ const server = app.listen(port, '0.0.0.0', function () {
 server.keepAliveTimeout = 65000;
 setInterval(syncQueuedApplications, 15000).unref();
 setInterval(syncQueuedDriveFiles, 15000).unref();
+setImmediate(runTrashRetention);
+setInterval(runTrashRetention, 24 * 60 * 60 * 1000).unref();
 setTimeout(runStudentReminders, 60 * 1000).unref();
 setInterval(runStudentReminders, 24 * 60 * 60 * 1000).unref();
 if (configuredBackupDirectory) {

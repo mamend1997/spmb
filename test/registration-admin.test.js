@@ -253,6 +253,21 @@ test('applicant filters use a compact toggle panel, custom dropdowns, and two-mo
   assert.match(adminHtml, /application-filter-grid/);
 });
 
+test('trash page supports selection, icon actions, permanent-delete confirmation, and 30-day retention', function () {
+  assert.match(adminHtml, /id="select-all-trash"/);
+  assert.match(adminHtml, /data-trash-select/);
+  assert.match(adminHtml, /id="trash-selection-bar"/);
+  assert.match(adminHtml, /id="trash-delete-confirm-dialog"/);
+  assert.match(adminHtml, /aria-label', 'Pulihkan pendaftar ' \+ applicant\.student_name/);
+  assert.match(adminHtml, /aria-label', 'Hapus permanen pendaftar ' \+ applicant\.student_name/);
+  assert.doesNotMatch(adminHtml, /Pendaftar yang dihapus dari daftar aktif dapat dipulihkan di sini\./);
+  assert.doesNotMatch(adminHtml, /id="reload-trash-button"/);
+  assert.match(serverJs, /app\.delete\('\/api\/admin\/trash\/:registrationNumber'/);
+  assert.match(serverJs, /app\.delete\('\/api\/admin\/trash'/);
+  assert.match(serverJs, /30 \* 24 \* 60 \* 60 \* 1000/);
+  assert.match(serverJs, /setInterval\(runTrashRetention, 24 \* 60 \* 60 \* 1000\)/);
+});
+
 test('numeric custom fields with choices render as dropdowns and reject nonnumeric values', function () {
   assert.match(indexHtml, /field\.type === 'select' \|\| \(field\.type === 'number' && field\.options\.length > 0\)/);
   assert.match(adminHtml, /field\.type === 'select' \|\| \(field\.type === 'number' && field\.options\.length > 0\)/);
