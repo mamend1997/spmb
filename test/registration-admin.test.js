@@ -362,6 +362,13 @@ test('master-data descriptions are removed and applicant selected dropdown optio
   removedText.forEach(function (text) {
     assert.doesNotMatch(adminHtml, new RegExp(text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   });
+
+  test('applicant page hides empty applicant and sync status text', function () {
+    assert.match(adminHtml, /id="sync-banner" class="sync-banner" role="status" hidden/);
+    assert.match(adminHtml, /id="applications-status" class="status-line" role="status" hidden/);
+    assert.doesNotMatch(adminHtml, /setStatus\('applications-status', 'Belum ada data pendaftar\.'/);
+    assert.doesNotMatch(adminHtml, /Sheets belum terhubung: atur URL Apps Script dan token di Railway/);
+  });
   assert.doesNotMatch(adminHtml, /id="reload-users-button"/);
   assert.match(adminHtml, /\.application-select-option\.is-selected \{[^}]*color: #1d4ed8;[^}]*background: #dbeafe;/);
 });

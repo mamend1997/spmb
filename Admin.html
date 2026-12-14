@@ -6427,16 +6427,8 @@
       try {
         const status = await api('/api/admin/sync-status');
         const banner = document.getElementById('sync-banner');
-        const sheetStatus = status.configured
-          ? 'Sheets: ' + status.synced + ' tersinkron, ' + status.pending + ' menunggu'
-          : 'Sheets belum terhubung: atur URL Apps Script dan token di Railway';
-        const driveStatus = status.driveConfigured
-          ? 'Drive: ' + status.driveSynced + ' tersalin, ' + status.drivePending + ' menunggu' +
-            (status.driveErrors ? ', ' + status.driveErrors + ' bermasalah (akan dicoba ulang)' : '')
-          : 'Drive belum aktif: cek URL/token Apps Script di Railway dan Folder ID di Master Data → Google Drive & Sheets';
-        banner.textContent = sheetStatus + ' · ' + driveStatus;
-        banner.hidden = status.configured && Number(status.pending) === 0 &&
-          status.driveConfigured && Number(status.drivePending) === 0 && Number(status.driveErrors) === 0;
+        banner.textContent = '';
+        banner.hidden = true;
       } catch (error) {
         const banner = document.getElementById('sync-banner');
         banner.hidden = true;
