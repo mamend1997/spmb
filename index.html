@@ -7,9 +7,14 @@
   <meta id="page-description" name="description" content="Informasi SPMB SMK PGRI Cikoneng Tahun Ajaran 2027/2028.">
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
   <title>Beranda SPMB 2027/2028 | SMK PGRI Cikoneng</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    window.addEventListener('load', function () {
+      var fontStylesheet = document.createElement('link');
+      fontStylesheet.rel = 'stylesheet';
+      fontStylesheet.href = 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap';
+      document.head.appendChild(fontStylesheet);
+    }, { once: true });
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -158,7 +163,7 @@
   <header id="site-header" class="no-print site-header">
     <div class="site-header-inner">
       <a href="https://www.smkpgricikoneng.sch.id/" class="site-brand" aria-label="Situs resmi SMK PGRI Cikoneng">
-        <img src="/assets/logo-pgri-cikoneng.png" alt="" width="44" height="44">
+        <img src="/assets/logo-pgri-cikoneng-web.png" alt="" width="44" height="44">
         <span class="site-brand-copy"><small>Sistem Penerimaan Siswa Baru</small><span class="site-brand-name">SMK PGRI CIKONENG</span></span>
       </a>
       <nav class="site-nav" aria-label="Navigasi utama">
@@ -662,7 +667,7 @@
       <div id="success-receipt" class="hidden">
         <div id="print-card" class="print-document mt-4 rounded-lg border border-slate-300 bg-white p-4">
           <div class="flex items-center gap-3 border-2 border-slate-700 p-3">
-            <img class="h-12 w-12 object-contain" src="/assets/logo-pgri-cikoneng.png" alt="">
+            <img class="h-12 w-12 object-contain" src="/assets/logo-pgri-cikoneng-web.png" alt="">
             <div><p class="text-xs font-extrabold uppercase tracking-wide text-slate-500">Kartu Peserta SPMB</p><p id="receipt-year" class="mt-1 text-[11px] font-semibold text-slate-600"></p></div>
           </div>
           <div class="mt-3 border border-slate-400 p-4">
@@ -971,12 +976,14 @@
         embedUrl.searchParams.set('q', info.address);
         embedUrl.searchParams.set('output', 'embed');
         embedUrl.searchParams.set('z', '16');
-        mapFrame.src = embedUrl.toString();
+        mapFrame.dataset.mapSrc = embedUrl.toString();
         mapFrame.hidden = false;
         mapColumn.hidden = false;
         locationCard.classList.add('has-map');
+        if (document.readyState === 'complete') loadSchoolMapFrame();
       } else {
         mapFrame.removeAttribute('src');
+        delete mapFrame.dataset.mapSrc;
         mapFrame.hidden = true;
         mapColumn.hidden = true;
         locationCard.classList.remove('has-map');
@@ -994,6 +1001,12 @@
         mapLink.removeAttribute('href');
       }
       mapLink.hidden = !info.mapUrl && !info.address;
+    }
+
+    function loadSchoolMapFrame() {
+      const mapFrame = document.getElementById('school-map-frame');
+      const mapSrc = mapFrame.dataset.mapSrc;
+      if (mapSrc && mapFrame.getAttribute('src') !== mapSrc) mapFrame.src = mapSrc;
     }
 
     function renderProgramDetails(config) {
@@ -2430,6 +2443,7 @@
 
     const requirementsDisclosure = document.querySelector('.requirements-disclosure');
     if (requirementsDisclosure) requirementsDisclosure.open = false;
+    window.addEventListener('load', loadSchoolMapFrame, { once: true });
     loadPublicConfig();
   </script>
 </body>

@@ -6,9 +6,14 @@
   <meta name="theme-color" content="#f8f9fa">
   <title>Dokumen Sekolah | SMK PGRI Cikoneng</title>
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    window.addEventListener('load', function () {
+      var fontStylesheet = document.createElement('link');
+      fontStylesheet.rel = 'stylesheet';
+      fontStylesheet.href = 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap';
+      document.head.appendChild(fontStylesheet);
+    }, { once: true });
+  </script>
   <link rel="stylesheet" href="/assets/spmb-theme.css?v=20261125-5">
   <style>
     body { font-family: "Plus Jakarta Sans", Arial, sans-serif; }
@@ -40,7 +45,7 @@
   <header id="site-header" class="no-print site-header">
     <div class="site-header-inner">
       <a href="https://www.smkpgricikoneng.sch.id/" class="site-brand" aria-label="Situs resmi SMK PGRI Cikoneng">
-        <img src="/assets/logo-pgri-cikoneng.png" alt="" width="44" height="44">
+        <img src="/assets/logo-pgri-cikoneng-web.png" alt="" width="44" height="44">
         <span class="site-brand-copy"><small>Sistem Penerimaan Siswa Baru</small><span class="site-brand-name">SMK PGRI CIKONENG</span></span>
       </a>
       <nav class="site-nav" aria-label="Navigasi utama">

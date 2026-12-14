@@ -6,9 +6,14 @@
   <meta name="theme-color" content="#f8f9fa">
   <title>Portal Admin SPMB | SMK PGRI Cikoneng</title>
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    window.addEventListener('load', function () {
+      var fontStylesheet = document.createElement('link');
+      fontStylesheet.rel = 'stylesheet';
+      fontStylesheet.href = 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap';
+      document.head.appendChild(fontStylesheet);
+    }, { once: true });
+  </script>
   <style>
     :root { font-family: 'Plus Jakarta Sans', Arial, sans-serif; font-size: 14px; color: #172033; background: #f3f6fa; }
     * { box-sizing: border-box; }
@@ -483,11 +488,11 @@
   <div id="admin-toast" class="admin-toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
   <main>
     <section id="admin-session-loading" class="card login-card" role="status" aria-live="polite">
-      <img src="/assets/logo-pgri-cikoneng.png" width="54" height="54" alt="" style="display:block;margin:0 auto 14px">
+      <img src="/assets/logo-pgri-cikoneng-web.png" width="54" height="54" alt="" style="display:block;margin:0 auto 14px">
       <p style="text-align:center">Memeriksa sesi admin...</p>
     </section>
     <section id="login-card" class="card login-card hidden">
-      <img src="/assets/logo-pgri-cikoneng.png" width="54" height="54" alt="" style="display:block;margin:0 auto 14px">
+      <img src="/assets/logo-pgri-cikoneng-web.png" width="54" height="54" alt="" style="display:block;margin:0 auto 14px">
       <h1 style="text-align:center">Portal Admin SPMB</h1>
       <p style="text-align:center">Masuk untuk mengatur pendaftaran dan melihat rekap calon siswa.</p>
       <form id="login-form">
@@ -503,7 +508,7 @@
     <section id="dashboard" class="hidden">
       <header class="card topbar site-header admin-topbar">
         <div class="admin-brand">
-          <img src="/assets/logo-pgri-cikoneng.png" width="44" height="44" alt="">
+          <img src="/assets/logo-pgri-cikoneng-web.png" width="44" height="44" alt="">
           <span>SMK PGRI CIKONENG</span>
         </div>
         <div class="profile-control">
@@ -1439,7 +1444,7 @@
   <section id="print-applicant-card" aria-hidden="true">
     <div class="print-card-shell">
       <div class="print-card-heading">
-        <img src="/assets/logo-pgri-cikoneng.png" alt="">
+        <img src="/assets/logo-pgri-cikoneng-web.png" alt="">
         <div>
           <h2>KARTU PENDAFTAR CALON PESERTA DIDIK BARU</h2>
           <p>SMK PGRI CIKONENG · TAHUN AJARAN <span id="print-academic-year"></span></p>

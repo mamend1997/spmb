@@ -6,9 +6,14 @@
   <meta name="theme-color" content="#f3f6fa">
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
   <title>Portal Calon Siswa | SMK PGRI Cikoneng</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    window.addEventListener('load', function () {
+      var fontStylesheet = document.createElement('link');
+      fontStylesheet.rel = 'stylesheet';
+      fontStylesheet.href = 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap';
+      document.head.appendChild(fontStylesheet);
+    }, { once: true });
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body { font-family: 'Plus Jakarta Sans', sans-serif; }
@@ -183,7 +188,7 @@
 <body class="min-h-screen bg-[#f3f6fa] text-slate-800">
   <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
     <section id="login-panel" class="panel mx-auto max-w-md p-6 text-center sm:p-8">
-      <img class="mx-auto h-16 w-16 rounded-full object-contain" src="/assets/logo-pgri-cikoneng.png" alt="Logo SMK PGRI Cikoneng">
+      <img class="mx-auto h-16 w-16 rounded-full object-contain" src="/assets/logo-pgri-cikoneng-web.png" alt="Logo SMK PGRI Cikoneng">
       <h1 class="mt-4 text-2xl font-extrabold tracking-tight text-slate-900">Portal Calon Siswa</h1>
       <p class="mt-2 text-sm leading-6 text-slate-500">Masukkan nomor pendaftaran dan PIN untuk melihat data serta status pendaftaran.</p>
       <form id="login-form" class="mt-7 space-y-4 text-left">
@@ -471,7 +476,7 @@
 
   <section id="print-card" aria-hidden="true">
     <div style="display:flex;align-items:center;gap:14px;border:2px solid #334155;padding:12px">
-      <img src="/assets/logo-pgri-cikoneng.png" width="56" height="56" alt="">
+      <img src="/assets/logo-pgri-cikoneng-web.png" width="56" height="56" alt="">
       <div><h1 style="margin:0;font-size:20px">KARTU PESERTA SPMB</h1><p style="margin:5px 0 0;font-size:13px">SMK PGRI CIKONENG · TAHUN AJARAN <span id="print-year">2027/2028</span></p></div>
     </div>
     <div class="print-card-body">
