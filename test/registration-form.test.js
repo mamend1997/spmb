@@ -46,3 +46,8 @@ test('registration step one includes conditional recommendation fields and a cus
   assert.match(formHtml, /function createCustomDatePicker/);
   assert.match(formHtml, /class="date-picker-panel"/);
 });
+
+test('saved configs automatically receive recommendation fields added by this release', function () {
+  assert.match(serverJs, /recommendationKeys[\s\S]*?initialConfig\.formFields\.filter[\s\S]*?configuredKeys/);
+  assert.match(serverJs, /fields\.push\(structuredClone\(field\)\)/);
+});

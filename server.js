@@ -1341,6 +1341,17 @@ function sanitizeTimelineEvents(events) {
 function sanitizeFormFields(fields) {
   if (fields === undefined) fields = initialConfig.formFields;
   if (!Array.isArray(fields) || fields.length > 100) throw new Error('Jumlah field formulir tidak valid.');
+  const recommendationKeys = new Set([
+    'recommendation', 'friendName', 'alumniName', 'teacherName', 'otherRecommendation'
+  ]);
+  const configuredKeys = new Set(fields.map(function (field) {
+    return field && typeof field.key === 'string' ? field.key : '';
+  }));
+  initialConfig.formFields.filter(function (field) {
+    return recommendationKeys.has(field.key) && !configuredKeys.has(field.key);
+  }).forEach(function (field) {
+    fields.push(structuredClone(field));
+  });
   const defaults = new Map(initialConfig.formFields.map(function (field) { return [field.key, field]; }));
   const seen = new Set();
   const types = new Set(['text', 'number', 'tel', 'email', 'date', 'textarea', 'select']);
