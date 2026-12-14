@@ -42,10 +42,11 @@
     .login-card button { width: 100%; margin-top: 16px; }
     .login-password-field { position: relative; }
     .login-password-field input { padding-right: 48px; }
-    .login-card .login-password-toggle { position: absolute; top: 50%; right: 6px; display: grid; width: 34px; min-height: 32px; place-items: center; margin: 0; padding: 6px; border-radius: 7px; color: #667085; background: transparent; transform: translateY(-50%); }
-    .login-card .login-password-toggle:hover { color: #475569; background: transparent; filter: none; }
+    #login-card .login-password-toggle { position: absolute; top: 50%; right: 6px; display: grid; width: 34px; min-height: 32px; place-items: center; margin: 0; padding: 6px; border-radius: 7px; color: #64748b; background: transparent !important; background-image: none !important; box-shadow: none !important; transition: none !important; transform: translateY(-50%) !important; }
+    #login-card .login-password-toggle:hover,
+    #login-card .login-password-toggle:active { color: #475569; background: transparent !important; background-image: none !important; box-shadow: none !important; filter: none; transform: translateY(-50%) !important; }
     .login-password-toggle svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-    .login-password-toggle:focus-visible { outline: 3px solid #f9731640; outline-offset: 2px; }
+    .login-password-toggle:focus-visible { outline: 3px solid rgb(100 116 139 / 25%); outline-offset: 2px; }
     .hidden { display: none !important; }
     [hidden] { display: none !important; }
     .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; padding: 18px 20px; }
@@ -71,6 +72,10 @@
     .profile-menu button:hover { color: #1d4ed8; background: #dbeafe; transform: translateX(2px); }
     .profile-menu button.danger { color: #b42318; }
     .profile-menu button.danger:hover { background: #fef3f2; }
+    #profile-menu #edit-profile-button,
+    #profile-menu #change-password-button,
+    #profile-menu #edit-profile-button:hover,
+    #profile-menu #change-password-button:hover { color: #fff; }
     .profile-menu button svg { width: 18px !important; height: 18px !important; flex-basis: 18px; }
     .profile-preview { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
     .profile-preview img { width: 64px; height: 64px; border: 1px solid #e4e9f0; border-radius: 50%; background: #fff7ed; object-fit: cover; }
@@ -92,6 +97,7 @@
     .sidebar-collapse-toggle .ui-icon { transition: transform .18s ease; }
     .sidebar-collapsed .sidebar { padding: 10px 7px; }
     .sidebar-collapsed .sidebar-dashboard-row { flex-direction: column; gap: 4px; }
+    .sidebar-collapsed .sidebar-collapse-toggle { order: -1; }
     .sidebar-collapsed .sidebar button { display: flex; min-width: 0; align-items: center; justify-content: center; gap: 0; padding-right: 0; padding-left: 0; text-align: center; }
     .sidebar-collapsed .sidebar-collapse-toggle .ui-icon { transform: rotate(180deg); }
     .sidebar-collapsed .sidebar button > span:not(.sidebar-nav-label),

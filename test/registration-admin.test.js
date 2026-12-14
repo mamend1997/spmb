@@ -283,11 +283,13 @@ test('sidebar collapse control sits beside the Dashboard label', function () {
   assert.match(adminHtml, /<div class="sidebar-dashboard-row">[\s\S]*?<button type="button" class="active" data-page-target="dashboard-page"[\s\S]*?<button id="sidebar-collapse-toggle"/);
   assert.match(adminHtml, /\.sidebar-dashboard-row \{ display: flex;/);
   assert.match(adminHtml, /\.sidebar-dashboard-row > \[data-page-target="dashboard-page"\] \{ flex: 1 1 auto;/);
+  assert.match(adminHtml, /\.sidebar-collapsed \.sidebar-collapse-toggle \{ order: -1; \}/);
 });
 
 test('profile menu uses solid neutral actions and profile dialogs omit helper descriptions', function () {
   assert.match(adminHtml, /\.profile-menu button \{[^}]*background: #fff;/);
   assert.match(adminHtml, /\.profile-menu button:hover \{[^}]*background: #dbeafe;/);
+  assert.match(adminHtml, /#profile-menu #edit-profile-button,[\s\S]*?#change-password-button:hover \{ color: #fff; \}/);
   assert.doesNotMatch(adminHtml, /Perbarui nama dan foto yang ditampilkan pada akun admin\./);
   assert.doesNotMatch(adminHtml, /Gunakan password minimal 12 karakter\./);
 });
@@ -296,8 +298,8 @@ test('admin logout uses a custom confirmation dialog and login password eye has 
   assert.match(adminHtml, /id="admin-logout-confirm-dialog"/);
   assert.match(adminHtml, /adminLogoutDialog\.showModal\(\)/);
   assert.match(adminHtml, /api\('\/api\/admin\/logout', \{ method: 'POST' \}\)/);
-  assert.match(adminHtml, /\.login-card \.login-password-toggle:hover \{[^}]*background: transparent;/);
-  assert.match(adminHtml, /\.login-card \.login-password-toggle \{[^}]*background: transparent;/);
+  assert.match(adminHtml, /#login-card \.login-password-toggle \{[^}]*background: transparent !important;[^}]*transition: none !important;[^}]*transform: translateY\(-50%\) !important;/);
+  assert.match(adminHtml, /#login-card \.login-password-toggle:hover,[\s\S]*?#login-card \.login-password-toggle:active \{[^}]*background: transparent !important;[^}]*transform: translateY\(-50%\) !important;/);
 });
 
 test('admin session loading uses a 0 to 100 percent progress bar', function () {
