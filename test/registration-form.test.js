@@ -68,8 +68,12 @@ test('birth date picker supports month and year selection without scrolling the 
   assert.match(formHtml, /button\.addEventListener\('click', function \(event\)/);
   assert.match(formHtml, /input\.addEventListener\('input', formatDateInput\)/);
   assert.match(formHtml, /input\.addEventListener\('focus', function \(\)/);
-  assert.match(formHtml, /const digits = input\.value\.replace\(\/\\D\/g, ''\)/);
+  assert.match(formHtml, /let digits = input\.value\.replace\(\/\\D\/g, ''\)/);
   assert.match(formHtml, /input\.setSelectionRange\(formatted\.length, formatted\.length\)/);
+  assert.match(formHtml, /if \(year < 2005 \|\| year > 2015/);
+  assert.match(formHtml, /if \(digits\.length >= 2 && Number\(digits\.slice\(0, 2\)\) > 31\)/);
+  assert.match(formHtml, /if \(digits\.length >= 4 && Number\(digits\.slice\(2, 4\)\) > 12\)/);
+  assert.match(formHtml, /formatted\.length === 10 && !completeIso/);
 });
 
 test('help card stays inside the form area so it shares the form width', function () {

@@ -2151,6 +2151,7 @@
       const year = Number(match[3]);
       const month = Number(match[2]);
       const day = Number(match[1]);
+      if (year < 2005 || year > 2015 || month < 1 || month > 12 || day < 1 || day > 31) return '';
       const date = new Date(year, month - 1, day);
       if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) return '';
       return year + '-' + String(month).padStart(2, '0') + '-' + String(day).padStart(2, '0');
@@ -2165,6 +2166,7 @@
       let visibleMonth = new Date(2010, 0, 1);
       let selectedIso = '';
       let suppressFocusOpen = false;
+      let lastValidFormatted = '';
       const minimumYear = 2005;
       const maximumYear = 2015;
 
@@ -2186,10 +2188,23 @@
       }
 
       function formatDateInput() {
-        const digits = input.value.replace(/\D/g, '').slice(0, 8);
+        let digits = input.value.replace(/\D/g, '').slice(0, 8);
+        if (digits.length >= 2 && Number(digits.slice(0, 2)) > 31) digits = digits.slice(0, -1);
+        if (digits.length >= 4 && Number(digits.slice(2, 4)) > 12) digits = digits.slice(0, -1);
+        if (digits.length >= 8) {
+          const year = Number(digits.slice(4, 8));
+          if (year < 2005 || year > 2015) digits = digits.slice(0, -1);
+        }
         let formatted = digits;
         if (digits.length > 2) formatted = digits.slice(0, 2) + '/' + digits.slice(2);
         if (digits.length > 4) formatted = digits.slice(0, 2) + '/' + digits.slice(2, 4) + '/' + digits.slice(4);
+        const completeIso = parseCustomDate(formatted);
+        if (formatted.length === 10 && !completeIso) {
+          formatted = lastValidFormatted;
+        } else if (completeIso) {
+          lastValidFormatted = formatted;
+          input.dataset.lastValidFormatted = formatted;
+        }
         input.value = formatted;
         syncFromInput();
         input.setSelectionRange(formatted.length, formatted.length);
@@ -2325,7 +2340,16 @@
       });
       input.addEventListener('blur', function () {
         const iso = parseCustomDate(input.value);
-        if (iso) input.value = iso.split('-').reverse().join('/');
+        if (iso) {
+          input.value = iso.split('-').reverse().join('/');
+          input.dataset.lastValidFormatted = input.value;
+          lastValidFormatted = input.value;
+        } else {
+          const previous = input.dataset.lastValidFormatted || '';
+          input.value = previous;
+          input.dataset.isoValue = '';
+          if (previous) setFieldError(input, 'Tanggal lahir harus valid.');
+        }
       });
       button.addEventListener('click', function (event) {
         preventCalendarScroll(event);
@@ -2340,6 +2364,8 @@
       button.addEventListener('pointerdown', preventCalendarScroll);
       button.addEventListener('mousedown', preventCalendarScroll);
       button.setAttribute('aria-expanded', 'false');
+      input.dataset.lastValidFormatted = input.value;
+      lastValidFormatted = input.value;
     }
 
     function maskConfirmationValue(value) {
@@ -2587,6 +2613,7 @@
         step.hidden = !isActive;
         step.querySelectorAll('input, select, textarea').forEach(function (control) {
           control.disabled = !isActive || Boolean(control.closest('.field-row') && control.closest('.field-row').hidden);
+          if (control.tagName === 'SELECT') refreshCustomDropdown(control);
         });
       });
 
