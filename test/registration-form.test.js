@@ -105,9 +105,14 @@ test('registration page omits requested instructional helper text', function () 
 
 test('registration page hides requested header and intro text', function () {
   assert.doesNotMatch(formHtml, /Isi data dengan lengkap dan benar\. Anda dapat melanjutkan pengisian secara bertahap\./);
-  assert.match(formHtml, /<h1 id="page-title" hidden/);
-  assert.match(formHtml, /<p id="academic-year" hidden/);
-  assert.match(formHtml, /<p hidden class="mt-2 border-b border-slate-100 pb-4 text-sm leading-6 text-slate-500">Silahkan isi seluruh data diri calon peserta didik baru/);
+  assert.doesNotMatch(formHtml, /id="page-title"/);
+  assert.doesNotMatch(formHtml, /id="academic-year"/);
+  assert.doesNotMatch(formHtml, /Silahkan isi seluruh data diri calon peserta didik baru/);
+});
+
+test('registration card omits the empty legacy header block', function () {
+  assert.doesNotMatch(formHtml, /<div class="border-b border-slate-100 px-5 py-5 sm:px-6 sm:py-6">/);
+  assert.match(formHtml, /<section id="form-card"[^>]*>[\s\S]*?<form id="spmb-form"/);
 });
 
 test('registration title moves into the form box and uploads allow only JPG/PNG up to 1 MB', function () {
