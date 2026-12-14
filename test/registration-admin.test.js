@@ -276,6 +276,7 @@ test('admin filters use high-contrast colors and bounce animation for popups', f
   assert.match(adminHtml, /\.application-date-range-day\.range-start,[\s\S]*?color: #fff;[^}]*background: #ea580c;/);
   assert.match(adminHtml, /dialog\[open\] \{ animation: popup-bounce-in/);
   assert.match(adminHtml, /@media \(prefers-reduced-motion: reduce\)/);
+  assert.match(adminHtml, /#applications-page \.application-select-option,[\s\S]*?background-image: none !important;/);
 });
 
 test('sidebar collapse control sits beside the Dashboard label', function () {
@@ -289,6 +290,22 @@ test('profile menu uses solid neutral actions and profile dialogs omit helper de
   assert.match(adminHtml, /\.profile-menu button:hover \{[^}]*background: #dbeafe;/);
   assert.doesNotMatch(adminHtml, /Perbarui nama dan foto yang ditampilkan pada akun admin\./);
   assert.doesNotMatch(adminHtml, /Gunakan password minimal 12 karakter\./);
+});
+
+test('admin logout uses a custom confirmation dialog and login password eye has no colored background', function () {
+  assert.match(adminHtml, /id="admin-logout-confirm-dialog"/);
+  assert.match(adminHtml, /adminLogoutDialog\.showModal\(\)/);
+  assert.match(adminHtml, /api\('\/api\/admin\/logout', \{ method: 'POST' \}\)/);
+  assert.match(adminHtml, /\.login-card \.login-password-toggle:hover \{[^}]*background: transparent;/);
+  assert.match(adminHtml, /\.login-card \.login-password-toggle \{[^}]*background: transparent;/);
+});
+
+test('admin session loading uses a 0 to 100 percent progress bar', function () {
+  assert.match(adminHtml, /id="admin-loading-percent">0%<\/strong>/);
+  assert.match(adminHtml, /role="progressbar" aria-label="Memuat sesi admin"/);
+  assert.match(adminHtml, /function setAdminLoadingProgress\(value\)/);
+  assert.match(adminHtml, /setAdminLoadingProgress\(100\)/);
+  assert.match(adminHtml, /startAdminLoadingProgress\(\)/);
 });
 
 test('activity log has clear history deletion, compact filters, and shared two-month date range', function () {

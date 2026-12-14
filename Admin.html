@@ -31,6 +31,10 @@
     main { width: min(100%, 1440px); margin: 0 auto; }
     .card { border: 1px solid #e4e9f0; border-radius: 16px; background: white; box-shadow: 0 10px 32px #16243a0a; }
     .login-card { width: min(100%, 430px); margin: 10vh auto; padding: 30px; }
+    .admin-loading-progress { width: min(100%, 320px); margin: 18px auto 0; }
+    .admin-loading-label { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; color: #475569; font-size: 13px; font-weight: 700; }
+    .admin-loading-track { height: 9px; overflow: hidden; border-radius: 999px; background: #e5e7eb; }
+    .admin-loading-fill { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #f97316, #ea580c); transition: width .18s ease; }
     h1 { margin: 0; font-size: 23px; }
     h2 { margin: 0; font-size: 18px; }
     p { color: #667085; font-size: 13px; line-height: 1.6; }
@@ -39,7 +43,7 @@
     .login-password-field { position: relative; }
     .login-password-field input { padding-right: 48px; }
     .login-card .login-password-toggle { position: absolute; top: 50%; right: 6px; display: grid; width: 34px; min-height: 32px; place-items: center; margin: 0; padding: 6px; border-radius: 7px; color: #667085; background: transparent; transform: translateY(-50%); }
-    .login-card .login-password-toggle:hover { color: #c2410c; background: #fff7ed; filter: none; }
+    .login-card .login-password-toggle:hover { color: #475569; background: transparent; filter: none; }
     .login-password-toggle svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     .login-password-toggle:focus-visible { outline: 3px solid #f9731640; outline-offset: 2px; }
     .hidden { display: none !important; }
@@ -216,6 +220,14 @@
     .application-select-option:hover,
     .application-select-option.is-active { color: #c2410c; background: #fff7ed; }
     .application-select-option.is-selected { color: #1d4ed8; background: #dbeafe; font-weight: 700; }
+    #applications-page .application-select-option,
+    #whatsapp-page .application-select-option { background: #fff !important; background-image: none !important; }
+    #applications-page .application-select-option:hover,
+    #applications-page .application-select-option.is-active,
+    #whatsapp-page .application-select-option:hover,
+    #whatsapp-page .application-select-option.is-active { background: #fff7ed !important; background-image: none !important; }
+    #applications-page .application-select-option.is-selected,
+    #whatsapp-page .application-select-option.is-selected { background: #dbeafe !important; background-image: none !important; }
     .application-date-range { position: relative; min-width: 0; }
     .application-date-range-label { display: block; margin: 0 0 5px; color: #475467; font-size: 12px; font-weight: 700; }
     .application-date-range-trigger { display: flex; width: 100%; height: 40px; min-height: 40px; align-items: center; justify-content: space-between; gap: 8px; border: 1px solid #e5e7eb; border-radius: 12px; background: #fff !important; padding: 8px 11px; color: #1f2937 !important; font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
@@ -611,7 +623,12 @@
   <main>
     <section id="admin-session-loading" class="card login-card" role="status" aria-live="polite">
       <img src="/assets/logo-pgri-cikoneng-web.png" width="54" height="54" alt="" style="display:block;margin:0 auto 14px">
-      <p style="text-align:center">Memeriksa sesi admin...</p>
+      <div class="admin-loading-progress">
+        <div class="admin-loading-label"><span>Sedang memuat...</span><strong id="admin-loading-percent">0%</strong></div>
+        <div class="admin-loading-track" role="progressbar" aria-label="Memuat sesi admin" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="admin-loading-fill" class="admin-loading-fill"></div>
+        </div>
+      </div>
     </section>
     <section id="login-card" class="card login-card hidden">
       <img src="/assets/logo-pgri-cikoneng-web.png" width="54" height="54" alt="" style="display:block;margin:0 auto 14px">
@@ -786,7 +803,7 @@
             <button id="export-excel-button" class="excel-button" data-admin-roles="owner,operator" type="button">Ekspor Excel</button>
           </div>
         </div>
-        <div id="sync-banner" class="sync-banner" role="status">Memeriksa status Google Sheets...</div>
+        <div id="sync-banner" class="sync-banner" role="status" hidden></div>
         <div class="application-filter-primary">
           <input id="application-search" type="search" placeholder="Cari nama, nomor pendaftaran, atau NISN">
           <button id="application-filter-toggle" type="button" aria-expanded="false" aria-controls="application-filter-panel">
@@ -866,7 +883,7 @@
           <button id="run-bulk-action" type="button" disabled>Jalankan Tindakan</button>
           <button id="clear-bulk-selection" class="secondary" type="button">Batal Pilihan</button>
         </div>
-        <p id="applications-status" class="status-line" role="status"></p>
+        <p id="applications-status" class="status-line" role="status" hidden></p>
         <div class="table-wrap">
           <table>
             <thead>
@@ -1538,6 +1555,22 @@
     </div>
   </dialog>
 
+  <dialog id="admin-logout-confirm-dialog" aria-labelledby="admin-logout-confirm-title">
+    <div class="dialog-content">
+      <div class="dialog-heading">
+        <div>
+          <h2 id="admin-logout-confirm-title">Keluar dari Admin?</h2>
+          <p>Anda harus masuk kembali untuk mengakses halaman admin.</p>
+        </div>
+      </div>
+      <p id="admin-logout-confirm-status" class="status-line" role="status"></p>
+      <div class="dialog-actions">
+        <button id="cancel-admin-logout" class="secondary" type="button">Batal</button>
+        <button id="confirm-admin-logout" type="button">Ya, Keluar</button>
+      </div>
+    </div>
+  </dialog>
+
   <dialog id="activity-delete-confirm-dialog" aria-labelledby="activity-delete-confirm-title">
     <div class="dialog-content">
       <div class="dialog-heading">
@@ -1780,6 +1813,34 @@
       loginPasswordToggle.querySelector('.login-password-eye-hide').classList.toggle('hidden', !passwordVisible);
     });
     const adminSessionLoading = document.getElementById('admin-session-loading');
+    const adminLoadingPercent = document.getElementById('admin-loading-percent');
+    const adminLoadingFill = document.getElementById('admin-loading-fill');
+    const adminLoadingTrack = adminSessionLoading.querySelector('[role="progressbar"]');
+    let adminLoadingTimer = 0;
+    let adminLoadingValue = 0;
+
+    function setAdminLoadingProgress(value) {
+      adminLoadingValue = Math.max(0, Math.min(100, Number(value) || 0));
+      adminLoadingPercent.textContent = adminLoadingValue + '%';
+      adminLoadingFill.style.width = adminLoadingValue + '%';
+      adminLoadingTrack.setAttribute('aria-valuenow', String(adminLoadingValue));
+    }
+
+    function startAdminLoadingProgress() {
+      clearInterval(adminLoadingTimer);
+      setAdminLoadingProgress(0);
+      adminLoadingTimer = setInterval(function () {
+        const next = adminLoadingValue < 88
+          ? adminLoadingValue + (adminLoadingValue < 60 ? 7 : 3)
+          : adminLoadingValue + 1;
+        setAdminLoadingProgress(Math.min(next, 92));
+      }, 180);
+    }
+
+    function completeAdminLoadingProgress() {
+      clearInterval(adminLoadingTimer);
+      setAdminLoadingProgress(100);
+    }
     const dashboard = document.getElementById('dashboard');
     const applicationBody = document.getElementById('applications-body');
     const applicantDetailPage = document.getElementById('applicant-detail-page');
@@ -1805,6 +1866,7 @@
     const trashDeleteDialog = document.getElementById('trash-delete-confirm-dialog');
     let pendingTrashDelete = [];
     const activityDeleteDialog = document.getElementById('activity-delete-confirm-dialog');
+    const adminLogoutDialog = document.getElementById('admin-logout-confirm-dialog');
     const programs = [
       'MANAJEMEN PERKANTORAN DAN LAYANAN BISNIS (MPLB)',
       'AKUNTANSI DAN KEUANGAN LEMBAGA (AKL)',
@@ -1877,6 +1939,7 @@
     }
 
     function showDashboard() {
+      completeAdminLoadingProgress();
       adminSessionLoading.classList.add('hidden');
       loginCard.classList.add('hidden');
       dashboard.classList.remove('hidden');
@@ -1884,6 +1947,7 @@
     }
 
     function showAdminLoading() {
+      startAdminLoadingProgress();
       adminSessionLoading.classList.remove('hidden');
       loginCard.classList.add('hidden');
       dashboard.classList.add('hidden');
@@ -1898,6 +1962,7 @@
       issuedPortalPin = '';
       issuedPinRegistrationNumber = '';
       closeProfileMenu();
+      completeAdminLoadingProgress();
       adminSessionLoading.classList.add('hidden');
       dashboard.classList.add('hidden');
       loginCard.classList.remove('hidden');
@@ -3915,7 +3980,7 @@
         Number(data.matchedCount || 0).toLocaleString('id-ID') + ' hasil filter (maksimal 500 baris).';
       applicationBody.replaceChildren();
       if (!applicants.length) {
-        setStatus('applications-status', 'Belum ada data pendaftar.', '');
+        setStatus('applications-status', '', '');
         filterApplications();
         return;
       }
@@ -6374,8 +6439,8 @@
           status.driveConfigured && Number(status.drivePending) === 0 && Number(status.driveErrors) === 0;
       } catch (error) {
         const banner = document.getElementById('sync-banner');
-        banner.hidden = false;
-        banner.textContent = error.message;
+        banner.hidden = true;
+        banner.textContent = '';
         if (error.status === 401) showLogin();
       }
     }
@@ -7464,9 +7529,28 @@
     document.getElementById('export-excel-button').addEventListener('click', function () {
       window.location.assign('/api/admin/export.xlsx?' + getApplicationFilterParams().toString());
     });
-    document.getElementById('logout-button').addEventListener('click', async function () {
-      try { await api('/api/admin/logout', { method: 'POST' }); } catch (error) { console.error(error); }
-      showLogin();
+    document.getElementById('logout-button').addEventListener('click', function () {
+      setStatus('admin-logout-confirm-status', '', '');
+      adminLogoutDialog.showModal();
+    });
+    document.getElementById('cancel-admin-logout').addEventListener('click', function () {
+      adminLogoutDialog.close();
+    });
+    document.getElementById('confirm-admin-logout').addEventListener('click', async function () {
+      const button = document.getElementById('confirm-admin-logout');
+      button.disabled = true;
+      setStatus('admin-logout-confirm-status', 'Keluar dari akun admin...', '');
+      try {
+        await api('/api/admin/logout', { method: 'POST' });
+        adminLogoutDialog.close();
+        showLogin();
+      } catch (error) {
+        setStatus('admin-logout-confirm-status', error.message || 'Gagal keluar dari akun admin.', 'error');
+        button.disabled = false;
+      }
+    });
+    adminLogoutDialog.addEventListener('close', function () {
+      document.getElementById('confirm-admin-logout').disabled = false;
     });
 
     document.getElementById('create-account-form').addEventListener('submit', async function (event) {
@@ -7644,6 +7728,7 @@
       }
     });
 
+    startAdminLoadingProgress();
     api('/api/admin/me').then(async function (result) {
       currentUser = result.user;
       await loadAll();
