@@ -34,6 +34,12 @@
     p { color: #667085; font-size: 13px; line-height: 1.6; }
     .login-card label, .settings-grid label, .edit-grid label, .wave-row label, .profile-form > label { display: block; margin: 14px 0 6px; color: #475467; font-size: 12px; font-weight: 700; }
     .login-card button { width: 100%; margin-top: 16px; }
+    .login-password-field { position: relative; }
+    .login-password-field input { padding-right: 48px; }
+    .login-card .login-password-toggle { position: absolute; top: 50%; right: 6px; display: grid; width: 34px; min-height: 32px; place-items: center; margin: 0; padding: 6px; border-radius: 7px; color: #667085; background: transparent; transform: translateY(-50%); }
+    .login-card .login-password-toggle:hover { color: #c2410c; background: #fff7ed; filter: none; }
+    .login-password-toggle svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .login-password-toggle:focus-visible { outline: 3px solid #f9731640; outline-offset: 2px; }
     .hidden { display: none !important; }
     [hidden] { display: none !important; }
     .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; padding: 18px 20px; }
@@ -494,12 +500,17 @@
     <section id="login-card" class="card login-card hidden">
       <img src="/assets/logo-pgri-cikoneng-web.png" width="54" height="54" alt="" style="display:block;margin:0 auto 14px">
       <h1 style="text-align:center">Portal Admin SPMB</h1>
-      <p style="text-align:center">Masuk untuk mengatur pendaftaran dan melihat rekap calon siswa.</p>
       <form id="login-form">
         <label for="admin-username">Username</label>
         <input id="admin-username" autocomplete="username" maxlength="40" required>
         <label for="admin-password">Password</label>
-        <input id="admin-password" type="password" autocomplete="current-password" required>
+        <div class="login-password-field">
+          <input id="admin-password" type="password" autocomplete="current-password" required>
+          <button id="login-password-toggle" class="login-password-toggle" type="button" aria-label="Tampilkan password" aria-controls="admin-password" aria-pressed="false" title="Tampilkan password">
+            <svg class="login-password-eye-show" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            <svg class="login-password-eye-hide hidden" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="3"></circle><path d="m3 3 18 18"></path></svg>
+          </button>
+        </div>
         <button id="login-button" type="submit">Masuk</button>
       </form>
       <p id="login-status" class="status-line" role="status"></p>
@@ -1551,6 +1562,17 @@
   <script src="/assets/registration-waves.js?v=20261127-01"></script>
   <script>
     const loginCard = document.getElementById('login-card');
+    const loginPassword = document.getElementById('admin-password');
+    const loginPasswordToggle = document.getElementById('login-password-toggle');
+    loginPasswordToggle.addEventListener('click', function () {
+      const passwordVisible = loginPassword.type === 'password';
+      loginPassword.type = passwordVisible ? 'text' : 'password';
+      loginPasswordToggle.setAttribute('aria-label', passwordVisible ? 'Sembunyikan password' : 'Tampilkan password');
+      loginPasswordToggle.setAttribute('title', passwordVisible ? 'Sembunyikan password' : 'Tampilkan password');
+      loginPasswordToggle.setAttribute('aria-pressed', String(passwordVisible));
+      loginPasswordToggle.querySelector('.login-password-eye-show').classList.toggle('hidden', passwordVisible);
+      loginPasswordToggle.querySelector('.login-password-eye-hide').classList.toggle('hidden', !passwordVisible);
+    });
     const adminSessionLoading = document.getElementById('admin-session-loading');
     const dashboard = document.getElementById('dashboard');
     const applicationBody = document.getElementById('applications-body');

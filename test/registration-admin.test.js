@@ -9,6 +9,13 @@ const indexHtml = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf
 const portalHtml = fs.readFileSync(path.join(__dirname, '..', 'portal.html'), 'utf8');
 const serverJs = fs.readFileSync(path.join(__dirname, '..', 'server.js'), 'utf8');
 
+test('admin login can show or hide the password without the extra description', function () {
+  assert.doesNotMatch(adminHtml, /Masuk untuk mengatur pendaftaran dan melihat rekap calon siswa\./);
+  assert.match(adminHtml, /id="login-password-toggle"[^>]*aria-label="Tampilkan password"/);
+  assert.match(adminHtml, /loginPassword\.type = passwordVisible \? 'text' : 'password';/);
+  assert.match(adminHtml, /aria-pressed', String\(passwordVisible\)/);
+});
+
 test('admin can add applicants through the edit-protected registration flow', function () {
   assert.match(adminHtml, /id="add-applicant-button"[^>]*data-permission-action="edit"/);
   assert.match(adminHtml, /id="admin-registration-fields"/);
