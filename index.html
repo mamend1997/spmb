@@ -396,13 +396,13 @@
     <section id="formulir" class="form-area">
       <div class="form-area-heading no-print">
         <h2>Formulir Pendaftaran SPMB</h2>
-        <p>Isi data dengan lengkap dan benar. Anda dapat melanjutkan pengisian secara bertahap.</p>
+        <p hidden>Isi data dengan lengkap dan benar. Anda dapat melanjutkan pengisian secara bertahap.</p>
       </div>
     <section id="form-card" class="rounded-xl border border-slate-100 border-t-2 border-t-orange-500 bg-white shadow-[0_8px_30px_rgba(15,23,42,0.06)]">
       <div class="border-b border-slate-100 px-5 py-5 sm:px-6 sm:py-6">
-        <h1 id="page-title" class="text-lg font-extrabold leading-snug tracking-tight text-slate-900 sm:text-xl">FORMULIR PENDAFTARAN CALON PESERTA DIDIK BARU</h1>
-        <p id="academic-year" class="mt-2 text-sm font-extrabold tracking-wide text-orange-600 sm:text-base">SMK PGRI CIKONENG TAHUN AJARAN 2027/2028</p>
-        <p class="mt-2 border-b border-slate-100 pb-4 text-sm leading-6 text-slate-500">Silahkan isi seluruh data diri calon peserta didik baru dan data orang tua/wali dengan lengkap dan benar.</p>
+        <h1 id="page-title" hidden class="text-lg font-extrabold leading-snug tracking-tight text-slate-900 sm:text-xl">FORMULIR PENDAFTARAN CALON PESERTA DIDIK BARU</h1>
+        <p id="academic-year" hidden class="mt-2 text-sm font-extrabold tracking-wide text-orange-600 sm:text-base">SMK PGRI CIKONENG TAHUN AJARAN 2027/2028</p>
+        <p hidden class="mt-2 border-b border-slate-100 pb-4 text-sm leading-6 text-slate-500">Silahkan isi seluruh data diri calon peserta didik baru dan data orang tua/wali dengan lengkap dan benar.</p>
       </div>
 
       <form id="spmb-form" novalidate>
@@ -420,7 +420,6 @@
             <li><button id="step-indicator-3" class="step-item" type="button" data-step-target="3"><span class="step-number">3</span><span>Orang tua</span></button></li>
             <li><button id="step-indicator-4" class="step-item" type="button" data-step-target="4"><span class="step-number">4</span><span>Berkas</span></button></li>
           </ol>
-          <p class="mt-3 text-xs text-slate-400">Isian tersimpan sementara di browser ini dan dipulihkan saat halaman dimuat ulang. Berkas perlu dipilih kembali.</p>
         </div>
 
         <section id="form-step-1" class="form-step">
@@ -468,7 +467,6 @@
 
         <section id="form-step-2" class="form-step" hidden>
           <div class="section-banner mx-6 mt-4 rounded-md bg-gradient-to-r from-orange-600 to-orange-500 px-4 py-2.5 text-sm font-bold tracking-wide text-white shadow-sm">TAHAP 2: DATA DIRI CALON SISWA</div>
-          <p class="px-6 pt-3 text-xs text-slate-500">Lengkapi identitas sesuai dokumen resmi.</p>
           <div>
             <div class="field-row">
               <label class="field-label" for="studentName">Nama Lengkap Siswa <span class="required-mark">*</span></label>
@@ -480,11 +478,11 @@
             </div>
             <div class="field-row">
               <label class="field-label" for="studentNik">NIK Siswa <span class="required-mark">*</span></label>
-              <div><input class="field-control digit-field" id="studentNik" name="studentNik" type="text" inputmode="numeric" pattern="[0-9]{16}" maxlength="16" placeholder="16 digit angka NIK Siswa" required><p class="helper">Hanya angka (tepat 16 digit)</p></div>
+              <div><input class="field-control digit-field" id="studentNik" name="studentNik" type="text" inputmode="numeric" pattern="[0-9]{16}" maxlength="16" placeholder="16 digit angka NIK Siswa" required></div>
             </div>
             <div class="field-row">
               <label class="field-label" for="familyCardNumber">No. Kartu Keluarga (KK) <span class="required-mark">*</span></label>
-              <div><input class="field-control digit-field" id="familyCardNumber" name="familyCardNumber" type="text" inputmode="numeric" pattern="[0-9]{16}" maxlength="16" placeholder="16 digit angka No KK" required><p class="helper">Hanya angka (tepat 16 digit)</p></div>
+              <div><input class="field-control digit-field" id="familyCardNumber" name="familyCardNumber" type="text" inputmode="numeric" pattern="[0-9]{16}" maxlength="16" placeholder="16 digit angka No KK" required></div>
             </div>
             <div class="field-row">
               <label class="field-label" for="gender">Jenis Kelamin <span class="required-mark">*</span></label>
@@ -522,11 +520,11 @@
             </div>
             <div class="field-row">
               <label class="field-label" for="studentPhone">No. WhatsApp Calon Siswa</label>
-              <div><div class="flex"><span class="inline-flex items-center rounded-l-[.65rem] border border-r-0 border-slate-200 bg-slate-50 px-3 text-sm text-slate-600">+62</span><input class="field-control digit-field rounded-l-none" id="studentPhone" name="studentPhone" type="tel" inputmode="numeric" pattern="[0-9]{10,14}" maxlength="14" placeholder="081234567890"></div><p class="helper">Opsional, 10–14 digit angka (boleh diawali 0)</p></div>
+              <div><div class="flex"><span class="inline-flex items-center rounded-l-[.65rem] border border-r-0 border-slate-200 bg-slate-50 px-3 text-sm text-slate-600">+62</span><input class="field-control digit-field rounded-l-none" id="studentPhone" name="studentPhone" type="tel" inputmode="numeric" pattern="[0-9]{10,14}" maxlength="14" placeholder="081234567890"></div></div>
             </div>
             <div class="field-row">
               <label class="field-label" for="email">Email Siswa / Orang Tua <span class="required-mark">*</span></label>
-              <div><input class="field-control" id="email" name="email" type="email" autocomplete="email" placeholder="email@contoh.com" required><p class="helper">Wajib menyertakan simbol @ dan domain yang valid</p></div>
+              <div><input class="field-control" id="email" name="email" type="email" autocomplete="email" placeholder="email@contoh.com" required></div>
             </div>
           </div>
           <div class="no-print flex flex-col gap-3 px-5 py-7 sm:flex-row sm:justify-between">
@@ -537,11 +535,10 @@
 
         <section id="form-step-3" class="form-step" hidden>
           <div class="section-banner mx-6 mt-4 rounded-md bg-gradient-to-r from-orange-600 to-orange-500 px-4 py-2.5 text-sm font-bold tracking-wide text-white shadow-sm">TAHAP 3: DATA ORANG TUA / WALI</div>
-          <p class="px-6 pt-3 text-xs text-slate-500">Lengkapi data ayah, ibu, serta alamat domisili.</p>
           <div>
             <div class="field-row">
               <label class="field-label" for="fatherNik">NIK Ayah <span class="required-mark">*</span></label>
-              <div><input class="field-control digit-field" id="fatherNik" name="fatherNik" type="text" inputmode="numeric" pattern="[0-9]{16}" maxlength="16" placeholder="16 digit angka NIK Ayah" required><p class="helper">Hanya angka (tepat 16 digit)</p></div>
+              <div><input class="field-control digit-field" id="fatherNik" name="fatherNik" type="text" inputmode="numeric" pattern="[0-9]{16}" maxlength="16" placeholder="16 digit angka NIK Ayah" required></div>
             </div>
             <div class="field-row">
               <label class="field-label" for="fatherName">Nama Ayah <span class="required-mark">*</span></label>
@@ -570,11 +567,11 @@
             </div>
             <div class="field-row">
               <label class="field-label" for="fatherPhone">No. Telepon/WA Ayah <span class="required-mark">*</span></label>
-              <div><div class="flex"><span class="inline-flex items-center rounded-l-[.65rem] border border-r-0 border-slate-200 bg-slate-50 px-3 text-sm text-slate-600">+62</span><input class="field-control rounded-l-none" id="fatherPhone" name="fatherPhone" type="tel" inputmode="numeric" pattern="[0-9]{10,14}" maxlength="14" placeholder="081234567890" required></div><p class="helper">Hanya angka (10–14 digit, boleh diawali 0)</p></div>
+              <div><div class="flex"><span class="inline-flex items-center rounded-l-[.65rem] border border-r-0 border-slate-200 bg-slate-50 px-3 text-sm text-slate-600">+62</span><input class="field-control rounded-l-none" id="fatherPhone" name="fatherPhone" type="tel" inputmode="numeric" pattern="[0-9]{10,14}" maxlength="14" placeholder="081234567890" required></div></div>
             </div>
             <div class="field-row">
               <label class="field-label" for="motherNik">NIK Ibu <span class="required-mark">*</span></label>
-              <div><input class="field-control digit-field" id="motherNik" name="motherNik" type="text" inputmode="numeric" pattern="[0-9]{16}" maxlength="16" placeholder="16 digit angka NIK Ibu" required><p class="helper">Hanya angka (tepat 16 digit)</p></div>
+              <div><input class="field-control digit-field" id="motherNik" name="motherNik" type="text" inputmode="numeric" pattern="[0-9]{16}" maxlength="16" placeholder="16 digit angka NIK Ibu" required></div>
             </div>
             <div class="field-row">
               <label class="field-label" for="motherName">Nama Ibu <span class="required-mark">*</span></label>
@@ -603,7 +600,7 @@
             </div>
             <div class="field-row">
               <label class="field-label" for="motherPhone">No. Telepon/WA Ibu <span class="required-mark">*</span></label>
-              <div><div class="flex"><span class="inline-flex items-center rounded-l-[.65rem] border border-r-0 border-slate-200 bg-slate-50 px-3 text-sm text-slate-600">+62</span><input class="field-control rounded-l-none" id="motherPhone" name="motherPhone" type="tel" inputmode="numeric" pattern="[0-9]{10,14}" maxlength="14" placeholder="081234567890" required></div><p class="helper">Hanya angka (10–14 digit, boleh diawali 0)</p></div>
+              <div><div class="flex"><span class="inline-flex items-center rounded-l-[.65rem] border border-r-0 border-slate-200 bg-slate-50 px-3 text-sm text-slate-600">+62</span><input class="field-control rounded-l-none" id="motherPhone" name="motherPhone" type="tel" inputmode="numeric" pattern="[0-9]{10,14}" maxlength="14" placeholder="081234567890" required></div></div>
             </div>
             <div class="field-row">
               <label class="field-label" for="address">Alamat Lengkap <span class="required-mark">*</span></label>
@@ -618,7 +615,6 @@
 
         <section id="form-step-4" class="form-step" hidden>
           <div class="section-banner mx-6 mt-4 rounded-md bg-gradient-to-r from-orange-600 to-orange-500 px-4 py-2.5 text-sm font-bold tracking-wide text-white shadow-sm">TAHAP 4: UNGGAH BERKAS</div>
-          <p class="px-6 pt-3 text-xs leading-5 text-slate-500">Periksa status wajib atau opsional pada setiap berkas. Format PDF/JPG/PNG, maksimal 2 MB per berkas. Nama berkas yang dipilih ditampilkan di bawah kolom. Berkas disimpan privat dan perlu dipilih ulang jika halaman dimuat kembali.</p>
           <div>
             <div class="field-row">
               <label class="field-label" for="studentPhoto">Pas Foto Calon Siswa (3×4)</label>
@@ -656,7 +652,6 @@
                 <svg id="submit-icon" aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </button>
             </div>
-            <p class="mt-3 text-center text-xs text-slate-400">Pastikan seluruh data telah diperiksa sebelum dikirim.</p>
           </div>
         </section>
       </form>
@@ -884,11 +879,8 @@
       const wave = siteConfig.registrationWaves.find(function (item) {
         return item.name === document.getElementById('wave').value && SpmbRegistrationWaves.isOpen(item);
       });
-      document.getElementById('wave-fee-label').textContent = !wave
-        ? 'Pilih gelombang yang masih dibuka.'
-        : wave.fee
-          ? 'Biaya pendaftaran: Rp ' + Number(wave.fee).toLocaleString('id-ID')
-          : 'Informasi biaya ditetapkan oleh panitia.';
+      const feeLabel = document.getElementById('wave-fee-label');
+      if (feeLabel) feeLabel.textContent = '';
       renderRegistrationPaths();
       applyDocumentConfig();
       enhanceCustomDropdowns();

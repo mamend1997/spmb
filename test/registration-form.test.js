@@ -82,6 +82,33 @@ test('help card stays inside the form area so it shares the form width', functio
   assert.match(formHtml, /id="form-card" class="[^"]*rounded-xl/);
 });
 
+test('registration page omits requested instructional helper text', function () {
+  const removedText = [
+    'Pastikan seluruh data telah diperiksa sebelum dikirim.',
+    'Periksa status wajib atau opsional pada setiap berkas.',
+    'Format PDF/JPG/PNG, maksimal 2 MB per berkas.',
+    'Nama berkas yang dipilih ditampilkan di bawah kolom.',
+    'Berkas disimpan privat dan perlu dipilih ulang jika halaman dimuat kembali.',
+    'Isian tersimpan sementara di browser ini dan dipulihkan saat halaman dimuat ulang.',
+    'Berkas perlu dipilih kembali.',
+    'Lengkapi data ayah, ibu, serta alamat domisili.',
+    'Hanya angka (tepat 16 digit)',
+    'Hanya angka (10–14 digit, boleh diawali 0)',
+    'Wajib menyertakan simbol @ dan domain yang valid',
+    'Informasi biaya ditetapkan oleh panitia.'
+  ];
+  removedText.forEach(function (text) {
+    assert.doesNotMatch(formHtml, new RegExp(text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  });
+
+  test('registration page hides requested header and intro text', function () {
+    assert.match(formHtml, /<p hidden>Isi data dengan lengkap dan benar\. Anda dapat melanjutkan pengisian secara bertahap\.<\/p>/);
+    assert.match(formHtml, /<h1 id="page-title" hidden/);
+    assert.match(formHtml, /<p id="academic-year" hidden/);
+    assert.match(formHtml, /<p hidden class="mt-2 border-b border-slate-100 pb-4 text-sm leading-6 text-slate-500">Silahkan isi seluruh data diri calon peserta didik baru/);
+  });
+});
+
 test('form card allows dropdown panels to overlap the help card without clipping', function () {
   const themeCss = fs.readFileSync(path.join(__dirname, '..', 'assets', 'spmb-theme.css'), 'utf8');
   assert.match(themeCss, /#form-card \{[\s\S]*?overflow: visible;/);
