@@ -240,6 +240,19 @@ test('account deletion uses a custom confirmation dialog instead of a browser pr
   assert.doesNotMatch(adminHtml, /const confirmation = prompt\([\s\S]*?Akun/);
 });
 
+test('applicant filters use a compact toggle panel, custom dropdowns, and two-month date range', function () {
+  assert.match(adminHtml, /id="application-count" hidden/);
+  assert.match(adminHtml, /id="application-filter-toggle"[^>]*aria-controls="application-filter-panel"/);
+  assert.match(adminHtml, /id="application-filter-panel" class="application-filter-panel" hidden/);
+  assert.match(adminHtml, /id="application-filter-reset"/);
+  assert.match(adminHtml, /function enhanceAdminApplicationSelect\(select\)/);
+  assert.match(adminHtml, /function initializeAdminDateRange\(\)/);
+  assert.match(adminHtml, /renderMonth\(new Date\(visibleMonth\.getFullYear\(\), visibleMonth\.getMonth\(\) \+ 1, 1\)\)/);
+  assert.match(adminHtml, /application-date-range-summary/);
+  assert.match(adminHtml, /application-date-range-actions/);
+  assert.match(adminHtml, /application-filter-grid/);
+});
+
 test('numeric custom fields with choices render as dropdowns and reject nonnumeric values', function () {
   assert.match(indexHtml, /field\.type === 'select' \|\| \(field\.type === 'number' && field\.options\.length > 0\)/);
   assert.match(adminHtml, /field\.type === 'select' \|\| \(field\.type === 'number' && field\.options\.length > 0\)/);

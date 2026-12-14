@@ -175,7 +175,59 @@
     .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .section-heading p { margin: 5px 0 0; }
     .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin-top: 18px; }
-    .filters #application-search { grid-column: span 2; }
+    .application-filter-primary { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; margin-top: 18px; }
+    .application-filter-primary input,
+    .application-filter-primary button { min-height: 40px; height: 40px; }
+    .application-filter-primary button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 8px 16px; border-radius: 12px; white-space: nowrap; }
+    .application-filter-primary button svg { width: 17px; height: 17px; transition: transform .18s ease; }
+    .application-filter-primary button.is-open svg { transform: rotate(180deg); }
+    .application-filter-panel { display: grid; grid-template-rows: 0fr; margin-top: 0; opacity: 0; overflow: visible; transition: grid-template-rows .22s ease, opacity .18s ease, margin-top .22s ease; }
+    .application-filter-panel.is-open { grid-template-rows: 1fr; margin-top: 10px; opacity: 1; }
+    .application-filter-panel-inner { min-height: 0; overflow: visible; }
+    .application-filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); align-items: end; gap: 10px; padding: 12px; border: 1px solid #fed7aa; border-radius: 14px; background: #fffaf5; }
+    .application-filter-grid > * { min-width: 0; }
+    .application-filter-actions { display: flex; justify-content: flex-end; grid-column: 1 / -1; }
+    .application-filter-actions button { min-height: 38px; padding: 7px 13px; border-radius: 10px; }
+    .application-custom-select { position: relative; min-width: 0; }
+    .application-native-select { position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; opacity: 0 !important; pointer-events: none !important; }
+    .application-select-trigger { display: flex; width: 100%; height: 40px; min-height: 40px; align-items: center; justify-content: space-between; gap: 8px; overflow: hidden; border: 1px solid #d5dce7; border-radius: 12px; background: #fff; padding: 8px 11px; color: #172033; font: inherit; font-size: 13px; text-align: left; cursor: pointer; transition: border-color .18s ease, box-shadow .18s ease, background .18s ease; }
+    .application-select-trigger:hover,
+    .application-select-trigger.is-open { border-color: #fb923c; background: #fffaf5; box-shadow: 0 0 0 3px #f973161c; }
+    .application-select-trigger:focus-visible { border-color: #ea580c; outline: none; box-shadow: 0 0 0 3px #f9731629; }
+    .application-select-trigger:disabled { color: #94a3b8; background: #f8fafc; cursor: not-allowed; }
+    .application-select-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .application-select-chevron { width: 16px; height: 16px; flex: 0 0 16px; color: #94a3b8; transition: transform .18s ease, color .18s ease; }
+    .application-select-trigger.is-open .application-select-chevron { color: #ea580c; transform: rotate(180deg); }
+    .application-select-panel { position: absolute; top: calc(100% + 7px); left: 0; right: 0; z-index: 90; max-height: 250px; overflow-y: auto; padding: 6px; border: 1px solid #fed7aa; border-radius: 12px; background: #fff; box-shadow: 0 16px 40px #33415530; opacity: 0; pointer-events: none; transform: translateY(-7px) scale(.985); visibility: hidden; transition: opacity .16s ease, transform .16s ease, visibility .16s ease; }
+    .application-select-panel.is-open { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); visibility: visible; }
+    .application-select-option { display: block; width: 100%; border: 0; border-radius: 8px; background: transparent; padding: 9px 10px; color: #334155; font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+    .application-select-option:hover,
+    .application-select-option.is-active { color: #c2410c; background: #fff7ed; }
+    .application-select-option.is-selected { color: #c2410c; background: #ffedd5; font-weight: 700; }
+    .application-date-range { position: relative; min-width: 0; }
+    .application-date-range-label { display: block; margin: 0 0 5px; color: #475467; font-size: 12px; font-weight: 700; }
+    .application-date-range-trigger { display: flex; width: 100%; height: 40px; min-height: 40px; align-items: center; justify-content: space-between; gap: 8px; border: 1px solid #d5dce7; border-radius: 12px; background: #fff; padding: 8px 11px; color: #172033; font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+    .application-date-range-trigger:hover,
+    .application-date-range-trigger.is-open { border-color: #fb923c; background: #fffaf5; box-shadow: 0 0 0 3px #f973161c; }
+    .application-date-range-trigger svg { width: 17px; height: 17px; color: #ea580c; }
+    .application-date-range-panel { position: absolute; top: calc(100% + 7px); right: 0; z-index: 100; width: min(680px, calc(100vw - 32px)); padding: 16px; border: 1px solid #fed7aa; border-radius: 16px; background: #fff; box-shadow: 0 20px 55px #33415533; opacity: 0; pointer-events: none; transform: translateY(-8px) scale(.985); visibility: hidden; transition: opacity .18s ease, transform .18s ease, visibility .18s ease; }
+    .application-date-range-panel.is-open { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); visibility: visible; }
+    .application-date-range-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .application-date-range-header button { width: 34px; min-height: 34px; padding: 0; border-radius: 10px; color: #475467; background: #f8fafc; font-size: 20px; }
+    .application-date-range-months { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .application-date-range-month h3 { margin: 0 0 10px; color: #172033; font-size: 14px; text-align: center; }
+    .application-date-range-weekdays,
+    .application-date-range-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+    .application-date-range-weekdays span { padding: 4px 0; color: #94a3b8; font-size: 10px; font-weight: 700; text-align: center; }
+    .application-date-range-day { min-height: 34px; border: 0; border-radius: 8px; padding: 0; color: #334155; background: transparent; font-size: 12px; }
+    .application-date-range-day:hover { color: #c2410c; background: #fff7ed; }
+    .application-date-range-day.in-range { color: #c2410c; background: #ffedd5; border-radius: 0; }
+    .application-date-range-day.range-start,
+    .application-date-range-day.range-end { color: #fff; background: #ea580c; border-radius: 8px; font-weight: 800; }
+    .application-date-range-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #edf0f4; }
+    .application-date-range-summary { color: #475467; font-size: 12px; font-weight: 700; }
+    .application-date-range-actions { display: flex; gap: 8px; }
+    .application-date-range-actions button { min-height: 38px; padding: 7px 13px; border-radius: 10px; }
     .filters .filter-date { display: grid; gap: 4px; color: #64748b; font-size: 11px; font-weight: 700; }
     .bulk-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-top: 14px; padding: 12px; border: 1px solid #e4e9f0; border-radius: 11px; background: #f8fafc; }
     .bulk-actions[hidden] { display: none !important; }
@@ -465,7 +517,10 @@
       .metric strong { font-size: 21px; }
       .section { padding: 15px; }
       .filters, .settings-grid, .edit-grid, .edit-document-options { grid-template-columns: 1fr; }
-      .filters #application-search { grid-column: auto; }
+      .application-filter-grid { grid-template-columns: 1fr; }
+      .application-filter-primary { grid-template-columns: minmax(0, 1fr) auto; }
+      .application-date-range-panel { left: 0; right: auto; width: min(680px, calc(100vw - 32px)); }
+      .application-date-range-months { grid-template-columns: 1fr; }
       .settings-grid .wide, .edit-grid .wide { grid-column: auto; }
       .wave-row { grid-template-columns: 1fr; }
       .master-row, .review-controls { grid-template-columns: 1fr; }
@@ -663,44 +718,78 @@
 
       <section id="applications-page" class="card section admin-page" hidden>
         <div class="section-heading">
-          <div><h2>Data Pendaftar</h2><p id="application-count">Memuat rekap...</p></div>
+          <div><h2>Data Pendaftar</h2><p id="application-count" hidden>Memuat rekap...</p></div>
           <div class="actions">
             <button id="add-applicant-button" data-permission-menu="applications" data-permission-action="edit" type="button">Tambah Pendaftar</button>
             <button id="export-excel-button" class="excel-button" data-admin-roles="owner,operator" type="button">Ekspor Excel</button>
           </div>
         </div>
         <div id="sync-banner" class="sync-banner" role="status">Memeriksa status Google Sheets...</div>
-        <div class="filters">
+        <div class="application-filter-primary">
           <input id="application-search" type="search" placeholder="Cari nama, nomor pendaftaran, atau NISN">
-          <select id="application-year-filter" aria-label="Filter tahun ajaran">
-            <option value="active">Tahun ajaran aktif</option>
-            <option value="all">Semua tahun ajaran</option>
-          </select>
-          <select id="application-wave-filter" aria-label="Filter gelombang"><option value="">Semua gelombang</option></select>
-          <select id="application-path-filter" aria-label="Filter jalur"><option value="">Semua jalur</option></select>
-          <select id="application-major-filter" aria-label="Filter program studi"><option value="">Semua program studi</option></select>
-          <select id="status-filter" aria-label="Filter status verifikasi">
-            <option value="">Semua status verifikasi</option>
-            <option>Menunggu Verifikasi</option>
-            <option>Berkas Terverifikasi</option>
-            <option>Perlu Perbaikan</option>
-          </select>
-          <select id="payment-status-filter" aria-label="Filter status pembayaran">
-            <option value="">Semua status pembayaran</option>
-            <option>Menunggu Verifikasi Pembayaran</option>
-            <option>Menunggu Pembayaran QiosPay</option>
-            <option>Menunggu Pembayaran Kasera</option>
-            <option>Menunggu Pembayaran Tunai</option>
-            <option>Pembayaran Terverifikasi</option>
-            <option>Perlu Perbaikan</option>
-            <option>Belum Daftar Ulang</option>
-          </select>
-          <select id="application-sort-filter" aria-label="Urutan pendaftar">
-            <option value="newest">Pendaftar terbaru</option>
-            <option value="oldest">Paling lama menunggu</option>
-          </select>
-          <label class="filter-date">Dari <input id="application-date-from" type="date" aria-label="Dari tanggal pendaftaran"></label>
-          <label class="filter-date">Sampai <input id="application-date-to" type="date" aria-label="Sampai tanggal pendaftaran"></label>
+          <button id="application-filter-toggle" type="button" aria-expanded="false" aria-controls="application-filter-panel">
+            Filter
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
+        <div id="application-filter-panel" class="application-filter-panel" hidden>
+          <div class="application-filter-panel-inner">
+            <div class="application-filter-grid">
+              <select id="application-year-filter" aria-label="Filter tahun ajaran">
+                <option value="active">Tahun ajaran aktif</option>
+                <option value="all">Semua tahun ajaran</option>
+              </select>
+              <select id="application-wave-filter" aria-label="Filter gelombang"><option value="">Semua gelombang</option></select>
+              <select id="application-path-filter" aria-label="Filter jalur"><option value="">Semua jalur</option></select>
+              <select id="application-major-filter" aria-label="Filter program studi"><option value="">Semua program studi</option></select>
+              <select id="status-filter" aria-label="Filter status verifikasi">
+                <option value="">Semua status verifikasi</option>
+                <option>Menunggu Verifikasi</option>
+                <option>Berkas Terverifikasi</option>
+                <option>Perlu Perbaikan</option>
+              </select>
+              <select id="payment-status-filter" aria-label="Filter status pembayaran">
+                <option value="">Semua status pembayaran</option>
+                <option>Menunggu Verifikasi Pembayaran</option>
+                <option>Menunggu Pembayaran QiosPay</option>
+                <option>Menunggu Pembayaran Kasera</option>
+                <option>Menunggu Pembayaran Tunai</option>
+                <option>Pembayaran Terverifikasi</option>
+                <option>Perlu Perbaikan</option>
+                <option>Belum Daftar Ulang</option>
+              </select>
+              <select id="application-sort-filter" aria-label="Urutan pendaftar">
+                <option value="newest">Pendaftar terbaru</option>
+                <option value="oldest">Paling lama menunggu</option>
+              </select>
+              <div class="application-date-range">
+                <label class="application-date-range-label" for="application-date-range-trigger">Rentang tanggal daftar</label>
+                <button id="application-date-range-trigger" class="application-date-range-trigger" type="button" aria-expanded="false" aria-controls="application-date-range-panel">
+                  <span id="application-date-range-text">Pilih rentang tanggal</span>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+                </button>
+                <input id="application-date-from" type="hidden" aria-label="Dari tanggal pendaftaran">
+                <input id="application-date-to" type="hidden" aria-label="Sampai tanggal pendaftaran">
+                <div id="application-date-range-panel" class="application-date-range-panel" hidden>
+                  <div class="application-date-range-header">
+                    <button id="application-date-range-prev" type="button" aria-label="Bulan sebelumnya">‹</button>
+                    <button id="application-date-range-next" type="button" aria-label="Bulan berikutnya">›</button>
+                  </div>
+                  <div id="application-date-range-months" class="application-date-range-months"></div>
+                  <div class="application-date-range-footer">
+                    <span id="application-date-range-summary" class="application-date-range-summary">Pilih tanggal mulai dan selesai</span>
+                    <div class="application-date-range-actions">
+                      <button id="application-date-range-cancel" class="secondary" type="button">Batal</button>
+                      <button id="application-date-range-apply" type="button">Pilih</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="application-filter-actions">
+                <button id="application-filter-reset" class="secondary" type="button">Reset Filter</button>
+              </div>
+            </div>
+          </div>
         </div>
         <div id="bulk-actions-toolbar" class="bulk-actions" hidden>
           <p><span id="bulk-selected-count">0</span> pendaftar dipilih</p>
@@ -3350,6 +3439,300 @@
       } else {
         select.value = activeValue || '';
       }
+      refreshAdminApplicationSelect(select);
+    }
+
+    function refreshAdminApplicationSelect(select) {
+      const state = select && select.adminApplicationSelectState;
+      if (!state) return;
+      const options = Array.from(select.options);
+      state.panel.replaceChildren();
+      const selectedIndex = options.findIndex(function (option) { return option.value === select.value; });
+      const optionButtons = [];
+      options.forEach(function (option, index) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'application-select-option';
+        button.dataset.optionIndex = String(index);
+        button.textContent = option.textContent;
+        button.disabled = option.disabled;
+        button.setAttribute('role', 'option');
+        button.setAttribute('aria-selected', String(index === selectedIndex));
+        button.classList.toggle('is-selected', index === selectedIndex);
+        button.addEventListener('click', function (event) {
+          event.stopImmediatePropagation();
+          if (option.disabled) return;
+          select.value = option.value;
+          select.dispatchEvent(new Event('change', { bubbles: true }));
+          refreshAdminApplicationSelect(select);
+          state.close();
+          state.trigger.focus();
+        });
+        optionButtons.push(button);
+        state.panel.appendChild(button);
+      });
+      state.optionButtons = optionButtons;
+      state.activeIndex = selectedIndex >= 0 ? selectedIndex : options.findIndex(function (option) {
+        return !option.disabled;
+      });
+      const selectedOption = selectedIndex >= 0 ? options[selectedIndex] : options[0];
+      state.triggerText.textContent = selectedOption ? selectedOption.textContent : 'Pilih...';
+      state.trigger.disabled = select.disabled;
+      state.trigger.setAttribute('aria-required', String(select.required));
+      state.updateActiveOption();
+    }
+
+    function enhanceAdminApplicationSelect(select) {
+      if (!select || select.dataset.adminApplicationSelectReady === 'true') {
+        if (select) refreshAdminApplicationSelect(select);
+        return;
+      }
+      select.dataset.adminApplicationSelectReady = 'true';
+      const wrapper = document.createElement('div');
+      wrapper.className = 'application-custom-select';
+      select.parentElement.insertBefore(wrapper, select);
+      wrapper.appendChild(select);
+      select.classList.add('application-native-select');
+      select.tabIndex = -1;
+
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'application-select-trigger';
+      trigger.setAttribute('role', 'combobox');
+      trigger.setAttribute('aria-haspopup', 'listbox');
+      trigger.setAttribute('aria-expanded', 'false');
+      const triggerText = document.createElement('span');
+      triggerText.className = 'application-select-text';
+      trigger.appendChild(triggerText);
+      trigger.insertAdjacentHTML('beforeend',
+        '<svg class="application-select-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>');
+      const panel = document.createElement('div');
+      panel.className = 'application-select-panel';
+      panel.setAttribute('role', 'listbox');
+      wrapper.append(trigger, panel);
+
+      const state = {
+        trigger: trigger,
+        triggerText: triggerText,
+        panel: panel,
+        optionButtons: [],
+        activeIndex: -1,
+        updateActiveOption: function () {
+          state.optionButtons.forEach(function (button, index) {
+            button.classList.toggle('is-active', index === state.activeIndex);
+          });
+        },
+        open: function () {
+          if (trigger.disabled) return;
+          panel.classList.add('is-open');
+          trigger.classList.add('is-open');
+          trigger.setAttribute('aria-expanded', 'true');
+        },
+        close: function () {
+          panel.classList.remove('is-open');
+          trigger.classList.remove('is-open');
+          trigger.setAttribute('aria-expanded', 'false');
+        }
+      };
+      select.adminApplicationSelectState = state;
+      trigger.addEventListener('click', function () {
+        if (panel.classList.contains('is-open')) state.close();
+        else state.open();
+      });
+      trigger.addEventListener('keydown', function (event) {
+        if (!['ArrowDown', 'ArrowUp', 'Enter', 'Escape', 'Tab'].includes(event.key)) return;
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          state.close();
+          return;
+        }
+        if (event.key === 'Tab') {
+          state.close();
+          return;
+        }
+        event.preventDefault();
+        if (!panel.classList.contains('is-open')) state.open();
+        const enabled = state.optionButtons
+          .map(function (button, index) { return button.disabled ? -1 : index; })
+          .filter(function (index) { return index >= 0; });
+        if (!enabled.length) return;
+        if (event.key === 'Enter') {
+          const active = state.optionButtons[state.activeIndex];
+          if (active && !active.disabled) active.click();
+          return;
+        }
+        const direction = event.key === 'ArrowDown' ? 1 : -1;
+        const current = enabled.indexOf(state.activeIndex);
+        state.activeIndex = current < 0
+          ? (direction > 0 ? enabled[0] : enabled[enabled.length - 1])
+          : enabled[(current + direction + enabled.length) % enabled.length];
+        state.updateActiveOption();
+      });
+      document.addEventListener('click', function (event) {
+        if (!wrapper.contains(event.target)) state.close();
+      });
+      select.addEventListener('change', function () { refreshAdminApplicationSelect(select); });
+      refreshAdminApplicationSelect(select);
+    }
+
+    function enhanceAdminApplicationSelects() {
+      [
+        'application-year-filter', 'application-wave-filter', 'application-path-filter',
+        'application-major-filter', 'status-filter', 'payment-status-filter', 'application-sort-filter'
+      ].forEach(function (id) {
+        enhanceAdminApplicationSelect(document.getElementById(id));
+      });
+    }
+
+    function formatAdminDateIso(date) {
+      return date.getFullYear() + '-' +
+        String(date.getMonth() + 1).padStart(2, '0') + '-' +
+        String(date.getDate()).padStart(2, '0');
+    }
+
+    function formatAdminDateLabel(iso) {
+      if (!iso) return '';
+      const parts = iso.split('-');
+      const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      return String(Number(parts[2])) + ' ' + monthNames[Number(parts[1]) - 1] + ' ' + parts[0];
+    }
+
+    function initializeAdminDateRange() {
+      const trigger = document.getElementById('application-date-range-trigger');
+      const panel = document.getElementById('application-date-range-panel');
+      const monthsContainer = document.getElementById('application-date-range-months');
+      const summary = document.getElementById('application-date-range-summary');
+      const fromInput = document.getElementById('application-date-from');
+      const toInput = document.getElementById('application-date-to');
+      const rangeText = document.getElementById('application-date-range-text');
+      let visibleMonth = new Date();
+      let rangeStart = '';
+      let rangeEnd = '';
+      let originalFrom = '';
+      let originalTo = '';
+
+      function updateSummary() {
+        if (rangeStart && rangeEnd) {
+          summary.textContent = formatAdminDateLabel(rangeStart) + ' - ' + formatAdminDateLabel(rangeEnd);
+          rangeText.textContent = summary.textContent;
+        } else if (rangeStart) {
+          summary.textContent = formatAdminDateLabel(rangeStart) + ' - Pilih tanggal selesai';
+          rangeText.textContent = formatAdminDateLabel(rangeStart);
+        } else {
+          summary.textContent = 'Pilih tanggal mulai dan selesai';
+          rangeText.textContent = 'Pilih rentang tanggal';
+        }
+      }
+
+      function renderMonth(monthDate) {
+        const month = document.createElement('div');
+        month.className = 'application-date-range-month';
+        const title = document.createElement('h3');
+        title.textContent = monthDate.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+        const weekdays = document.createElement('div');
+        weekdays.className = 'application-date-range-weekdays';
+        ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'].forEach(function (label) {
+          const item = document.createElement('span');
+          item.textContent = label;
+          weekdays.appendChild(item);
+        });
+        const days = document.createElement('div');
+        days.className = 'application-date-range-days';
+        const year = monthDate.getFullYear();
+        const monthIndex = monthDate.getMonth();
+        const firstDay = new Date(year, monthIndex, 1).getDay();
+        const numberOfDays = new Date(year, monthIndex + 1, 0).getDate();
+        for (let index = 0; index < firstDay; index += 1) days.appendChild(document.createElement('span'));
+        for (let day = 1; day <= numberOfDays; day += 1) {
+          const iso = formatAdminDateIso(new Date(year, monthIndex, day));
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'application-date-range-day';
+          button.textContent = String(day);
+          button.dataset.iso = iso;
+          if (rangeStart && rangeEnd && iso >= rangeStart && iso <= rangeEnd) button.classList.add('in-range');
+          if (iso === rangeStart) button.classList.add('range-start');
+          if (iso === rangeEnd) button.classList.add('range-end');
+          button.addEventListener('click', function () {
+            if (!rangeStart || (rangeStart && rangeEnd)) {
+              rangeStart = iso;
+              rangeEnd = '';
+            } else if (iso < rangeStart) {
+              rangeEnd = rangeStart;
+              rangeStart = iso;
+            } else {
+              rangeEnd = iso;
+            }
+            renderRange();
+          });
+          days.appendChild(button);
+        }
+        month.append(title, weekdays, days);
+        return month;
+      }
+
+      function renderRange() {
+        monthsContainer.replaceChildren(
+          renderMonth(visibleMonth),
+          renderMonth(new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() + 1, 1))
+        );
+        updateSummary();
+      }
+
+      function openRange() {
+        originalFrom = fromInput.value;
+        originalTo = toInput.value;
+        rangeStart = originalFrom;
+        rangeEnd = originalTo;
+        if (rangeStart) {
+          const parts = rangeStart.split('-');
+          visibleMonth = new Date(Number(parts[0]), Number(parts[1]) - 1, 1);
+        }
+        panel.hidden = false;
+        trigger.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+        panel.classList.add('is-open');
+        renderRange();
+      }
+
+      function closeRange() {
+        panel.classList.remove('is-open');
+        trigger.classList.remove('is-open');
+        trigger.setAttribute('aria-expanded', 'false');
+        setTimeout(function () { panel.hidden = true; }, 180);
+      }
+
+      trigger.addEventListener('click', function () {
+        if (panel.hidden) openRange();
+        else closeRange();
+      });
+      document.getElementById('application-date-range-prev').addEventListener('click', function (event) {
+        event.stopImmediatePropagation();
+        visibleMonth = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() - 1, 1);
+        renderRange();
+      });
+      document.getElementById('application-date-range-next').addEventListener('click', function (event) {
+        event.stopImmediatePropagation();
+        visibleMonth = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() + 1, 1);
+        renderRange();
+      });
+      document.getElementById('application-date-range-cancel').addEventListener('click', function () {
+        fromInput.value = originalFrom;
+        toInput.value = originalTo;
+        closeRange();
+      });
+      document.getElementById('application-date-range-apply').addEventListener('click', function () {
+        fromInput.value = rangeStart;
+        toInput.value = rangeEnd;
+        updateSummary();
+        closeRange();
+        fromInput.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      document.addEventListener('click', function (event) {
+        const path = event.composedPath();
+        if (!panel.hidden && !path.includes(panel) && !path.includes(trigger)) closeRange();
+      });
+      updateSummary();
     }
 
     function getApplicationFilterParams() {
@@ -3401,6 +3784,7 @@
       updateReportFilter('application-wave-filter', 'Semua gelombang', filterOptions.waves || []);
       updateReportFilter('application-path-filter', 'Semua jalur', filterOptions.registrationPaths || []);
       updateReportFilter('application-major-filter', 'Semua program studi', filterOptions.programs || []);
+      enhanceAdminApplicationSelects();
       document.getElementById('metric-total').textContent = Number(totals.total || 0).toLocaleString('id-ID');
       document.getElementById('metric-pending').textContent = Number(totals.pending || 0).toLocaleString('id-ID');
       document.getElementById('metric-verified').textContent = Number(totals.verified || 0).toLocaleString('id-ID');
@@ -6669,6 +7053,44 @@
       if (!document.getElementById('submit-revision-note').disabled) pendingRevisionReview = null;
     });
     let applicationSearchTimer = 0;
+    let applicationFilterCloseTimer = 0;
+    const applicationFilterToggle = document.getElementById('application-filter-toggle');
+    const applicationFilterPanel = document.getElementById('application-filter-panel');
+    function setApplicationFilterPanel(open) {
+      applicationFilterToggle.classList.toggle('is-open', open);
+      applicationFilterToggle.setAttribute('aria-expanded', String(open));
+      if (open) {
+        clearTimeout(applicationFilterCloseTimer);
+        applicationFilterPanel.hidden = false;
+        applicationFilterPanel.classList.add('is-open');
+      } else {
+        applicationFilterPanel.classList.remove('is-open');
+        clearTimeout(applicationFilterCloseTimer);
+        applicationFilterCloseTimer = setTimeout(function () { applicationFilterPanel.hidden = true; }, 220);
+      }
+    }
+    applicationFilterToggle.addEventListener('click', function () {
+      setApplicationFilterPanel(applicationFilterPanel.hidden);
+    });
+    document.getElementById('application-filter-reset').addEventListener('click', function () {
+      document.getElementById('application-search').value = '';
+      document.getElementById('application-year-filter').value = 'active';
+      document.getElementById('application-wave-filter').value = '';
+      document.getElementById('application-path-filter').value = '';
+      document.getElementById('application-major-filter').value = '';
+      document.getElementById('status-filter').value = '';
+      document.getElementById('payment-status-filter').value = '';
+      document.getElementById('application-sort-filter').value = 'newest';
+      document.getElementById('application-date-from').value = '';
+      document.getElementById('application-date-to').value = '';
+      document.getElementById('application-date-range-text').textContent = 'Pilih rentang tanggal';
+      document.getElementById('application-date-range-summary').textContent = 'Pilih tanggal mulai dan selesai';
+      enhanceAdminApplicationSelects();
+      setApplicationFilterPanel(false);
+      loadApplications();
+    });
+    enhanceAdminApplicationSelects();
+    initializeAdminDateRange();
     document.getElementById('application-search').addEventListener('input', function () {
       filterApplications();
       clearTimeout(applicationSearchTimer);
