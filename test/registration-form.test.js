@@ -55,6 +55,7 @@ test('registration dropdowns use an accessible custom component with keyboard su
   assert.match(formHtml, /event\.key === 'Escape'/);
   assert.match(formHtml, /panel\.className = 'custom-dropdown-panel'/);
   assert.match(formHtml, /document\.querySelectorAll\('#spmb-form select'\)/);
+  assert.match(formHtml, /fieldParents\[4\]\.querySelectorAll\('\.file-input'\)[\s\S]*?enhanceCustomDropdowns\(\)/);
 });
 
 test('birth date picker supports month and year selection without scrolling the page', function () {
@@ -65,6 +66,10 @@ test('birth date picker supports month and year selection without scrolling the 
   assert.match(formHtml, /previous\.addEventListener\('click', function \(event\)/);
   assert.match(formHtml, /next\.addEventListener\('click', function \(event\)/);
   assert.match(formHtml, /button\.addEventListener\('click', function \(event\)/);
+  assert.match(formHtml, /input\.addEventListener\('input', formatDateInput\)/);
+  assert.match(formHtml, /input\.addEventListener\('focus', function \(\)/);
+  assert.match(formHtml, /const digits = input\.value\.replace\(\/\\D\/g, ''\)/);
+  assert.match(formHtml, /input\.setSelectionRange\(formatted\.length, formatted\.length\)/);
 });
 
 test('help card stays inside the form area so it shares the form width', function () {

@@ -62,6 +62,7 @@
     .date-picker-wrap { position: relative; }
     .date-picker-wrap .field-control { padding-right: 3.25rem; }
     .date-picker-button { position: absolute; top: 50%; right: .65rem; display: grid; width: 2.15rem; height: 2.15rem; place-items: center; border: 0; border-radius: .65rem; background: #fff7ed; color: #c2410c; cursor: pointer; transform: translateY(-50%); }
+    #form-card .date-picker-button { width: 34px !important; height: 34px !important; min-height: 34px !important; top: 50% !important; transform: translateY(-50%) !important; }
     .date-picker-button:hover { background: #ffedd5; }
     .date-picker-button:focus-visible { outline: 2px solid #ea580c; outline-offset: 2px; }
     .date-picker-button svg { width: 1.1rem; height: 1.1rem; }
@@ -508,7 +509,7 @@
             <div class="field-row">
               <label class="field-label" for="birthDate">Tanggal Lahir <span class="required-mark">*</span></label>
               <div class="date-picker-wrap">
-                <input class="field-control" id="birthDate" name="birthDate" type="text" inputmode="numeric" placeholder="dd/mm/yyyy" autocomplete="off" data-custom-date required>
+                <input class="field-control" id="birthDate" name="birthDate" type="text" inputmode="numeric" pattern="[0-9]{2}/[0-9]{2}/[0-9]{4}" maxlength="10" placeholder="dd/mm/yyyy" autocomplete="off" data-custom-date required>
                 <button class="date-picker-button" type="button" data-date-picker-button aria-label="Buka kalender tanggal lahir">
                   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
                 </button>
@@ -890,6 +891,7 @@
           : 'Informasi biaya ditetapkan oleh panitia.';
       renderRegistrationPaths();
       applyDocumentConfig();
+      enhanceCustomDropdowns();
       updateRecommendationFields();
       enhanceCustomDropdowns();
     }
@@ -1835,6 +1837,7 @@
       });
       renderRegistrationPaths();
       applyDocumentConfig();
+      enhanceCustomDropdowns();
     }
 
     function bindDigitsOnlyInput(control) {
@@ -2161,12 +2164,35 @@
       const panel = wrapper.querySelector('[data-date-picker-panel]');
       let visibleMonth = new Date(2010, 0, 1);
       let selectedIso = '';
+      let suppressFocusOpen = false;
       const minimumYear = 2005;
       const maximumYear = 2015;
 
       function preventCalendarScroll(event) {
         event.preventDefault();
         event.stopPropagation();
+      }
+
+      function openPanel() {
+        syncFromInput();
+        render();
+        panel.hidden = false;
+        button.setAttribute('aria-expanded', 'true');
+      }
+
+      function closePanel() {
+        panel.hidden = true;
+        button.setAttribute('aria-expanded', 'false');
+      }
+
+      function formatDateInput() {
+        const digits = input.value.replace(/\D/g, '').slice(0, 8);
+        let formatted = digits;
+        if (digits.length > 2) formatted = digits.slice(0, 2) + '/' + digits.slice(2);
+        if (digits.length > 4) formatted = digits.slice(0, 2) + '/' + digits.slice(2, 4) + '/' + digits.slice(4);
+        input.value = formatted;
+        syncFromInput();
+        input.setSelectionRange(formatted.length, formatted.length);
       }
 
       function setVisibleMonth(year, month) {
@@ -2251,10 +2277,11 @@
             input.value = parts[2] + '/' + parts[1] + '/' + parts[0];
             input.dataset.isoValue = iso;
             selectedIso = iso;
-            panel.hidden = true;
-            button.setAttribute('aria-expanded', 'false');
+            suppressFocusOpen = true;
+            closePanel();
             clearFieldError(input);
             input.focus();
+            window.setTimeout(function () { suppressFocusOpen = false; }, 0);
           });
           days.appendChild(dayButton);
         }
@@ -2292,22 +2319,22 @@
         }
       }
 
-      input.addEventListener('input', syncFromInput);
+      input.addEventListener('input', formatDateInput);
+      input.addEventListener('focus', function () {
+        if (!suppressFocusOpen) openPanel();
+      });
       input.addEventListener('blur', function () {
         const iso = parseCustomDate(input.value);
         if (iso) input.value = iso.split('-').reverse().join('/');
       });
       button.addEventListener('click', function (event) {
         preventCalendarScroll(event);
-        syncFromInput();
-        render();
-        panel.hidden = !panel.hidden;
-        button.setAttribute('aria-expanded', String(!panel.hidden));
+        if (panel.hidden) openPanel();
+        else closePanel();
       });
       document.addEventListener('click', function (event) {
         if (!wrapper.contains(event.target)) {
-          panel.hidden = true;
-          button.setAttribute('aria-expanded', 'false');
+          closePanel();
         }
       });
       button.addEventListener('pointerdown', preventCalendarScroll);
