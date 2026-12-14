@@ -37,11 +37,28 @@
     .field-control:focus { border-color: #f97316; box-shadow: 0 0 0 3px rgb(249 115 22 / .12); }
     .field-control::placeholder { color: #a0a7b2; }
     .select-wrap { position: relative; }
-    .select-wrap::after { position: absolute; top: 50%; right: 1rem; width: .55rem; height: .55rem; border-right: 1.5px solid #94a3b8; border-bottom: 1.5px solid #94a3b8; content: ""; pointer-events: none; transform: translateY(-70%) rotate(45deg); transition: border-color .2s ease; }
-    .select-wrap:focus-within::after { border-color: #ea580c; }
-    .field-select { appearance: none; cursor: pointer; padding-right: 2.75rem; }
-    .field-select:invalid { color: #a0a7b2; }
-    .field-select option { color: #1f2937; background: #fff; }
+    .custom-dropdown { position: relative; width: 100%; }
+    .native-select-hidden { position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; opacity: 0 !important; pointer-events: none !important; }
+    .custom-dropdown-trigger { display: flex; width: 100%; min-height: 48px; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid #dfe3e8; border-radius: 12px; background: #fff; padding: .72rem .85rem; color: #1f2937; font: inherit; text-align: left; cursor: pointer; transition: border-color .18s ease, box-shadow .18s ease, background .18s ease; }
+    .custom-dropdown-trigger:hover { border-color: #fb923c; background: #fffaf5; }
+    .custom-dropdown-trigger:focus-visible,
+    .custom-dropdown-trigger.is-open { border-color: #ea580c; outline: none; box-shadow: 0 0 0 3px rgb(249 115 22 / .14); }
+    .custom-dropdown-trigger:disabled { background: #f8fafc; color: #94a3b8; cursor: not-allowed; }
+    .custom-dropdown-trigger:not(.has-value) { color: #a0a7b2; }
+    .custom-dropdown-trigger-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .custom-dropdown-chevron { width: 18px; height: 18px; flex: 0 0 18px; color: #94a3b8; transition: transform .18s ease, color .18s ease; }
+    .custom-dropdown-trigger:hover .custom-dropdown-chevron,
+    .custom-dropdown-trigger:focus-visible .custom-dropdown-chevron,
+    .custom-dropdown-trigger.is-open .custom-dropdown-chevron { color: #ea580c; }
+    .custom-dropdown-trigger.is-open .custom-dropdown-chevron { transform: rotate(180deg); }
+    .custom-dropdown-panel { position: absolute; z-index: 60; top: calc(100% + 7px); left: 0; right: 0; max-height: min(280px, 55vh); overflow-y: auto; padding: 6px; border: 1px solid #fed7aa; border-radius: 12px; background: #fff; box-shadow: 0 16px 40px #33415530; opacity: 0; transform: translateY(-7px) scale(.985); visibility: hidden; pointer-events: none; transition: opacity .16s ease, transform .16s ease, visibility .16s ease; }
+    .custom-dropdown-panel[hidden] { display: none; }
+    .custom-dropdown-panel.is-open { opacity: 1; transform: translateY(0) scale(1); visibility: visible; pointer-events: auto; }
+    .custom-dropdown-option { display: block; width: 100%; border: 0; border-radius: 8px; background: transparent; padding: 10px 12px; color: #334155; font: inherit; text-align: left; cursor: pointer; transition: background .12s ease, color .12s ease; }
+    .custom-dropdown-option:hover,
+    .custom-dropdown-option.is-active { background: #fff7ed; color: #c2410c; }
+    .custom-dropdown-option.is-selected { background: #ffedd5; color: #c2410c; font-weight: 700; }
+    .custom-dropdown-option:disabled { color: #94a3b8; cursor: not-allowed; opacity: .7; }
     .date-picker-wrap { position: relative; }
     .date-picker-wrap .field-control { padding-right: 3.25rem; }
     .date-picker-button { position: absolute; top: 50%; right: .65rem; display: grid; width: 2.15rem; height: 2.15rem; place-items: center; border: 0; border-radius: .65rem; background: #fff7ed; color: #c2410c; cursor: pointer; transform: translateY(-50%); }
@@ -372,7 +389,7 @@
         <h2>Formulir Pendaftaran SPMB</h2>
         <p>Isi data dengan lengkap dan benar. Anda dapat melanjutkan pengisian secara bertahap.</p>
       </div>
-    <section id="form-card" class="overflow-hidden rounded-xl border border-slate-100 border-t-2 border-t-orange-500 bg-white shadow-[0_8px_30px_rgba(15,23,42,0.06)]">
+    <section id="form-card" class="rounded-xl border border-slate-100 border-t-2 border-t-orange-500 bg-white shadow-[0_8px_30px_rgba(15,23,42,0.06)]">
       <div class="border-b border-slate-100 px-5 py-5 sm:px-6 sm:py-6">
         <h1 id="page-title" class="text-lg font-extrabold leading-snug tracking-tight text-slate-900 sm:text-xl">FORMULIR PENDAFTARAN CALON PESERTA DIDIK BARU</h1>
         <p id="academic-year" class="mt-2 text-sm font-extrabold tracking-wide text-orange-600 sm:text-base">SMK PGRI CIKONENG TAHUN AJARAN 2027/2028</p>
@@ -635,9 +652,8 @@
         </section>
       </form>
     </section>
-    </section>
 
-    <section id="help-card" class="no-print mt-6 flex flex-col gap-5 rounded-xl border border-orange-100 border-t-4 border-t-orange-500 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-6">
+    <section id="help-card" class="no-print mt-6 flex w-full flex-col gap-5 rounded-xl border border-orange-100 border-t-4 border-t-orange-500 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-6">
       <div>
         <h2 class="text-lg font-bold text-slate-900">Butuh Bantuan atau Informasi SPMB?</h2>
         <p class="mt-1 max-w-xl text-sm leading-6 text-slate-500">Hubungi panitia penerima siswa baru SMK PGRI Cikoneng melalui WhatsApp.</p>
@@ -646,6 +662,7 @@
         <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.1 0C5.55 0 .22 5.33.22 11.9c0 2.1.55 4.15 1.6 5.96L.12 24l6.3-1.65a11.87 11.87 0 0 0 5.68 1.45h.01c6.56 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.48-8.42ZM12.1 21.78a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 0 1-1.52-5.25c0-5.46 4.45-9.9 9.91-9.9a9.83 9.83 0 0 1 7.01 2.9 9.84 9.84 0 0 1 2.9 7.01c0 5.46-4.45 9.9-9.92 9.9Zm5.44-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.88-.78-1.48-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.5 1.69.64.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg>
         <span id="contact-label">Contact Person SPMB</span>
       </button>
+    </section>
     </section>
 
     <section id="faq-section" class="home-info-section no-print" aria-labelledby="faq-title">
@@ -851,6 +868,7 @@
       } else {
         updateWaveFee();
       }
+      refreshCustomDropdown(select);
     }
 
     function updateWaveFee() {
@@ -865,6 +883,7 @@
       renderRegistrationPaths();
       applyDocumentConfig();
       updateRecommendationFields();
+      enhanceCustomDropdowns();
     }
 
     function updateRecommendationFields() {
@@ -888,6 +907,7 @@
         row.hidden = !visible;
         control.disabled = !visible;
         control.required = visible;
+        refreshCustomDropdown(control);
         if (!visible) clearFieldError(control);
       });
     }
@@ -908,6 +928,7 @@
       select.required = fieldActive && field.required === true;
       select.disabled = !fieldActive;
       select.closest('.field-row').hidden = !fieldActive;
+      refreshCustomDropdown(select);
     }
 
     function renderTimelineEvents(events) {
@@ -1549,6 +1570,187 @@
       return field.options || [];
     }
 
+    function refreshCustomDropdown(select) {
+      const state = select && select.customDropdownState;
+      if (!state) return;
+      const options = Array.from(select.options);
+      state.panel.replaceChildren();
+      const selectedIndex = options.findIndex(function (option) { return option.value === select.value; });
+      const optionButtons = [];
+      options.forEach(function (option, index) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'custom-dropdown-option';
+        button.id = select.id + '-option-' + index;
+        button.dataset.dropdownIndex = String(index);
+        button.textContent = option.textContent;
+        button.disabled = option.disabled;
+        button.setAttribute('role', 'option');
+        button.setAttribute('aria-selected', String(index === selectedIndex));
+        button.classList.toggle('is-selected', index === selectedIndex);
+        button.addEventListener('click', function () {
+          if (option.disabled) return;
+          select.value = option.value;
+          select.dispatchEvent(new Event('change', { bubbles: true }));
+          refreshCustomDropdown(select);
+          state.close();
+          state.trigger.focus();
+        });
+        optionButtons.push(button);
+        state.panel.appendChild(button);
+      });
+      state.optionButtons = optionButtons;
+      state.activeIndex = selectedIndex >= 0 ? selectedIndex : options.findIndex(function (option) {
+        return !option.disabled;
+      });
+      const selectedOption = selectedIndex >= 0 ? options[selectedIndex] : options[0];
+      state.triggerText.textContent = selectedOption ? selectedOption.textContent : 'Pilih...';
+      state.trigger.classList.toggle('has-value', Boolean(select.value));
+      state.trigger.disabled = select.disabled;
+      state.trigger.setAttribute('aria-required', String(select.required));
+      state.updateActiveOption();
+    }
+
+    function enhanceCustomDropdown(select) {
+      if (!select || select.dataset.customDropdownReady === 'true') {
+        if (select) refreshCustomDropdown(select);
+        return;
+      }
+      select.dataset.customDropdownReady = 'true';
+      let wrapper = select.closest('.select-wrap');
+      if (!wrapper) {
+        wrapper = document.createElement('div');
+        wrapper.className = 'custom-dropdown';
+        select.parentElement.insertBefore(wrapper, select);
+        wrapper.appendChild(select);
+      }
+      wrapper.classList.add('custom-dropdown');
+      select.classList.add('native-select-hidden');
+      select.tabIndex = -1;
+
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.id = select.id + '-trigger';
+      trigger.className = 'custom-dropdown-trigger';
+      trigger.setAttribute('role', 'combobox');
+      trigger.setAttribute('aria-haspopup', 'listbox');
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.setAttribute('aria-controls', select.id + '-options');
+      const triggerText = document.createElement('span');
+      triggerText.className = 'custom-dropdown-trigger-text';
+      triggerText.textContent = 'Pilih...';
+      trigger.appendChild(triggerText);
+      trigger.insertAdjacentHTML('beforeend',
+        '<svg class="custom-dropdown-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>');
+
+      const panel = document.createElement('div');
+      panel.id = select.id + '-options';
+      panel.className = 'custom-dropdown-panel';
+      panel.setAttribute('role', 'listbox');
+      panel.setAttribute('aria-labelledby', trigger.id);
+      panel.hidden = true;
+      wrapper.append(trigger, panel);
+
+      const label = select.closest('.field-row') && select.closest('.field-row').querySelector('.field-label');
+      if (label) {
+        if (!label.id) label.id = select.id + '-label';
+        trigger.setAttribute('aria-labelledby', label.id);
+        label.addEventListener('click', function (event) {
+          event.preventDefault();
+          trigger.focus();
+        });
+      }
+
+      const state = {
+        trigger: trigger,
+        triggerText: triggerText,
+        panel: panel,
+        optionButtons: [],
+        activeIndex: -1,
+        closeTimer: null,
+        updateActiveOption: function () {
+          state.optionButtons.forEach(function (button, index) {
+            const active = index === state.activeIndex;
+            button.classList.toggle('is-active', active);
+            if (active) trigger.setAttribute('aria-activedescendant', button.id);
+          });
+          const activeButton = state.optionButtons[state.activeIndex];
+            if (activeButton && !state.panel.hidden) activeButton.scrollIntoView({ block: 'nearest' });
+        },
+        open: function () {
+          if (trigger.disabled) return;
+          window.clearTimeout(state.closeTimer);
+          panel.hidden = false;
+          trigger.classList.add('is-open');
+          trigger.setAttribute('aria-expanded', 'true');
+          window.requestAnimationFrame(function () { panel.classList.add('is-open'); });
+        },
+        close: function () {
+          window.clearTimeout(state.closeTimer);
+          panel.classList.remove('is-open');
+          trigger.classList.remove('is-open');
+          trigger.setAttribute('aria-expanded', 'false');
+          trigger.removeAttribute('aria-activedescendant');
+          state.closeTimer = window.setTimeout(function () {
+            panel.hidden = true;
+          }, 170);
+        }
+      };
+      select.customDropdownState = state;
+      trigger.addEventListener('click', function () {
+        if (panel.hidden) state.open();
+        else state.close();
+      });
+      trigger.addEventListener('keydown', function (event) {
+        const isOpen = !panel.hidden;
+        if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
+          event.preventDefault();
+          if (!isOpen) state.open();
+          const enabledIndexes = state.optionButtons
+            .map(function (button, index) { return button.disabled ? -1 : index; })
+            .filter(function (index) { return index >= 0; });
+          if (!enabledIndexes.length) return;
+          if (event.key === 'Home') state.activeIndex = enabledIndexes[0];
+          else if (event.key === 'End') state.activeIndex = enabledIndexes[enabledIndexes.length - 1];
+          else {
+            const direction = event.key === 'ArrowDown' ? 1 : -1;
+            const current = enabledIndexes.indexOf(state.activeIndex);
+            if (current < 0) {
+              state.activeIndex = direction > 0
+                ? enabledIndexes[0]
+                : enabledIndexes[enabledIndexes.length - 1];
+            } else {
+              state.activeIndex = enabledIndexes[(current + direction + enabledIndexes.length) % enabledIndexes.length];
+            }
+          }
+          state.updateActiveOption();
+        } else if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          if (!isOpen) state.open();
+          else {
+            const active = state.optionButtons[state.activeIndex];
+            if (active && !active.disabled) active.click();
+          }
+        } else if (event.key === 'Escape') {
+          event.preventDefault();
+          state.close();
+        } else if (event.key === 'Tab') {
+          state.close();
+        }
+      });
+      document.addEventListener('click', function (event) {
+        if (!wrapper.contains(event.target)) state.close();
+      });
+      select.addEventListener('change', function () { refreshCustomDropdown(select); });
+      refreshCustomDropdown(select);
+    }
+
+    function enhanceCustomDropdowns() {
+      document.querySelectorAll('#spmb-form select').forEach(function (select) {
+        enhanceCustomDropdown(select);
+      });
+    }
+
     function setSelectOptions(select, field) {
       const currentValue = select.value;
       select.replaceChildren();
@@ -1558,6 +1760,7 @@
       }
       fieldOptions(field).forEach(function (value) { select.appendChild(new Option(value, value)); });
       if (Array.from(select.options).some(function (option) { return option.value === currentValue; })) select.value = currentValue;
+      refreshCustomDropdown(select);
     }
 
     function renderConfiguredForm() {
@@ -1840,6 +2043,7 @@
       form.querySelectorAll('select[id]').forEach(function (control) {
         if (control.id === 'wave' || draft.values[control.id] === undefined) return;
         control.value = String(draft.values[control.id]);
+        refreshCustomDropdown(control);
       });
       const step = Number(draft.activeStep);
       updateRecommendationFields();

@@ -47,6 +47,22 @@ test('registration step one includes conditional recommendation fields and a cus
   assert.match(formHtml, /class="date-picker-panel"/);
 });
 
+test('registration dropdowns use an accessible custom component with keyboard support', function () {
+  assert.match(formHtml, /function enhanceCustomDropdown\(select\)/);
+  assert.match(formHtml, /function refreshCustomDropdown\(select\)/);
+  assert.match(formHtml, /aria-haspopup', 'listbox'/);
+  assert.match(formHtml, /event\.key === 'Enter' \|\| event\.key === ' '/);
+  assert.match(formHtml, /event\.key === 'Escape'/);
+  assert.match(formHtml, /panel\.className = 'custom-dropdown-panel'/);
+  assert.match(formHtml, /document\.querySelectorAll\('#spmb-form select'\)/);
+});
+
+test('help card stays inside the form area so it shares the form width', function () {
+  assert.match(formHtml, /<section id="formulir" class="form-area">[\s\S]*?<section id="help-card"[\s\S]*?<\/section>\s*<\/section>/);
+  assert.match(formHtml, /id="help-card" class="[^"]*w-full/);
+  assert.match(formHtml, /id="form-card" class="[^"]*rounded-xl/);
+});
+
 test('saved configs automatically receive recommendation fields added by this release', function () {
   assert.match(serverJs, /recommendationKeys[\s\S]*?initialConfig\.formFields\.filter[\s\S]*?configuredKeys/);
   assert.match(serverJs, /fields\.push\(structuredClone\(field\)\)/);
